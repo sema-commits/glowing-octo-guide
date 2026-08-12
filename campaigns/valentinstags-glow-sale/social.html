@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Social Plan — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header (identisch auf allen Seiten) ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{position:relative; display:inline-flex; align-items:center; color:var(--brand); text-decoration:none; font-size:1.35rem; line-height:1}
+.cart-link .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+@media(max-width:860px){.nav .nav-sec{display:none}}
+@media(max-width:540px){.nav{gap:14px} .nav a{font-size:.85rem}}
+
+/* ===== Summer-Glow-Layer: Postkarte, Briefmarke, 25%-Badge ===== */
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-l{transform:rotate(-2deg)}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+
+.stamp{--stamp-bg:#fff; position:relative; display:inline-block; background:var(--stamp-bg);
+  padding:10px; border:1px solid var(--cream-4); border-radius:4px;
+  box-shadow:0 6px 16px rgba(75,51,52,.16)}
+.stamp img{display:block; width:100%; object-fit:contain}
+.stamp .stamp-inner{border:1px dashed var(--cream-4); padding:10px; text-align:center}
+.stamp--dashed{border:2px dashed var(--sale); border-radius:4px; padding:10px 16px; background:#fff}
+
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+.badge-25--sm{width:64px; height:64px} .badge-25--sm b{font-size:1.15rem} .badge-25--sm span{font-size:.5rem}
+
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+
+.product-soft{background:var(--phue, var(--cream-2)); border-radius:14px; padding:24px}
+.product-soft img{object-fit:contain; width:100%; height:100%}
+.ph-collagen{--phue:var(--orange-tint)}
+.ph-lemon{--phue:#faf5e0}
+.ph-berry{--phue:#f9edf0}
+.ph-neutral{--phue:var(--cream-3)}
+
+/* ===== Hero (Asset-Seite) ===== */
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:var(--sp-12); align-items:center}
+.hero-meta{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin:var(--sp-6) 0}
+.meta-chip{display:inline-flex; align-items:center; gap:6px; background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:100px; padding:7px 16px; font-size:.85rem; font-weight:600; color:var(--coffee-400)}
+.meta-chip b{color:var(--brand)}
+.hero-collage{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6); align-items:center; padding:var(--sp-4)}
+.hero-collage .badge-25{position:absolute; top:-18px; right:6px; z-index:3}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* ===== Post-Karten ===== */
+.post-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--sp-6); align-items:start}
+.post-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; overflow:hidden;
+  display:flex; flex-direction:column}
+.post-card.is-launch{border:2px solid var(--sale); box-shadow:0 14px 40px rgba(176,70,88,.12)}
+.post-head{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4);
+  padding:18px 24px; border-bottom:1px solid var(--cream-4); background:var(--cream-2); flex-wrap:wrap}
+.post-date{font-family:var(--font-head); font-weight:700; font-size:1.05rem; color:var(--brand)}
+.post-date span{display:block; font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--orange-dark)}
+.fmt-tags{display:flex; gap:var(--sp-2); flex-wrap:wrap}
+.fmt{display:inline-flex; align-items:center; gap:5px; border-radius:100px; padding:4px 13px;
+  font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  background:var(--orange-tint); color:var(--orange-dark); border:1px solid var(--orange-light)}
+.fmt--story{background:var(--cream-3); color:var(--coffee-400); border-color:var(--cream-4)}
+.fmt--sale{background:var(--sale); color:#fff; border-color:var(--sale)}
+.post-body{padding:24px; display:flex; flex-direction:column; gap:var(--sp-6)}
+.post-block h4{font-family:var(--font-head); font-weight:700; font-size:.8rem; text-transform:uppercase;
+  letter-spacing:.1em; color:var(--muted); margin-bottom:var(--sp-2); display:flex; align-items:center; gap:8px}
+.visual-box{background:var(--cream-2); border:1px dashed var(--cream-4); border-radius:var(--r-form); padding:18px}
+.visual-box p{font-size:.95rem; color:var(--coffee-400); margin-bottom:.7rem}
+.visual-box p:last-child{margin-bottom:0}
+.visual-mini{display:flex; gap:var(--sp-4); align-items:center; justify-content:center; margin-bottom:var(--sp-4); flex-wrap:wrap}
+.visual-mini .postcard{width:120px; padding:7px 7px 22px}
+.visual-mini .product-soft{width:110px; height:110px; padding:14px; display:flex; align-items:center; justify-content:center}
+.visual-mini .product-soft img{max-height:100%}
+.caption-box{background:var(--cream); border:1px solid var(--cream-4); border-radius:var(--r-form); padding:18px 20px}
+.caption-box .cap-hook{font-family:var(--font-head); font-weight:700; font-size:1.08rem; margin-bottom:var(--sp-2)}
+.caption-box p{font-size:.97rem; margin-bottom:.75rem}
+.caption-box p:last-child{margin-bottom:0}
+.hashtags{display:flex; flex-wrap:wrap; gap:6px}
+.hashtags span{background:var(--cream-2); border:1px solid var(--cream-4); border-radius:100px;
+  padding:3px 12px; font-size:.8rem; font-weight:600; color:var(--coffee-400)}
+.cta-row{display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; font-size:.92rem; font-weight:600}
+.cta-row .sale-badge--soft{text-transform:none; letter-spacing:.02em}
+.story-list{list-style:none; font-size:.95rem}
+.story-list li{padding:5px 0 5px 26px; position:relative; color:var(--coffee-400)}
+.story-list li::before{content:"◦"; position:absolute; left:8px; color:var(--orange-dark); font-weight:700}
+.story-list li b{color:var(--brand)}
+@media(max-width:900px){.post-grid{grid-template-columns:1fr}}
+
+/* ===== UGC-Sektion ===== */
+.ugc-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:var(--sp-12); align-items:center}
+.ugc-grid.flip .ugc-visual{order:-1}
+.ugc-visual{position:relative; display:flex; justify-content:center; align-items:center; gap:var(--sp-6); flex-wrap:wrap}
+.ugc-visual .postcard{width:min(46%,200px)}
+.ugc-steps{list-style:none; counter-reset:st; margin:var(--sp-6) 0}
+.ugc-steps li{counter-increment:st; position:relative; padding:8px 0 8px 52px; font-size:1rem}
+.ugc-steps li::before{content:counter(st); position:absolute; left:0; top:6px; width:34px; height:34px;
+  border-radius:50%; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.95rem}
+@media(max-width:900px){.ugc-grid{grid-template-columns:1fr} .ugc-grid.flip .ugc-visual{order:0}}
+
+/* ===== Testimonial-Karte ===== */
+.tcard{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r); padding:26px; position:relative}
+.tcard .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px}
+.tcard .who{margin-top:14px; font-weight:600}
+.tcard .tag{display:block; font-size:.76rem; color:var(--muted); font-weight:600; margin-top:3px}
+
+/* ===== Kalender-Tabelle ===== */
+.cal-wrap{overflow-x:auto; border:1px solid var(--cream-4); border-radius:var(--r-form); background:var(--paper)}
+table.cal{width:100%; border-collapse:collapse; font-size:.92rem; min-width:760px}
+.cal th{background:var(--cream-3); text-align:left; padding:14px 16px; font-family:var(--font-head);
+  font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--brand);
+  border-bottom:1px solid var(--cream-4); white-space:nowrap}
+.cal td{padding:13px 16px; border-bottom:1px solid var(--cream-4); vertical-align:top; color:var(--coffee-400)}
+.cal tr:last-child td{border-bottom:none}
+.cal td b{color:var(--brand)}
+.cal .cal-sale td{background:var(--sale-tint)}
+.cal .fmt{font-size:.68rem; padding:3px 10px}
+
+/* ===== Footer (Asset-Seite, schlank) ===== */
+footer{background:var(--brand); color:var(--gold-light); padding:var(--sp-8) 0}
+footer .wrap{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.88rem}
+footer .logo{color:var(--cream)}
+footer a{color:var(--gold-light); text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .fnav{display:flex; gap:var(--sp-4); flex-wrap:wrap}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (identisch auf allen Seiten) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="plp.html">Unsere Produkte</a>
+      <a href="plp.html" class="nav-sale">Valentinstags Glow −25%</a>
+      <a href="#" class="nav-sec">Spar-Abo</a>
+      <a href="#" class="nav-sec">Wissenschaft</a>
+      <a href="#" class="nav-sec">Über uns</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="cart-link" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. HERO: Asset-Intro -->
+<section class="bg-love-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">💝 Kampagnen-Asset · Organic Social</span>
+      <h1>Der Social-Plan für die Valentinstag Days</h1>
+      <!-- FLAG:COPY — Diese Seite enthält noch 7 Post-Karten aus dem Summer-Glow-Muster. Für den Flash-Sale (5 Posts laut Spec) auf 5 kürzen: (1) Pre-Tease [9.2.], (2) Launch [11.2.], (3) Mid-Sale [12.2.], (4) GWP-Reveal [14.2. ab 08:00 — Reveal-Disziplin!], (5) Final Hours [15.2.]. Themen-Übersetzung ist erfolgt (Rosé/Liebesbriefe/Wachssiegel statt Postkarten/Briefmarken); Redaktions-Kürzung + Kanon-Check final durch Rafael. Siehe docs/campaign-brief.md §5.7. -->
+      <p class="lead">5 Posts, ein roter Faden: <strong>Liebesbrief-Nostalgie statt Rabatt-Schlacht.</strong> Liebesbriefe, Wachssiegel, Rosenblätter — und der 25%-Stempel als kontrastharter Anker. Jeder Post hat genau einen Job, jede Caption startet mit dem Hook.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">📅 <b>14.–22. Februar 2027</b></span>
+        <span class="meta-chip">📲 <b>5 Posts</b> · Feed, Reel &amp; Story</span>
+        <span class="meta-chip">🔗 CTA immer: <b>Link in Bio → LP2</b></span>
+        <span class="meta-chip">🏷️ Code <b>LOVE25</b> · via UTM auto-applied</span>
+      </div>
+      <a class="btn" href="#posts">Zu den 5 Posts</a>
+      <p class="cta-sub">Visual-Direction pro Post → direkt an Kreation &amp; Content-Team übergeben.</p>
+    </div>
+    <div class="hero-collage" aria-hidden="true">
+      <div class="badge-25"><b>−25%</b><span>auf alles</span></div>
+      <div class="postcard pc-l">
+        <img src="assets/kollagen-plus-lemon.jpg" alt="">
+        <div class="pc-cap">Team Lemon 🍋</div>
+      </div>
+      <div class="postcard pc-r">
+        <img src="assets/valentins-ueberraschung.png" alt="">
+        <div class="pc-cap">Take your glow with you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DRAMATURGIE-INTRO -->
+<section class="bg-cream2">
+  <div class="col center">
+    <span class="kicker">Dramaturgie</span>
+    <h2>Ein Feed wie eine Urlaubsreise</h2>
+    <p class="lead">Erst kommt die Postkarte (Tease), dann geht die Reise los (Launch), unterwegs wird gewählt (Mix &amp; Match), zum Finale gibt's ein Geschenk (Valentins-Überraschung) — und am letzten Abend heißt es ehrlich: <strong>der Deal endet um 23:59.</strong> Kein Fake-Countdown, keine Caps-Lock-Panik. Warm, premium, souverän.</p>
+  </div>
+</section>
+
+<!-- 5. DIE 7 POSTS -->
+<section id="posts">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-12)">
+      <span class="kicker">Content-Plan</span>
+      <h2>Die 5 Posts der Kampagne</h2>
+      <p class="lead" style="max-width:var(--maxw); margin-left:auto; margin-right:auto">Pro Post: Format, Visual-Direction im Liebesbriefe-/Collage-Stil, fertige Caption (Hook = erste Zeile), Hashtag-Set, CTA und Story-Elemente.</p>
+    </div>
+
+    <div class="post-grid" id="angebot">
+
+      <!-- POST 1 — PRE-TEASE I -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 1 · Pre-Tease</span>Mo, 14. Februar</div>
+          <div class="fmt-tags"><span class="fmt">📷 Feed-Static</span><span class="fmt fmt--story">＋ Story</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <p><strong>Eine einzelne Postkarte</strong> auf sandfarbenem Papier-Hintergrund (Creme-3), leicht rotiert, mit hartem Alltag-Schatten. Vorderseite: illustriertes Küstenmotiv im Retro-Reisepostkarten-Stil, oben rechts eine <strong>glow25-Briefmarke</strong> (Zeit in Gold auf Creme, gezackter Rand), Poststempel mit Datum „16.07.2026".</p>
+              <p>Handgeschriebene Zeile quer über die Karte: <em>„Liebe Glowies — es kommt etwas Sonniges auf euch zu …"</em> <strong>Kein Produkt, kein Rabatt, kein Code.</strong> Nur Vorfreude.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">Post für dich. 💝</p>
+              <p>Diese Woche landet etwas in deinem Feed, das sich anfühlt wie der erste Urlaubstag: Rosenblätter zu, Handy weg, Zeit auf der Haut.</p>
+              <p>Mehr verraten wir noch nicht. Nur so viel: Es lohnt sich, am Donnerstag zu den Ersten zu gehören. Aktiviere die Glocke 🔔 — du willst das nicht verpassen.</p>
+              <p>📅 <strong>11. Februar.</strong> Merk dir den Tag.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#Selbstliebe</span><span>#Kollagen</span><span>#ProAging</span><span>#Vorfreude</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge--soft sale-badge">Noch KEIN Link-Push</span><span>„Glocke aktivieren 🔔" — Reichweite &amp; Erwartung aufbauen</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Countdown-Sticker</b> auf Do, 11.2., 8:00 Uhr („Es geht los in …")</li>
+              <li>Liebesbriefe-Visual als Story-Frame, Frage-Sticker: <b>„Wohin geht dein Valentinstag dieses Jahr?"</b> (Antworten füttern das UGC-Finale)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 2 — PRE-TEASE II -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 2 · Pre-Tease</span>Di, 10. Februar</div>
+          <div class="fmt-tags"><span class="fmt">🎬 Reel</span><span class="fmt fmt--story">＋ Story</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <div class="visual-mini" aria-hidden="true">
+                <div class="product-soft ph-collagen"><img src="assets/kollagen-plus-freigestellt.png" alt=""></div>
+                <div class="postcard pc-r" style="width:110px"><img src="assets/kollagen-intensiv.jpg" alt=""><div class="pc-cap" style="font-size:.72rem">fürs Handgepäck</div></div>
+              </div>
+              <p><strong>Stop-Motion „Rosenblätter packen"</strong> (15–20 Sek.): Ein offener Vintage-Korb auf einer Leinen-Decke, von oben gefilmt. Nach und nach „fliegen" hinein: Seidenschal, Wachssiegel, zwei Retro-Liebesbriefe, Rosenwasser — <strong>als letztes ein Paket Kollagen Plus</strong> (auf warmem Orange-Tint-Untergrund freigestellt). Rosenblätter klappt zu, ein Rosen-Sticker im Wachssiegel-Look stempelt sich drauf: <em>„Valentinstag Days — morgen."</em></p>
+              <p>Audio: liebelicher Retro-Track (Trend-Sound prüfen). Text-Overlay erste Sekunde = Hook.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">POV: Dein Glow fährt mit in den Urlaub 🧳</p>
+              <p>Was auch immer du diesen Valentinstag vorhast — Strand, Balkon oder Bergsee: Das Wichtigste im Rosenblätter wiegt 450 g und passt neben die Zeitncreme.</p>
+              <p>Ab morgen packst du deinen Glow einfach mit ein. Und zwar so günstig wie selten.</p>
+              <p><strong>Morgen, 11. Februar. Wir sehen uns hier. 🔔</strong></p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#Selbstliebe</span><span>#TakeYourGlowWithYou</span><span>#Urlaubsfeeling</span><span>#Kollagen</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge--soft sale-badge">Noch KEIN Link-Push</span><span>„Speichern &amp; morgen wiederkommen" — Save-Rate als Ziel-KPI</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Countdown-Sticker</b> („Morgen früh geht's los")</li>
+              <li><b>Poll:</b> „Was kommt bei dir zuerst in den Rosenblätter?" 🕶️ Wachssiegel / 🧴 Rosenwasser</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 3 — LAUNCH -->
+      <article class="post-card is-launch">
+        <div class="post-head">
+          <div class="post-date"><span>Post 3 · Launch</span>Do, 11. Februar</div>
+          <div class="fmt-tags"><span class="fmt">🖼️ Feed-Carousel</span><span class="fmt fmt--story">＋ Story</span><span class="fmt fmt--sale">Offer live</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <div class="visual-mini" aria-hidden="true">
+                <div class="postcard pc-l"><img src="assets/kollagen-pulver-original.jpg" alt=""></div>
+                <div class="badge-25 badge-25--sm"><b>−25%</b><span>auf alles</span></div>
+                <div class="postcard pc-r"><img src="assets/kollagen-plus-strawberry.jpg" alt=""></div>
+              </div>
+              <p><strong>Slide 1 (Collage):</strong> Drei Liebesbriefe leicht gegeneinander rotiert auf Creme — die Produkte je auf ihrem Produktfarben-Hintergrund (Original warm-orange, Lemon soft-gelb, Strawberry rosé). Darüber der <strong>runde −25%-Stempel in Sale-Rot, −8° rotiert</strong>, gezackter Wachssiegel-Rand. Headline im Bild: „Valentinstag Days: Deine Haut. Dein Glow."</p>
+              <p><strong>Slides 2–4:</strong> je ein Produkt als große Briefmarke mit Streichpreis-Marke (z.&nbsp;B. Kollagen Plus <s>39,99&nbsp;€</s> → <strong style="color:var(--sale)">29,99&nbsp;€</strong>). <strong>Slide 5:</strong> Code <strong>LOVE25</strong> als Poststempel-Grafik + „11.–15. Februar".</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">Es ist so weit: 25 % auf ALLES. 💝</p>
+              <p><strong>Valentinstag Days: Deine Haut. Dein Glow.</strong> 5 Tage lang bekommst du 25 % auf unser gesamtes Sortiment — mit Code <strong>LOVE25</strong>.</p>
+              <p>Kein vorgegebenes Paket, kein Kleingedrucktes-Labyrinth: <strong>Du wählst deine Lieblinge, wir kümmern uns um den Preis.</strong></p>
+              <p>Und warum ausgerechnet jetzt? Weil der Alltag, den du liebst, die Jahreszeit ist, die deinem Glow am meisten abverlangt: <strong>Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort.</strong> Stress und Schlafmangel legen nach. <!-- FLAG:STUDIE — Zeit/Kollagen-Abbau: Kern-Hook der Kampagne, Studie beschaffen + Claim-konforme Formulierung freigeben --> Genau deshalb machen wir dir den Einstieg — und den Vorrat — jetzt so leicht wie nie.</p>
+              <p>🗓 11.–15. Februar · Code <strong>LOVE25</strong> · ab 30 € Bestellwert<br>👉 <strong>Link in Bio</strong> — dein Code ist über den Link schon aktiv.</p>
+              <p class="muted" style="font-size:.85rem">Ausgenommen: Spar-Abos &amp; Geschenk-Set „Für sie" (dort sind die 25 % schon fertig gerechnet).</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#Selbstliebe</span><span>#Kollagen</span><span>#Collagen</span><span>#ProAging</span><span>#LOVE25</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge">Link in Bio → LP2</span><span>Code via UTM auto-applied — „dein Code ist im Link schon aktiv"</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Link-Sticker → LP2</b> („25 % auf alles — Code schon aktiv")</li>
+              <li>−25%-Stempel als animiertes Sticker-GIF (stempelt sich ins Bild)</li>
+              <li>Kein Countdown-Sticker — <b>Countdown erst in den letzten 3 Tagen</b> (ehrliche Urgency)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 4 — MID-SALE MIX & MATCH -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 4 · Mid-Sale</span>Sa, 13. Februar</div>
+          <div class="fmt-tags"><span class="fmt">🎬 Reel / Collage-GIF</span><span class="fmt fmt--story">＋ Story</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <div class="visual-mini" aria-hidden="true">
+                <div class="product-soft ph-lemon"><img src="assets/kollagen-plus-lemon.jpg" alt=""></div>
+                <div class="product-soft ph-berry"><img src="assets/kollagen-plus-strawberry.jpg" alt=""></div>
+                <div class="product-soft ph-collagen"><img src="assets/kollagen-original-freigestellt.png" alt=""></div>
+              </div>
+              <p><strong>Mix-&amp;-Match-Reel (rotierende Produkt-Collage):</strong> Schnelle Cuts — Hände stellen nacheinander Pakete auf ihren farblich passenden Soft-Hintergrund: Original auf Warm-Orange, Lemon auf Soft-Gelb, Strawberry auf Rosé, Kollagen Intensiv auf Creme. Jede Szene mit kleiner <strong>Wachssiegel-Preismarke</strong> (Streichpreis → Sale-Preis in Rot).</p>
+              <p>Finale: Alle vier als Liebesbriefe-Fächer + −25%-Stempel. Alternativ als <strong>rotierendes Collage-GIF</strong> für den Feed schneiden (Deck-Idee).</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">25 % auf alles. Du wählst. 💝</p>
+              <p><strong>Mix &amp; Match</strong> heißt: kein vorgefertigtes Bundle, sondern deine Selbstliebe, deine Wahl.</p>
+              <p>Die Favoriten der Glowies für heiße Tage: <strong>Kollagen Plus Lemon</strong> eiskalt in Wasser 🍋, <strong>Strawberry</strong> als Valentinstag-Erfrischung 🍓, <strong>Kollagen Intensiv</strong> fürs Handgepäck 🧳 — und das <strong>Original</strong> für jeden Morgen, egal wo du aufwachst.</p>
+              <p>Kleiner Rechen-Tipp: Bei 25 % lohnt sich der Vorrat. <strong>Größter Vorrat = niedrigster Preis pro Paket</strong> — und dein Valentinstag ist versorgt, bevor er richtig losgeht.</p>
+              <p>Code <strong>LOVE25</strong> · noch bis 15. Februar · 👉 <strong>Link in Bio</strong></p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#MixAndMatch</span><span>#Selbstliebe</span><span>#Kollagen</span><span>#KollagenPulver</span><span>#LOVE25</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge">Link in Bio → LP2</span><span>„Wähl deine Lieblinge — 25 % auf alles"</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Poll:</b> „Team Lemon 🍋 oder Team Strawberry 🍓?"</li>
+              <li><b>Emoji-Slider:</b> „Wie sehr freust du dich auf deinen Vorrat?" 💝</li>
+              <li>Link-Sticker → LP2 unter jedem Frame</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 5 — GWP-START -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 5 · GWP-Start</span>Mo, 14. Februar</div>
+          <div class="fmt-tags"><span class="fmt">🎬 Reel (Unboxing)</span><span class="fmt fmt--story">＋ Story</span><span class="fmt fmt--sale">Valentins-Überraschung live</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <div class="visual-mini" aria-hidden="true">
+                <div class="postcard pc-l" style="width:150px"><img src="assets/valentins-ueberraschung.png" alt=""><div class="pc-cap" style="font-size:.72rem">Gratis · Wert · FLAG:ZAHL €</div></div>
+                <span class="stamp--dashed stamp" style="font-weight:700; color:var(--sale); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em">Gratis ab 69 €</span>
+              </div>
+              <p><strong>Valentins-Überraschung-Unboxing-Reel:</strong> Die Valentins-Überraschung liegt auf einem Kerzenlicht-Moments-Verlauf (Orange-Tint → Creme). Hände packen sie für die Strandtasche: Postkarte, Wachssiegel, Mini-Essentials „fallen" hinein. Stop-Motion-Finale: Wachssiegel-Stempel in Sale-Rot klatscht ins Bild — <strong>„GRATIS — Wert · FLAG:ZAHL €"</strong>.</p>
+              <p>Zweiter Frame für den Feed: Überraschung als Liebesbriefemotiv mit Poststempel „20.–15. Februar" und Zeile <em>„Wohin dich die Liebe auch bringt — dein Glow reist mit."</em></p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">🎁 Ab heute legen wir dir etwas dazu — gratis.</p>
+              <p>Die letzten 3 Tage der Valentinstag Days feiern wir mit einem Geschenk: Ab 79&nbsp;€ Bestellwert legen wir dir die <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €) automatisch</strong> in den Warenkorb. Kein Code, kein Extra-Klick.</p>
+              <p><strong>Wohin dich die Liebe auch bringt — dein Glow reist mit:</strong> Die Überraschung ist der Platz für alles, was diesen Valentinstag mit dir reist. Strandtasche, Handgepäck, Wochenendtrip.</p>
+              <p>Ganz ehrlich: <strong>Sie ist wirklich limitiert.</strong> Wenn sie weg ist, ist sie weg — und nach Montag gibt es sie gar nicht mehr.</p>
+              <p>25 % mit <strong>LOVE25</strong> + gratis Valentins-Überraschung — nur bis Montag, 23:59. 👉 <strong>Link in Bio</strong></p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#LiebeDurchDieHaut</span><span>#TakeYourGlowWithYou</span><span>#GratisGeschenk</span><span>#Selbstliebe</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge">Link in Bio → LP2</span><span>„Überraschung sichern, bevor sie weg ist" — Überraschung = shareable Moment</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Countdown-Sticker startet HEUTE</b> — echtes Ende: Mi, 15.2., 23:59 (erst jetzt ehrlich)</li>
+              <li>Link-Sticker → LP2 („Valentins-Überraschung ab 69 € — automatisch im Warenkorb")</li>
+              <li><b>UGC-Aufruf:</b> „Zeig uns, wohin dein Glow reist" → markiere @glow25 + #TakeYourGlowWithYou</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 6 — LAST CALL STORY-SERIE -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 6 · Last Call</span>Di, 14. Februar</div>
+          <div class="fmt-tags"><span class="fmt fmt--story">📱 Story-Serie (4 Frames)</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <p><strong>4-Frame-Story-Serie auf Sale-Glow-Hintergrund</strong> (zartes Sale-Rot-Tint oben, Creme unten), Liebesbriefe-Elemente als Sticker-Ebene, jede Karte leicht rotiert. Dramaturgie: Wecken → Vorrechnen → Aktivieren → Verknappen.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Frame-Copy (statt klassischer Caption)</h4>
+            <div class="caption-box">
+              <p class="cap-hook">Frame 1 — „Morgen ist Schluss."</p>
+              <p>Große Postkarte, Poststempel „22.07., 23:59" + <strong>Countdown-Sticker</strong>. Subline: „Danach kosten deine Lieblinge wieder das, was sie sonst kosten."</p>
+              <p class="cap-hook">Frame 2 — Savings-Math, schwarz auf weiß 🧮</p>
+              <p>Rechen-Karte im Wachssiegel-Rahmen: <strong>2× Kollagen Plus + 1× Kollagen Intensiv = <s>129,97&nbsp;€</s> → 97,48&nbsp;€.</strong> Du sparst <strong>32,49&nbsp;€</strong> — und liegst über 79&nbsp;€: <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €) gratis obendrauf.</strong> Fazit-Zeile: „Über 47&nbsp;€ Vorteil an einem Tag."</p>
+              <p class="cap-hook">Frame 3 — Poll: „Schon eingedeckt?"</p>
+              <p><strong>Poll-Sticker:</strong> „✅ Längst bestellt" / „🙈 Ich brauch den Link" — darunter direkt der <strong>Link-Sticker → LP2</strong>.</p>
+              <p class="cap-hook">Frame 4 — Die Überraschung wird knapp.</p>
+              <p>Valentins-Überraschung als Liebesbriefemotiv, Stempel „nur solange der Vorrat reicht". Copy: „Die Valentins-Überraschung ist real limitiert — wir drucken keine nach. Morgen 23:59 ist endgültig Schluss." + Countdown-Sticker + Link-Sticker.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>—</span><span class="muted">Story: keine Hashtags, Sticker übernehmen die Reichweite</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge">Link-Sticker → LP2</span><span>in Frame 3 &amp; 4 — ein Tap statt „Link in Bio"</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Countdown-Sticker</b> in Frame 1 + 4 (Ende 15.2., 23:59 — echt)</li>
+              <li><b>Poll-Sticker</b> in Frame 3 (Interaktion pusht die Serie im Ranking)</li>
+              <li>Savings-Math als speicherbares Sticker-Design (Save/Share-Moment)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- POST 7 — FINAL HOURS -->
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-date"><span>Post 7 · Final Hours</span>Mi, 15. Februar</div>
+          <div class="fmt-tags"><span class="fmt">🎬 Reel</span><span class="fmt fmt--story">＋ Story</span><span class="fmt fmt--sale">Letzter Tag</span></div>
+        </div>
+        <div class="post-body">
+          <div class="post-block">
+            <h4>🎨 Visual-Direction</h4>
+            <div class="visual-box">
+              <p><strong>Kerzenlicht-Moments-Finale (kurzes Reel, 8–12 Sek.):</strong> Zeitraffer-Kerzenlicht-Moment im Sunset-Verlauf, davor die Produkt-Collage als Liebesbriefe-Silhouetten. Eine Hand dreht die letzte Postkarte um — Rückseite: <em>„Letzte Chance. Dein Deal geht um 23:59 offline."</em> Darüber der −25%-Stempel + tickende Uhr-Grafik in Sale-Rot.</p>
+              <p>Story-Version: identisches Motiv als Standbild mit Countdown-Sticker (letzte Stunden) + Link-Sticker.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>✍️ Caption</h4>
+            <div class="caption-box">
+              <p class="cap-hook">Heute Nacht um 23:59 ist der Deal vorbei.</p>
+              <p>Du hast zwei Möglichkeiten:</p>
+              <p><strong>Option 1:</strong> Du wartest. Morgen früh sind die 25 % weg, die Valentins-Überraschung ist Geschichte — und der Alltag zieht weiter an deiner Haut vorbei.</p>
+              <p><strong>Option 2:</strong> Du sicherst dir jetzt deinen Glow — 25 % auf alles mit <strong>LOVE25</strong>, ab 79&nbsp;€ die <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €) gratis</strong> dazu, solange der Vorrat reicht.</p>
+              <p>Die Zeit wartet nicht. Dein Kollagen auch nicht. <strong>Warum solltest du?</strong></p>
+              <p>👉 <strong>Link in Bio</strong> — bis heute Nacht, 23:59.</p>
+            </div>
+          </div>
+          <div class="post-block">
+            <h4>#️⃣ Hashtags</h4>
+            <div class="hashtags"><span>#glow25</span><span>#Valentinstag</span><span>#LastCall</span><span>#Selbstliebe</span><span>#LOVE25</span></div>
+          </div>
+          <div class="post-block">
+            <h4>🎯 CTA</h4>
+            <div class="cta-row"><span class="sale-badge">Link in Bio → LP2</span><span>EIN Argument, EIN Countdown, EIN CTA — sonst nichts</span></div>
+          </div>
+          <div class="post-block">
+            <h4>📱 Story-Elemente</h4>
+            <ul class="story-list">
+              <li><b>Countdown-Sticker</b> „endet heute 23:59" (letzte Stunden, echtes Ende)</li>
+              <li>Link-Sticker → LP2 groß und mittig</li>
+              <li>Abends 20 Uhr: letzter Story-Frame <b>„Noch 4 Stunden"</b> — nur Uhr + Link</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. UGC-ANGLE -->
+<section class="bg-love-sunset">
+  <div class="wrap ugc-grid">
+    <div>
+      <span class="kicker">UGC-Angle · ab 14. Februar</span>
+      <h2>„Take your glow with you" — die Community zeigt ihren Urlaubs-Glow</h2>
+      <p class="lead">Die Valentins-Überraschung ist der physische Anker der Kampagne: ein Motiv, das Glowies <strong>von selbst fotografieren wollen</strong>. Wir machen daraus den shareable Moment des Finales.</p>
+      <ol class="ugc-steps">
+        <li><strong>Aufruf</strong> in Post 5 + Stories: „Zeig uns, wohin dein Glow reist" — Überraschung oder Paket am Urlaubsort (Strand, Balkon, Berghütte, Poolrand).</li>
+        <li><strong>Markieren:</strong> @glow25 + <strong>#TakeYourGlowWithYou</strong> — die besten Einsendungen reposten wir täglich in den Stories (Liebesbriefe-Rahmen als Repost-Template, Ort als Poststempel).</li>
+        <li><strong>Belohnung:</strong> Feature auf dem Kanal + Community-Gefühl statt Gewinnspiel-Bürokratie — die Überraschung selbst ist der Sammel-Anreiz. <!-- FLAG:LEGAL — falls doch Verlosung/Incentive ergänzt wird: Gewinnspiel-Bedingungen & Plattform-Regeln prüfen --></li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">Nach Sale-Ende weiterlaufen lassen: #TakeYourGlowWithYou trägt die Selbstliebe-Story bis in den August — Content-Vorrat für die Post-Sale-Phase.</p>
+      <div class="tcard" style="margin-top:var(--sp-6)">
+        <div class="stars">★★★★★</div>
+        <p>„<strong>Ich dachte, im Urlaub lasse ich die Routine einfach ausfallen.</strong> Dann kam die Valentins-Überraschung mit — und mein Kollagen stand jeden Morgen neben dem Hotel-Kaffee. Zwei Wochen Meer, und mein Haar war <strong>zum ersten Mal nicht strohig</strong> nach dem Alltag."</p>
+        <div class="who">Sabine, 52 <span class="tag">Community-Stimme · (Beispiel)</span></div>
+        <!-- FLAG:TESTIMONIAL — [ECHTE, VERIFIZIERTE STIMME NÖTIG] Beispiel-Testimonial vor Verwendung durch echte UGC-Einsendung ersetzen -->
+      </div>
+    </div>
+    <div class="ugc-visual" aria-hidden="true">
+      <div class="postcard pc-l">
+        <img src="assets/valentins-ueberraschung.png" alt="">
+        <div class="pc-cap">Grüße vom Strand 🏖️</div>
+      </div>
+      <div class="postcard pc-r">
+        <img src="assets/kollagen-plus.jpg" alt="">
+        <div class="pc-cap">#TakeYourGlowWithYou</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. POSTING-KALENDER -->
+<section>
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-8)">
+      <span class="kicker">Auf einen Blick</span>
+      <h2>Posting-Kalender</h2>
+      <p class="lead" style="max-width:var(--maxw); margin-left:auto; margin-right:auto">Jeder Post hat genau <strong>einen Job</strong>. Countdown-Sticker erst ab 14. Februar — ehrliche Urgency statt Dauer-Alarm.</p>
+    </div>
+    <div class="cal-wrap">
+      <table class="cal">
+        <thead>
+          <tr><th>Datum</th><th>Phase</th><th>Format</th><th>Job des Posts / Hook</th><th>CTA</th><th>Story-Extras</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Mo 14.7.</b></td><td>Pre-Tease I</td><td><span class="fmt">Feed</span></td>
+            <td><b>Neugier wecken.</b> „Post für dich. 💝" — Postkarte, kein Produkt, kein Code.</td>
+            <td>Glocke aktivieren 🔔</td><td>Countdown-Sticker auf 11.2. · Frage-Sticker</td>
+          </tr>
+          <tr>
+            <td><b>Di 10.2.</b></td><td>Pre-Tease II</td><td><span class="fmt">Reel</span></td>
+            <td><b>Vorfreude zuspitzen.</b> „POV: Dein Glow fährt mit in den Urlaub 🧳"</td>
+            <td>Speichern &amp; morgen wiederkommen</td><td>Countdown-Sticker · Rosenblätter-Poll</td>
+          </tr>
+          <tr class="cal-sale">
+            <td><b>Do 11.2.</b></td><td><b>Launch</b></td><td><span class="fmt">Carousel</span></td>
+            <td><b>Offer klar &amp; vollständig.</b> „Es ist so weit: 25 % auf ALLES. 💝" + LOVE25</td>
+            <td><b>Link in Bio → LP2</b></td><td>Link-Sticker · −25%-Stempel-GIF · KEIN Countdown</td>
+          </tr>
+          <tr>
+            <td><b>Sa 13.2.</b></td><td>Mid-Sale</td><td><span class="fmt">Reel/GIF</span></td>
+            <td><b>Mix &amp; Match + Stock-up.</b> „25 % auf alles. Du wählst. 💝"</td>
+            <td>Link in Bio → LP2</td><td>Lemon/Strawberry-Poll · Emoji-Slider</td>
+          </tr>
+          <tr class="cal-sale">
+            <td><b>Mo 14.2.</b></td><td><b>GWP-Start</b></td><td><span class="fmt">Reel</span></td>
+            <td><b>Zweiter Kauf-Grund.</b> „🎁 Ab heute legen wir dir etwas dazu — gratis." Valentins-Überraschung (Wert · FLAG:ZAHL €) ab 69 €</td>
+            <td>Link in Bio → LP2</td><td><b>Countdown startet</b> (Ende 15.2., 23:59) · UGC-Aufruf</td>
+          </tr>
+          <tr>
+            <td><b>Di 14.2.</b></td><td>Last Call</td><td><span class="fmt fmt--story">Story-Serie</span></td>
+            <td><b>Ehrlich verknappen + vorrechnen.</b> „Morgen ist Schluss." + Savings-Math</td>
+            <td>Link-Sticker → LP2</td><td>Countdown · Poll „Schon eingedeckt?" · Überraschungs-Knappheit</td>
+          </tr>
+          <tr class="cal-sale">
+            <td><b>Mi 15.2.</b></td><td><b>Final Hours</b></td><td><span class="fmt">Reel</span></td>
+            <td><b>Weggabelung.</b> „Heute Nacht um 23:59 ist der Deal vorbei."</td>
+            <td>Link in Bio → LP2</td><td>Countdown letzte Stunden · 20-Uhr-Frame „Noch 4 Stunden"</td>
+          </tr>
+          <tr>
+            <td><b>14.2.–15.2.</b></td><td>UGC laufend</td><td><span class="fmt fmt--story">Story-Reposts</span></td>
+            <td><b>Community-Beweis.</b> #TakeYourGlowWithYou-Einsendungen im Liebesbriefe-Repost-Rahmen</td>
+            <td>Link-Sticker → LP2</td><td>tägliche Reposts · Ort als Poststempel</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cta-sub center" style="margin-top:var(--sp-4)">Alle Links führen auf LP2 (öffentliche Short-Copy-Page); Code LOVE25 wird via UTM automatisch angewendet.</p>
+  </div>
+</section>
+
+<!-- 8. WAS DU NOCH BRAUCHST (gesammelte Flags) -->
+<section class="bg-cream3">
+  <div class="col">
+    <span class="kicker">Vor Freigabe</span>
+    <h2>Was du noch brauchst</h2>
+    <ul class="story-list">
+      <li><b>[BELEG NÖTIG]</b> Zeit/Kollagen-Claim (Post 3): Studie beschaffen + Claim-konforme Formulierung freigeben — Kern-Hook der Kampagne.</li>
+      <li><b>[ECHTE STIMMEN NÖTIG]</b> UGC-Beispiel-Testimonial (Sabine, 52) vor Verwendung durch verifizierte Community-Stimme ersetzen.</li>
+      <li><b>[LEGAL PRÜFEN]</b> Falls der UGC-Aufruf um eine Verlosung ergänzt wird: Gewinnspiel-Bedingungen &amp; Plattform-Regeln prüfen.</li>
+      <li><b>[ECHTER SHOOT EMPFOHLEN]</b> Liebesbriefe-/Rosenblätter-/Unboxing-Motive produzieren (Look-&amp;-Feel-Referenzbild als Briefing-Anker); Trend-Sounds für Reels kurz vor Posting prüfen.</li>
+      <li><b>[ZAHL PRÜFEN]</b> Savings-Math in Post 6 (129,97 € → 97,48 €, Ersparnis 32,49 €) final gegen Live-Preise abgleichen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9. FOOTER -->
+<footer>
+  <div class="wrap">
+    <span class="logo">glow<sup>25</sup></span>
+    <nav class="fnav" aria-label="Footer-Navigation">
+      <a href="homepage.html">Homepage</a>
+      <a href="plp.html">Summer-Glow-PLP</a>
+      <a href="pdp.html">PDP</a>
+      <a href="cart.html">Warenkorb</a>
+    </nav>
+    <span>© 2020 – 2026 www.glow25.de · Demo: Organic-Social-Plan Valentinstags Glow 2026</span>
+  </div>
+</footer>
+
+<!-- HUB-CHIP -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- STICKY-MOBILE-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Zum Plan</a>
+</div>
+
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ (kein Evergreen-Fake) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Sticky-Mobile-CTA — erscheint, sobald der Post-Plan im Viewport war */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+
+/* Topbar exakt unter die Countdown-Bar setzen (Bar-Höhe variiert responsive) */
+(function(){
+  var bar=document.querySelector('.countdown-bar'), tb=document.querySelector('.topbar');
+  if(!bar||!tb)return;
+  function fit(){ tb.style.top=bar.offsetHeight+'px'; }
+  fit(); window.addEventListener('resize',fit);
+})();
+</script>
+
+</body>
+</html>

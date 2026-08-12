@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM-Mail-Sequenz (6 Mails) — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:var(--sp-6)}
+.nav a{font-family:var(--font-body); font-weight:600; font-size:.95rem; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+@media(max-width:640px){.nav{gap:var(--sp-4)} .nav a{font-size:.86rem}}
+
+/* ===== Sale-Badges & Preise ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+.price-row{display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1.05rem; font-weight:500}
+.price-sale{font-family:var(--font-head); font-weight:700; font-size:2.2rem; color:var(--sale); line-height:1}
+.price-save{font-size:.85rem; font-weight:700; background:var(--sale-tint); color:var(--sale); padding:4px 12px; border-radius:100px}
+.stamp--dashed{border:2px dashed var(--sale); border-radius:4px; padding:10px 16px; background:#fff}
+
+/* ===== Produktfarben-Soft-Hintergründe (für Foto-Platzhalter) ===== */
+.product-soft{background:var(--phue, var(--cream-2)); border-radius:14px; padding:24px}
+.ph-collagen{--phue:var(--orange-tint)}
+.ph-lemon{--phue:#faf5e0}
+.ph-berry{--phue:#f9edf0}
+.ph-neutral{--phue:var(--cream-3)}
+
+/* ===== Foto-Platzhalter-Kachel (Pattern fürs Kreativ-Team) ===== */
+.photo-tile{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:var(--phue, var(--cream-2)); border:1.5px dashed var(--gold); border-radius:10px;
+  padding:var(--sp-6) var(--sp-4); text-align:center; margin:0 0 16px}
+.photo-tile .pt-icon{font-size:2rem; line-height:1}
+.photo-tile .pt-label{font-family:var(--font-body); font-weight:700; font-size:.74rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--brand)}
+.photo-tile .pt-prompt{font-size:.82rem; color:var(--muted); line-height:1.45; margin:0; max-width:100%;
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; hyphens:none}
+
+/* ===== Sequenz-Timeline (Übersicht oben) ===== */
+.seq{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4); margin-top:var(--sp-8)}
+.seq a{display:flex; flex-direction:column; gap:4px; background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:var(--r); padding:var(--sp-4); text-decoration:none; color:var(--brand);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.seq a:hover{transform:translateY(-3px); border-color:var(--orange-light); box-shadow:0 12px 30px rgba(75,51,52,.12)}
+.seq .d{font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--sale)}
+.seq .t{font-family:var(--font-head); font-weight:700; font-size:1.05rem; line-height:1.2}
+.seq .j{font-size:.82rem; color:var(--muted)}
+@media(max-width:900px){.seq{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.seq{grid-template-columns:1fr}}
+
+/* ===== Mail-Reihen: Meta-Panel + Phone-Frame (Zickzack) ===== */
+.mail-row{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:var(--sp-12); align-items:start; max-width:var(--wide); margin:0 auto; padding:0 28px}
+.mail-row .phone-wrap{order:2}
+.mail-row.rev .phone-wrap{order:0}
+@media(max-width:900px){
+  .mail-row{grid-template-columns:1fr; gap:var(--sp-8)}
+  .mail-row .phone-wrap,.mail-row.rev .phone-wrap{order:2}
+}
+
+/* Meta-Panel */
+.meta{position:sticky; top:120px}
+.meta .mail-no{display:inline-flex; align-items:center; gap:10px; margin-bottom:var(--sp-4)}
+.meta .mail-no .n{width:44px; height:44px; border-radius:50%; background:var(--brand); color:var(--gold-light);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:700; font-size:1.15rem}
+.meta .mail-no .d{font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; color:var(--sale)}
+.meta-grid{display:grid; gap:var(--sp-4); margin-top:var(--sp-6)}
+.meta-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r); padding:var(--sp-4) 20px}
+.meta-card .lbl{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:4px}
+.meta-card .val{font-size:.98rem; line-height:1.45}
+.meta-card .val b{font-weight:700}
+.meta-card.ab{border-left:3px solid var(--orange)}
+@media(max-width:900px){.meta{position:static}}
+
+/* GWP-Hinweis-Chip (interne Doku: Inhalt ist zeitgesteuert) */
+.gwp-chip{display:inline-flex; align-items:center; gap:6px; background:var(--sale-tint); border:1.5px dashed var(--sale);
+  color:var(--sale); font-family:var(--font-body); font-weight:700; font-size:.76rem; text-transform:uppercase;
+  letter-spacing:.06em; padding:6px 14px; border-radius:100px; margin-bottom:var(--sp-4)}
+
+/* Demo-Note (GWP-Zeitsteuerung, wie lp1) */
+.demo-note{max-width:var(--wide); margin:0 auto; background:var(--paper); border:1.5px dashed var(--sale);
+  border-radius:var(--r-form); padding:var(--sp-4) 20px; font-size:.92rem; line-height:1.55}
+.demo-note button{font-family:var(--font-body); font-weight:700; font-size:.82rem; color:var(--sale);
+  background:var(--sale-tint); border:1px solid var(--sale); border-radius:100px; padding:6px 16px;
+  cursor:pointer; margin-top:8px}
+.demo-note button:hover{background:var(--sale); color:#fff}
+.gwp-phase1-hidden{display:none !important}
+
+/* Phone-Frame (Mobile-Mail-Mockup) */
+.phone{width:100%; max-width:420px; margin:0 auto; background:var(--brand); border-radius:40px; padding:12px;
+  box-shadow:0 30px 70px rgba(75,51,52,.28)}
+.phone-screen{background:#fff; border-radius:30px; overflow:hidden}
+.phone-status{display:flex; justify-content:space-between; align-items:center; padding:10px 22px 6px;
+  font-size:.72rem; font-weight:700; color:var(--brand); background:var(--cream-2)}
+.mailhead{background:var(--cream-2); border-bottom:1px solid var(--cream-4); padding:12px 20px 16px}
+.mailhead .from{display:flex; align-items:center; gap:10px}
+.mailhead .avatar{width:36px; height:36px; border-radius:50%; background:var(--brand); color:var(--gold-light);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; font-size:1rem; flex:none}
+.mailhead .from-name{font-weight:700; font-size:.92rem; line-height:1.25}
+.mailhead .from-mail{font-size:.76rem; color:var(--muted)}
+.mailhead .subject{font-family:var(--font-head); font-weight:700; font-size:1.02rem; line-height:1.3; margin-top:10px; hyphens:none}
+.mailhead .preheader{font-size:.82rem; color:var(--muted); line-height:1.4; margin-top:3px}
+
+/* E-Mail-Body im Frame */
+.mailbody{font-size:15px; line-height:1.6; color:var(--brand); background:#fff}
+.mailbody p{margin:0 0 .95rem}
+.em-bar{background:var(--sale); color:#fff; text-align:center; font-size:.72rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; padding:7px 14px}
+.em-bar .code{background:#fff; color:var(--sale); border-radius:4px; padding:1px 7px; margin:0 3px}
+.em-logo{text-align:center; padding:18px 0 6px; font-family:var(--font-serif); font-weight:700; font-size:1.5rem; color:var(--brand)}
+.em-logo sup{font-size:.42em}
+.em-inner{padding:10px 24px 26px}
+.em-kicker{display:block; text-align:center; font-size:.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--orange-dark); margin-bottom:8px}
+.em-h1{font-family:var(--font-head); font-weight:700; font-size:1.5rem; line-height:1.2; text-align:center;
+  color:var(--brand); margin-bottom:14px; hyphens:none}
+.em-h2{font-family:var(--font-head); font-weight:700; font-size:1.12rem; line-height:1.3; color:var(--brand); margin:18px 0 8px; hyphens:none}
+.em-hero{border-radius:10px; overflow:hidden; margin:0 0 16px; background:var(--cream-2); position:relative}
+.em-hero img{display:block; width:100%; height:190px; object-fit:cover}
+.em-hero img.is-product{object-fit:contain; padding:14px; background:var(--orange-tint)}
+.em-hero .play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center}
+.em-hero .play span{width:58px; height:58px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--sale);
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem; box-shadow:0 8px 24px rgba(75,51,52,.3)}
+.em-btn{display:block; text-align:center; background:var(--orange-dark); color:#fff !important; font-weight:600;
+  text-transform:uppercase; letter-spacing:.09em; font-size:.82rem; text-decoration:none; border-radius:var(--r);
+  padding:15px 18px; margin:18px 0 6px; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.em-btn:hover{background:var(--orange-darker)}
+.em-btn--sale{background:var(--sale); box-shadow:0 6px 18px rgba(176,70,88,.3)}
+.em-btn--sale:hover{background:#8d001c}
+.em-sub{text-align:center; font-size:.76rem; color:var(--muted); margin:0 0 4px}
+.em-codebox{border:2px dashed var(--sale); border-radius:4px; background:#fff; text-align:center; padding:14px; margin:16px 0}
+.em-codebox .c{font-family:var(--font-head); font-weight:700; font-size:1.5rem; letter-spacing:.14em; color:var(--sale)}
+.em-codebox .s{font-size:.76rem; color:var(--muted); display:block; margin-top:2px}
+.em-prod{display:flex; gap:12px; align-items:center; border:1px solid var(--cream-4); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--paper)}
+.em-prod img{width:64px; height:64px; object-fit:contain; flex:none; background:var(--cream-2); border-radius:8px; padding:6px}
+.em-prod .pt{font-weight:700; font-size:.9rem; line-height:1.25}
+.em-prod .pp{font-size:.85rem; margin-top:2px}
+.em-prod .pp .old{color:var(--muted); text-decoration:line-through; margin-right:6px; font-size:.8rem}
+.em-prod .pp .new{color:var(--sale); font-weight:700; font-size:1rem}
+.em-math{background:var(--cream-2); border:1px solid var(--cream-4); border-radius:10px; padding:14px 16px; margin:14px 0; font-size:.88rem}
+.em-math .row{display:flex; justify-content:space-between; gap:12px; padding:3px 0}
+.em-math .row.total{border-top:1px solid var(--cream-4); margin-top:6px; padding-top:8px; font-weight:700}
+.em-math .neg{color:var(--sale); font-weight:700}
+.em-math .free{color:var(--success); font-weight:700}
+.em-note{background:var(--cream-2); border-radius:8px; padding:10px 14px; font-size:.8rem; color:var(--coffee-400); margin:12px 0}
+.em-gwp{display:flex; gap:14px; align-items:center; background:var(--sale-tint); border-radius:10px; padding:12px 14px; margin:14px 0}
+.em-gwp img{width:84px; height:84px; object-fit:contain; flex:none}
+.em-gwp .gt{font-size:.86rem; line-height:1.4}
+.em-tcard{background:var(--cream-2); border:1px solid var(--cream-4); border-radius:10px; padding:14px 16px; margin:14px 0; font-size:.88rem}
+.em-tcard .stars{color:var(--gold); letter-spacing:2px; margin-bottom:6px; font-size:.85rem}
+.em-tcard .who{margin-top:6px; font-weight:600; font-size:.8rem}
+.em-tcard .who span{color:var(--muted); font-weight:500}
+.em-cd{display:flex; justify-content:center; gap:8px; margin:14px 0}
+.em-cd .u{background:var(--brand); color:#fff; border-radius:8px; padding:8px 0; width:64px; text-align:center}
+.em-cd .u b{display:block; font-family:var(--font-head); font-size:1.25rem; font-variant-numeric:tabular-nums}
+.em-cd .u span{font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; opacity:.75}
+.em-faq-q{font-weight:700; font-size:.95rem; margin:14px 0 2px; hyphens:none}
+.em-faq-a{font-size:.88rem; color:var(--coffee-400); margin:0 0 .6rem !important}
+.em-footer{border-top:1px solid var(--cream-4); background:var(--cream-2); text-align:center; padding:16px 24px 22px; font-size:.72rem; color:var(--muted); line-height:1.6}
+.em-footer a{color:var(--muted)}
+
+/* Plain-Text-Mail (persönliche Rafael-Mail — bewusst OHNE Design-Blöcke) */
+.em-plain{white-space:pre-wrap; padding:18px 24px 26px; font-size:.92rem; line-height:1.75; color:var(--brand); hyphens:none}
+.em-plain a{color:var(--orange-dark); word-break:break-all}
+
+/* ===== Sequenz-Übersichtstabelle ===== */
+.seq-table-wrap{overflow-x:auto; margin-top:var(--sp-8)}
+.seq-table{width:100%; min-width:760px; border-collapse:separate; border-spacing:0; background:var(--paper);
+  border:1px solid var(--cream-4); border-radius:var(--r-form); overflow:hidden; font-size:.92rem}
+.seq-table th{background:var(--brand); color:var(--cream); text-align:left; padding:12px 16px;
+  font-family:var(--font-body); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:.74rem}
+.seq-table td{padding:12px 16px; border-top:1px solid var(--cream-4); vertical-align:top; line-height:1.5}
+.seq-table tr:nth-child(even) td{background:var(--cream-2)}
+.seq-table .day{white-space:nowrap; font-weight:700; color:var(--sale)}
+.seq-table .mn{font-weight:700}
+
+/* ===== Flag-Liste ===== */
+.flaglist{list-style:none; max-width:var(--maxw); margin:0 auto}
+.flaglist li{background:var(--paper); border:1px solid var(--cream-4); border-left:3px solid var(--sale);
+  border-radius:var(--r); padding:14px 18px; margin-bottom:12px; font-size:.95rem}
+.flaglist b{color:var(--sale)}
+
+/* ===== Hub-Chip ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+/* ===== Footer ===== */
+.site-footer{background:var(--brand); color:var(--cream); padding:var(--sp-12) 0}
+.site-footer .wrap{display:flex; justify-content:space-between; align-items:center; gap:var(--sp-4); flex-wrap:wrap}
+.site-footer .logo{color:var(--cream)}
+.site-footer p{margin:0; font-size:.85rem; opacity:.8}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+  .mail-row{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (identisch auf allen Seiten) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="nav">
+      <a href="plp.html">Unsere Produkte</a>
+      <a href="plp.html" class="nav-sale">💝 Valentinstags Glow</a>
+      <a href="cart.html">Warenkorb 🛒</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 3. INTRO ===== -->
+<section class="bg-love-hero">
+  <div class="col center">
+    <span class="kicker">CRM · E-Mail-Sequenz · 10.–15. Februar 2027 (T−1 + 5 Sale-Tage)</span>
+    <h1>6 Kern-Mails. 5 Tage.<br>Ein Valentinstag.</h1>
+    <!-- FLAG:COPY — Die vorliegende Sequenz enthält noch 8 Mails aus dem Summer-Glow-Muster (7-Tage-Sale). Für den Flash-Sale (5 Tage: 11.–15.2.) auf 6 Mails komprimieren: (1) Tease T−1 [10.2. 18:00], (2) Launch [11.2. 08:00, „(1/5)"], (3) Story [12.2. 11:30, „(2/5)"], (4) Halbzeit [13.2. 09:00, „(3/5)"], (5) GWP-Reveal+Regret [14.2. 08:00, „(4/5)"], (6) Final Hours [15.2. 18:30, „(5/5)"]. Zusatz: VIP-Mail 1b (10.2. abends), Founder-Plain-Text (14.2. morgens, teilt sich Zähler), Post-Purchase-Trigger (+30 Min nach Kauf). Die untenstehenden Mail-Karten sind bereits Themen-übersetzt (Bag→Überraschung, Daten, Farben) — Job/Zeit-Zuordnung final abstimmen. Siehe docs/campaign-brief.md §5.6. -->
+    <p class="lead" style="margin-top:var(--sp-4)">Die Dramaturgie — jede Mail mit genau <strong>einem Job</strong>: Neugier → Frühzugang (VIP) → Offer → Story → Vertrauen → Rechnung → Geschenk → Persönlich → Verknappung → Entscheidung, plus eine <strong>Post-Purchase-Trigger-Mail</strong> für Käuferinnen. Ab der Launch-Mail trägt jeder Betreff den Sale-Tag: <strong>(1/5)</strong> bis <strong>(FLAG: über 5)</strong>. Merge-Tag <strong>{{Vorname}}</strong> in Anrede, Betreff-Varianten und Deep-Links.</p>
+    <div class="seq">
+      <a href="#mail-1"><span class="d">Mi 10.2. · T−1</span><span class="t">Tease</span><span class="j">Neugier, kein Code</span></a>
+      <a href="#mail-1b"><span class="d">Mi 10.2. · VIP</span><span class="t">Frühzugang</span><span class="j">Nur VIP/Top-Glowies</span></a>
+      <a href="#mail-2"><span class="d">Do 11.2. · Tag 1</span><span class="t">25 % auf alles</span><span class="j">Offer komplett, Mix &amp; Match</span></a>
+      <a href="#mail-3"><span class="d">Fr 12.2. · Tag 2</span><span class="t">Zeit-Hook</span><span class="j">Edukativ, Video-Verweis</span></a>
+      <a href="#mail-4"><span class="d">Sa 13.2. · Tag 3</span><span class="t">„Wo ist der Haken?"</span><span class="j">FAQ-Stil, Garantie</span></a>
+      <a href="#mail-5"><span class="d">So 13.2. · Tag 4</span><span class="t">Sonntagsrechnung</span><span class="j">1 € am Tag, Vorrats-Math</span></a>
+      <a href="#mail-6"><span class="d">Mo 14.2. · Tag 5</span><span class="t">Wir legen was drauf</span><span class="j"><span class="gwp-gated">Valentins-Überraschung-Überraschung</span></span></a>
+      <a href="#mail-7"><span class="d">Di 14.2. · Tag 6</span><span class="t">Persönlich</span><span class="j">Plain-Text von Rafael</span></a>
+      <a href="#mail-8"><span class="d">Di 14.2. · Tag 6</span><span class="t">Regret-Framing</span><span class="j">Nur Nicht-Käuferinnen</span></a>
+      <a href="#mail-9"><span class="d">Mi 15.2. · Tag 7</span><span class="t">Letzte Stunden</span><span class="j">Eine Headline, ein CTA</span></a>
+      <a href="#mail-pp"><span class="d">Trigger · +30 Min</span><span class="t">Post-Purchase</span><span class="j">Nur Käuferinnen</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 1 — TEASE (Mi 10.2., T−1) ============ -->
+<section id="mail-1" class="bg-cream">
+  <div class="mail-row">
+    <div class="meta">
+      <div class="mail-no"><span class="n">1</span><span class="d">Mi, 10. Februar · T−1 · Tease</span></div>
+      <h2>Tease: Neugier ohne ein einziges Detail</h2>
+      <p class="muted">Ein Job: die zweite Öffnung morgen früh sichern. Kein Code, keine Prozentzahl, kein Produkt — wer heute schon verrät, was kommt, verschenkt den Launch-Moment. Nur Exklusivität („du zuerst") und ein konkreter Termin.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Gesamte aktive CRM-Liste</b> (Newsletter + Kundinnen, engaged ≤ 90 Tage), <b>ohne VIP/Top-Glowies</b> — die bekommen zeitgleich Mail 1b mit echtem Frühzugang statt Teaser.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>18:00 Uhr</b> — Feierabend-Slot: hohe Öffnung, und „morgen früh um 8" fühlt sich greifbar nah an.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„{{Vorname}}, stell dir den Wecker für morgen früh" — Test: unpersönliche Neugier (A) vs. Vorname + konkreter Mikro-Auftrag (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>18:02</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">Morgen ändert sich hier etwas</div>
+            <div class="preheader">Du erfährst es zuerst — mehr dürfen wir heute noch nicht verraten …</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Nur für dich · Ab morgen</span>
+              <div class="em-h1">Morgen ändert sich hier etwas.</div>
+              <div class="photo-tile ph-collagen" data-prompt="Photorealistic still life: a closed cream-colored envelope with a golden wax seal resting on a sun-drenched linen tablecloth beside a vintage blank postcard and two small seashells, soft warm morning window light, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography, shallow depth of field, no text, no logos.">
+                <span class="pt-icon">📸</span>
+                <span class="pt-label">Foto-Platzhalter</span>
+                <p class="pt-prompt">Photorealistic still life: a closed cream-colored envelope with a golden wax seal resting on a sun-drenched linen tablecloth beside a vintage blank postcard and two small seashells, soft warm morning window light, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography, shallow depth of field, no text, no logos.</p>
+              </div>
+              <p>Liebe {{Vorname}},</p>
+              <p>du gehörst zu den Frauen, die es <strong>zuerst</strong> erfahren — noch bevor wir es irgendwo sonst zeigen.</p>
+              <p>Morgen früh um 8 Uhr beginnt bei glow25 etwas, das es <strong>in dieser Form noch nie gab</strong>.<!-- FLAG:ZAHL — „noch nie gab" (Erstmaligkeit sitewide-Rabatt) gegen Promo-Historie prüfen --> Nicht für ein Produkt. Nicht für ein Bundle. Mehr dürfen wir heute wirklich noch nicht sagen.</p>
+              <p>Nur so viel: Es hat mit deinem Valentinstag zu tun. Und es dauert genau <strong>sieben Tage</strong>.</p>
+              <p>Stell dir den Wecker. Es lohnt sich.</p>
+              <a class="em-btn" href="homepage.html">Morgen ab 8 Uhr: glow25.de</a>
+              <p class="em-sub">Kein Code nötig — du wirst es nicht übersehen.</p>
+              <p style="margin-top:14px">Bis morgen,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · Du erhältst diese Mail, weil du Teil der Glow Community bist.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 1b — VIP-FRÜHZUGANG (Mi 10.2., 18:00) ============ -->
+<section id="mail-1b" class="bg-cream3">
+  <div class="mail-row rev">
+    <div class="meta">
+      <div class="mail-no"><span class="n">1b</span><span class="d">Mi, 10. Februar · 18:00 · VIP-Frühzugang</span></div>
+      <h2>VIP: „Du zuerst" — Zugang als Privileg</h2>
+      <p class="muted">Ein Job: die besten Kundinnen VOR dem offiziellen Launch einlassen — Insider-Ton, kein Werbe-Sprech. Der Frühzugang ist das Geschenk, nicht der Rabatt: gleiche 25 % wie morgen für alle, aber 14 Stunden früher und ohne Gedränge. Kein Tages-Zähler im Betreff — diese Mail steht außerhalb der 7-Tage-Zählung.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>VIP/Top-Glowies</b> (z. B. 3+ Bestellungen in 12 Monaten oder Top-10 % Umsatz). Aus Mail 1 (Tease) unterdrückt — sie bekommen diese Mail stattdessen.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>10.2., 18:00 Uhr</b> — zeitgleich zur Tease-Mail an den Rest der Liste: Während alle anderen raten, shoppt die VIP schon.</div></div>
+        <div class="meta-card" style="border-left:3px solid var(--sale)"><div class="lbl">Kern-Regel (Briefing)</div><div class="val"><b>„VIPs bekommen Zugang, nie Extra-Rabatt."</b> Der Vorsprung ist das Privileg — der Rabatt bleibt für alle identisch (25 %). Kein separater VIP-Code, keine höhere Prozentzahl, nie.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„{{Vorname}}, dein Link ist schon scharf" — Test: Status-Frame „Du zuerst" (A) vs. Vorname + sofortige Handlung (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>18:00</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">Du zuerst: dein Frühzugang ist offen</div>
+            <div class="preheader">14 Stunden bevor es alle erfahren — dein Link ist ab sofort scharf.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Nur für dich · VIP-Frühzugang</span>
+              <div class="em-h1">Du zuerst. Wie immer.</div>
+              <p>Liebe {{Vorname}},</p>
+              <p>morgen früh um 8 Uhr öffnen wir die <strong>Valentinstag Days</strong> für alle: 25 % auf unseren kompletten Shop, sieben Tage lang. Der Rest der Liste bekommt heute Abend einen Teaser und darf raten.</p>
+              <p>Du nicht. Du gehörst zu den Glowies, bei denen wir uns nicht mit Andeutungen bedanken, sondern mit Zugang: <strong>Dein Link ist ab sofort scharf — 14 Stunden vor allen anderen.</strong></p>
+              <p>Ganz offen, weil du uns lange genug kennst: Du bekommst keinen höheren Rabatt als morgen alle anderen — <strong>bei uns bekommen VIPs Zugang, nie Extra-Rabatt.</strong> Dafür bekommst du erste Wahl beim Bestand, bevor die Lieblingssorten knapp werden, und einen Abend ohne Gedränge.</p>
+              <p>Die Vorstellung unserer Produkte sparen wir uns — du kennst sie besser als unsere Werbetexte. Nimm einfach das, was du sowieso liebst, zum besten Preis des Alltags.</p>
+              <a class="em-btn em-btn--sale" href="lp1.html?vn={{Vorname}}&amp;early=1">Meinen Frühzugang nutzen</a>
+              <p class="em-sub">Ab sofort für dich offen · Code LOVE25 im Link bereits aktiv · offizieller Start morgen, 8 Uhr</p>
+              <p style="margin-top:14px">Danke, dass es dich gibt,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · Du erhältst diese Mail, weil du zu unseren treuesten Glowies gehörst.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 2 — LAUNCH (Do 11.2. · Sale-Tag 1) ============ -->
+<section id="mail-2" class="bg-cream2">
+  <div class="mail-row">
+    <div class="meta">
+      <div class="mail-no"><span class="n">2</span><span class="d">Do, 11. Februar · Launch</span></div>
+      <h2>Launch: Das Offer, klar und komplett</h2>
+      <p class="muted">Ein Job: das komplette Angebot in einer Mail — 25 % auf ALLES, Code, Mechanik, Mix &amp; Match. Bestseller als Einstiegshilfe, Geschenk-Set „Für sie" als Perceived-Value-Held. CTA führt personalisiert auf die Long-Copy-LP für Bestandskundinnen.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Gesamte Liste</b> (DACH). CRM-Links mit UTM → Code wird im Shop automatisch angewendet. Resend an Nicht-Öffnerinnen um 19:00 mit Betreff B.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>08:00 Uhr</b> — der in Mail 1 versprochene Launch-Moment. Pünktlichkeit ist hier Teil der Glaubwürdigkeit.</div></div>
+        <div class="meta-card"><div class="lbl">Betreff-Zähler (ab hier Pflicht)</div><div class="val">Ab dieser Mail trägt jeder Betreff den <b>Sale-Tag</b>: „(1/5)" heute bis „(FLAG: über 5)" im Finale. Zählbasis ist der Kampagnen-Tag (16.–15.2.), nicht die Mail-Nummer — zwei Mails an einem Tag teilen sich dieselbe Zahl.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(1/5) Deine Valentinstag Days sind da, {{Vorname}}" — Test: Offer mit Zahl (A) vs. Kampagnen-Frame + Vorname (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>08:00</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(1/5) Es ist so weit: 25 % auf alles 💝</div>
+            <div class="preheader">7 Tage. Der ganze Shop. Du wählst deine Lieblinge — dein Code ist im Link schon aktiv.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">💝 25 % auf alles mit Code <span class="code">LOVE25</span> · bis 15.2.</div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · 11.–15. Februar</span>
+              <div class="em-h1">25 % auf alles.<br>Du wählst deine Lieblinge.</div>
+              <p>Liebe {{Vorname}},</p>
+              <p>gestern haben wir es angekündigt — heute ist es da: <strong>Zum ersten Mal bekommst du 25 % auf unseren kompletten Shop.</strong><!-- FLAG:ZAHL — Erstmaligkeit („zum ersten Mal") gegen Promo-Historie prüfen --> Kein „nur auf ausgewählte Produkte", kein vorgegebenes Paket. Alles.</p>
+              <p>Gestern Abend durften unsere Top-Glowies bereits vorab hinein — <strong>ab jetzt ist es für alle offen.</strong></p>
+              <p><strong>Mix &amp; Match heißt: deine Selbstliebe, deine Wahl.</strong> Dein Original nachfüllen, endlich die Augenpads testen, Kollagen Intensiv für den Rosenblätter — du entscheidest, was in deine Valentinstag-Routine gehört.</p>
+              <div class="em-codebox"><span class="c">LOVE25</span><span class="s">25 % auf alles · ab 30 € Bestellwert · nur bis 15. Februar, 23:59 Uhr</span></div>
+              <p><strong>⚡ Fast-Action-Bonus: Nur die ersten 1.000 Bestellungen bekommen ein Lemon-Probierpaket gratis obendrauf.</strong> Automatisch im Paket, kein Extra-Code — wer heute Morgen bestellt, ist sicher dabei.<!-- FLAG:ZAHL — Fast-Action-Kontingent 1.000 mit Logistik/Bestand Lemon-Probierpaket bestätigen --></p>
+              <p class="em-h2">Womit die meisten Glowies starten:</p>
+              <div class="em-prod"><img src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver Original mit Vitamin C"><div><div class="pt">Kollagen Pulver — Das Original mit Vitamin C</div><div class="pp"><span class="old">29,99 €</span><span class="new">22,49 €</span></div></div></div>
+              <div class="em-prod"><img src="assets/kollagen-plus.jpg" alt="Kollagen Plus"><div><div class="pt">Kollagen Plus — mit Biotin, Zink &amp; Vitamin C</div><div class="pp"><span class="old">39,99 €</span><span class="new">29,99 €</span></div></div></div>
+              <div class="em-prod"><img src="assets/kollagen-intensiv.jpg" alt="Kollagen Intensiv"><div><div class="pt">Kollagen Intensiv — dein Reisebegleiter</div><div class="pp"><span class="old">49,99 €</span><span class="new">37,49 €</span></div></div></div>
+              <div class="em-prod"><img src="assets/geschenk-set-fuer-sie.jpg" alt="Kollagen Plus Geschenk-Set „Für sie""><div><div class="pt">Geschenk-Set „Für sie" (Original + Strawberry + Lemon)</div><div class="pp"><span class="old">119,97 €</span><span class="new">89,98 €</span></div></div></div>
+              <p><strong>Und obendrauf gibt es Geschenke:</strong> der Summer-Glow-Guide (Wert 19,90 €) gratis ab 3 Monatspaketen + das Rezepte-PDF (Wert 9,90 €) gratis zu jeder Bestellung — bis zu <strong>29,80 € an Extras</strong>, zusätzlich zu deinen 25 %.</p>
+              <a class="em-btn em-btn--sale" href="lp1.html?vn={{Vorname}}">Jetzt shoppen — 25 % auf alles</a>
+              <p class="em-sub">Dein Code wird über den Link automatisch angewendet.</p>
+              <p class="em-sub">Direkt zum Angebot: <a href="lp1.html#angebot">lp1.html#angebot</a></p>
+              <div class="em-note">Gut zu wissen: Der Code gilt ab 30 € Bestellwert, nicht auf Spar-Abos (die sind dauerhaft vergünstigt) und nicht aufs Geschenk-Set „Für sie" — dort sind die 25 % schon fertig gerechnet. Kein Code-Stacking.</div>
+              <p>Sonnige Grüße,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · 60 Tage Geld-zurück-Garantie · Gratis Versand ab 29 €<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 3 — STORY / Zeit-HOOK (Fr 12.2.) ============ -->
+<section id="mail-3" class="bg-love-sunset">
+  <div class="mail-row rev">
+    <div class="meta">
+      <div class="mail-no"><span class="n">3</span><span class="d">Fr, 12. Februar · Story</span></div>
+      <h2>Story: Der ehrliche Grund für den Sale</h2>
+      <p class="muted">Ein Job: den saisonalen Bedarf begründen — nicht verkaufen, sondern erklären. Zeit, Stress und Schlafmangel als Valentinstag-Realität, das 45-Sekunden-Video als Content-Anker. Health-Claims strikt EFSA-konform, edukativer Kontext.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Gesamte Liste</b> — auch Käuferinnen von gestern: Die Story bestätigt ihre Entscheidung und trägt den Stock-up-Gedanken weiter.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>11:30 Uhr</b> — Lunch-Slot für Content-Mails: Zeit fürs Video, kein Wettbewerb mit dem Launch-Peak.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(2/5) Ausgerechnet dein Lieblings-Valentinstag …" — Test: volle Story-Headline (A) vs. offene Neugier-Lücke (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>11:30</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(2/5) Die Zeit, die du liebst, nimmt sich dein Kollagen</div>
+            <div class="preheader">Stress, Schlafmangel, Zeit — warum dein Glow gerade jetzt Aufmerksamkeit verdient. In 45 Sekunden erklärt.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">💝 25 % auf alles mit Code <span class="code">LOVE25</span> · bis 15.2.</div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Die Story dahinter</span>
+              <div class="em-h1">Die Zeit, die du liebst, nimmt sich dein Kollagen.</div>
+              <a href="lp1.html?vn={{Vorname}}" style="text-decoration:none">
+                <div class="em-hero">
+                  <img src="assets/uv-sonne-poster.png" alt="Zeit und dein Kollagen — 45-Sekunden-Video">
+                  <div class="play"><span>▶</span></div>
+                </div>
+              </a>
+              <p class="em-sub" style="margin-bottom:12px">▶ 45 Sekunden: Was der Alltag mit deinem Kollagen macht</p>
+              <p>Liebe {{Vorname}},</p>
+              <p>kennst du das Haar nach dem dritten Poolbad? Die Haut nach zwei Wochen Strand? Genau darüber wollen wir heute reden — ohne Verkaufsdruck, versprochen.</p>
+              <p><strong>Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort.</strong> Hautforscher zeigten: <strong>Zeit ist für bis zu 80&nbsp;% der sichtbaren Hautalterung verantwortlich.¹</strong> Die Jahreszeit, die dir den schönsten Glow schenkt, ist zugleich die, die ihm am meisten abverlangt — dazu Stress im Pool, Salz im Meer, trockene Luft im Flieger.<!-- FLAG:STUDIE — Zeit/Kollagen-Abbau-Aussage (Kern-Hook der Kampagne) mit Studie belegen bzw. claim-konform freigeben; 80-%-Zahl: Flament et al. 2013, Formulierung identisch mit LP1 halten, Quelle vor Versand verifizieren & verlinken --></p>
+              <p>Deshalb ist der Alltag nicht die Jahreszeit, in der du deine Routine pausierst — sondern die, in der sie am meisten zählt. Kollagen ist kein Schalter, sondern tägliche Pflege. Wie Zähneputzen.</p>
+              <div class="em-note">Gut zu wissen: <strong>Vitamin C trägt zu einer normalen Kollagenbildung für eine normale Funktion der Haut bei.</strong> Und Biotin und Zink tragen zur Erhaltung normaler Haut und Haare bei — beides steckt z.&nbsp;B. in Kollagen Plus. (Zugelassene EU-Health-Claims)</div>
+              <p>Und weil genau jetzt der Moment ist: Noch bis Montag bekommst du <strong>25 % auf alles</strong> — auf deine ganze Valentinstag-Routine.</p>
+              <p>Übrigens: Vom gratis <strong>Lemon-Probierpaket der ersten 1.000 Bestellungen</strong> ist seit gestern Morgen bereits über die Hälfte vergeben<!-- FLAG:ZAHL — Restmenge Fast-Action-Bonus live pflegen (Stand täglich aktualisieren) --> — wer es noch will, sollte nicht bis zum Wochenende warten.</p>
+              <a class="em-btn" href="lp1.html?vn={{Vorname}}">Video ansehen &amp; Routine sichern</a>
+              <p class="em-sub">Code LOVE25 — im Link schon aktiv · nur bis 15. Februar</p>
+              <p class="em-sub" style="text-align:left">¹ Flament et al. 2013<!-- FLAG:STUDIE — Flament et al. 2013 vor Versand prüfen (Volltext, korrekte Zitierweise, Verlinkung im ESP) --></p>
+              <p style="margin-top:14px">Sonnige Grüße,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene Ernährung.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 4 — SOCIAL PROOF + EINWÄNDE (Sa 13.2.) ============ -->
+<section id="mail-4" class="bg-cream">
+  <div class="mail-row">
+    <div class="meta">
+      <div class="mail-no"><span class="n">4</span><span class="d">Sa, 13. Februar · Proof</span></div>
+      <h2>Einwände: „Wo ist der Haken?" — es gibt keinen</h2>
+      <p class="muted">Ein Job: die Skepsis der klugen, müden Avatarin ernst nehmen und jeden Einwand einzeln abräumen — FAQ-Stil, Garantie als Risk Reversal, ein Testimonial nach Testimonial-Regel (Einwand fett, „(Beispiel)").</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Nicht-Käuferinnen der Kampagne</b> + Openerinnen ohne Klick. Käuferinnen unterdrücken — ihre Einwände sind bereits gelöst.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>10:00 Uhr</b> — Samstagvormittag: Kaffee, Ruhe, Zeit zum Lesen. Der beste Slot für Vertrauens-Content.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(3/5) Die ehrliche Antwort auf eure häufigste Frage" — Test: Einwand als Frage (A) vs. Transparenz-Versprechen (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:00</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(3/5) 25 % auf alles? Wo ist der Haken?</div>
+            <div class="preheader">Fair gefragt. Hier sind die fünf häufigsten Fragen dieser Woche — ehrlich beantwortet.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">💝 25 % auf alles mit Code <span class="code">LOVE25</span> · bis 15.2.</div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Ehrlich beantwortet</span>
+              <div class="em-h1">„Wo ist der Haken?" — Fair gefragt. Hier ist die Antwort.</div>
+              <p>Liebe {{Vorname}},</p>
+              <p>seit Donnerstag erreichen unseren Support dieselben Fragen — und wir mögen skeptische Fragen. Sie zeigen, dass du genau hinschaust. Also, schwarz auf weiß:</p>
+              <p class="em-faq-q">„Gilt das wirklich auf ALLES?"</p>
+              <p class="em-faq-a">Ja — auf den kompletten Shop. Zwei ehrliche Ausnahmen: Spar-Abos (die sind dauerhaft vergünstigt, quartalsweise sogar um dieselben 25 %) und das Geschenk-Set „Für sie" (dort sind die 25 % schon fertig gerechnet).</p>
+              <p class="em-faq-q">„Bestimmt nur ab riesigem Bestellwert, oder?"</p>
+              <p class="em-faq-a">Nein. Mindestbestellwert: 30 €. Das ist ein einziges Paket plus fast nichts.</p>
+              <p class="em-faq-q">„Kann ich LOVE25 mit meinem anderen Code kombinieren?"</p>
+              <p class="em-faq-a">Nein — kein Code-Stacking. Dafür musst du hier nicht rechnen: 25 % sind 25 %, auf alles.</p>
+              <p class="em-faq-q">„Ist die Qualität im Sale dieselbe?"</p>
+              <p class="em-faq-a">Dieselben Produkte, dieselbe laborgeprüfte Qualität, dasselbe Team. Der einzige Unterschied ist der Preis — die Selbstliebe selbst ist der Grund für den Sale, kein Lager, das leer muss.</p>
+              <p class="em-faq-q">„Und wenn es nichts für mich ist?"</p>
+              <p class="em-faq-a">Dann bekommst du dein Geld zurück: <strong>60 Tage Geld-zurück-Garantie — auch im Sale.</strong> Gratis Rücksendung, Erstattung auf den gezahlten Preis.<!-- FLAG:ZAHL — Garantie-Konditionen (60 Tage, „ohne Wenn und Aber") vor Versand bestätigen --></p>
+              <div class="em-tcard">
+                <div class="stars">★★★★★</div>
+                <p style="margin:0">„<strong>25 % auf alles klang mir ehrlich gesagt zu gut, um wahr zu sein.</strong> Ich habe extra zweimal nachgerechnet: Der Code hat <strong>sofort funktioniert</strong>, auf jedes einzelne Produkt im Warenkorb — und die Lieferung kam in zwei Tagen."</p>
+                <div class="who">Claudia, 58 · <span>Verifizierte Kundin · (Beispiel)</span></div>
+                <!-- FLAG:ECHTE STIMME — Beispiel-Testimonial vor Versand durch echte, verifizierte Kundinnen-Stimme ersetzen -->
+              </div>
+              <p><strong>Über 2,5 Mio. Kundinnen vertrauen glow25.</strong><!-- FLAG:ZAHL — Kundenzahl „über 2,5 Mio." mit aktuellem Stand abgleichen --> Der einzige echte Haken: Am Montag um 23:59 Uhr ist es vorbei.</p>
+              <a class="em-btn em-btn--sale" href="lp2.html">Ohne Haken shoppen — 25 % auf alles</a>
+              <p class="em-sub">60 Tage Geld-zurück-Garantie · Gratis Versand ab 29 €</p>
+              <p style="margin-top:14px">Ein schönes Wochenende,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · 60 Tage Geld-zurück-Garantie — ohne Wenn und Aber.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 5 — HALBZEIT + STOCK-UP-MATH (So 13.2.) ============ -->
+<section id="mail-5" class="bg-cream3">
+  <div class="mail-row rev">
+    <div class="meta">
+      <div class="mail-no"><span class="n">5</span><span class="d">So, 13. Februar · Halbzeit</span></div>
+      <h2>Halbzeit: Die ruhige Sonntagsrechnung</h2>
+      <p class="muted">Ein Job: die Vorrats-Entscheidung rational machen — ohne Countdown-Hektik. Sonntagston, Kaffee-Szene, Savings-Math schwarz auf weiß: 1 € am Tag, 59,98 € Ersparnis beim 6-Monats-Vorrat. Der stärkste AOV-Hebel der Sequenz.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Bestandskundinnen priorisiert</b> (kennen &amp; lieben die Produkte — Stock-up-Logik zieht am stärksten); Rest der Liste als zweite Welle. Käuferinnen dieser Woche NICHT unterdrücken: Nachlege-Potenzial.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>09:00 Uhr</b> — Sonntagmorgen, Kaffeetasse in der Hand: der einzige Slot der Woche, in dem eine ruhige Rechen-Mail wirklich gelesen wird.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(4/5) Halbzeit, {{Vorname}} — und 1 € pro Tag" — Test: leise Neugier (A) vs. Halbzeit-Anlass + konkrete Zahl (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>09:01</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(4/5) Eine kleine Sonntagsrechnung ☕</div>
+            <div class="preheader">Halbzeit bei den Valentinstag Days — und dein Glow kostet gerade genau 1 € am Tag. Wir haben nachgerechnet.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">💝 Halbzeit · 25 % auf alles mit <span class="code">LOVE25</span></div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Halbzeit</span>
+              <div class="em-h1">Sonntag, Kaffee — und eine Rechnung, die sich lohnt.</div>
+              <div class="photo-tile ph-collagen" data-prompt="Photorealistic cozy Sunday morning flat lay: a cup of coffee being stirred with a small spoon on a warm wooden table, an unlabeled cream-colored supplement jar beside reading glasses and an open vintage holiday postcard, golden window light with soft long shadows, warm cream and gold tones, nostalgic warm candlelit, premium beauty editorial photography, no text, no logos.">
+                <span class="pt-icon">📸</span>
+                <span class="pt-label">Foto-Platzhalter</span>
+                <p class="pt-prompt">Photorealistic cozy Sunday morning flat lay: a cup of coffee being stirred with a small spoon on a warm wooden table, an unlabeled cream-colored supplement jar beside reading glasses and an open vintage holiday postcard, golden window light with soft long shadows, warm cream and gold tones, nostalgic warm candlelit, premium beauty editorial photography, no text, no logos.</p>
+              </div>
+              <p>Liebe {{Vorname}},</p>
+              <p>heute keine Eile — nur ein Kaffee und eine kleine Rechnung. Denn seit heute ist Halbzeit bei den Valentinstag Days, und die Frage, die uns am häufigsten erreicht, lautet: <em>„Wie viel soll ich eigentlich bestellen?"</em></p>
+              <p>Unsere ehrliche Antwort: <strong>so viel, wie du bis zum Winter verbrauchst.</strong> Du nimmst dein Kollagen täglich — ein Paket begleitet dich etwa einen Monat. Also rechnen wir das einmal in Ruhe durch:</p>
+              <div class="em-math">
+                <div class="row"><span>6× Kollagen Plus (6 Monate)</span><span>239,94 €</span></div>
+                <div class="row"><span>−25 % mit LOVE25</span><span class="neg">−59,98 €</span></div>
+                <div class="row total"><span>Dein Vorrat</span><span>179,96 €</span></div>
+                <div class="row"><span>Das ist pro Tag</span><span class="neg">1,00 €</span></div>
+              </div>
+              <p><strong>1 € am Tag.</strong> Weniger als der Espresso, zu dem du es einrührst. Und wer bis November zum Normalpreis nachkauft, zahlt für dieselben sechs Pakete <strong>59,98 € mehr</strong> — dieser Preis kommt so schnell nicht wieder.<!-- FLAG:ZAHL — „kommt so schnell nicht wieder" gegen BFCM-Planung 2026 abgleichen --></p>
+              <p><strong>Woche 4–8 sitzt die Routine* — dein Vorrat entscheidet, ob sie durchhält.</strong></p>
+              <p>Kein Druck heute. Nur die Zahlen — die Entscheidung gehört dir.</p>
+              <a class="em-btn" href="lp1.html?vn={{Vorname}}">Meinen Vorrat in Ruhe zusammenstellen</a>
+              <p class="em-sub">Code LOVE25 — im Link schon aktiv · noch bis Montag, 23:59 Uhr</p>
+              <p class="em-sub" style="text-align:left">*Vitamin C trägt zu einer normalen Kollagenbildung für eine normale Funktion der Haut bei. (Zugelassener EU-Health-Claim)</p>
+              <p style="margin-top:14px">Einen glow-vollen Sonntag,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · 60 Tage Geld-zurück-Garantie · Gratis Versand ab 29 €<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GWP-ZEITSTEUERUNGS-HINWEIS (interne Doku) ============ -->
+<!-- ZEITSTEUERUNG: Alle Valentins-Überraschung-Erwähnungen (class="gwp-gated") sind live erst ab dem 14.2. relevant.
+     Die Mails 1–5 erwähnen die Überraschung mit ABSICHT nicht — der Reveal in Mail 6 ist der Überraschungs-Moment
+     und Teil der Mechanik. Diese interne Asset-Seite zeigt alles; die Chips markieren, was geheim bleibt. -->
+<div style="padding:var(--sp-8) 20px 0">
+  <div class="demo-note" id="gwpDemoNote">
+    <strong>🔒 Interne Notiz — Reveal-Disziplin:</strong> Ab hier beginnt das <strong>GWP-Finale (Mails 6–9)</strong>. Alles zur <strong>gratis Valentins-Überraschung</strong> ist bis zum <strong>14. Februar, 08:00 Uhr geheim</strong> — keine Mail, kein Teaser, kein Social-Post davor darf sie erwähnen. GWP-Erwähnungen sind mit <code>class="gwp-gated"</code> markiert (gleiches Muster wie pdp/lp1).<br>
+    <button type="button" id="gwpPreviewBtn">Vorschau: Seite ohne Überraschungs-Inhalte (Stand vor 14.2.)</button>
+  </div>
+</div>
+
+<!-- ============ MAIL 6 — GWP-REVEAL (Mo 14.2.) ============ -->
+<section id="mail-6" class="bg-love-sale">
+  <div class="mail-row">
+    <div class="meta">
+      <span class="gwp-chip">🔒 GWP · ab 14.2. — vorher geheim</span>
+      <div class="mail-no"><span class="n">6</span><span class="d">Mo, 14. Februar · Reveal</span></div>
+      <h2>GWP-Reveal: „Wir legen was drauf"</h2>
+      <p class="muted">Ein Job: DER Überraschungs-Moment der Kampagne. <span class="gwp-gated">Die Valentins-Überraschung ist kein Rabatt, sondern ein Geschenk mit ausgewiesenem Wert (<!-- FLAG:ZAHL Rafael --> €) — automatisch im Warenkorb, real limitiert.</span> Startet zugleich die ehrliche Countdown-Phase der letzten 3 Tage.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Gesamte Liste — auch Käuferinnen!</b> Der zweite Öffnungs-Grund macht Erstkäuferinnen zu Zweitkäuferinnen. Priorisierte Betreff-Personalisierung für Openerinnen ohne Kauf.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>08:00 Uhr</b> — „ab heute" braucht den Morgen-Slot, sonst verschenkt man einen der drei Finale-Tage.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(5/5) Ab heute liegt ein Geschenk in deinem Warenkorb" — Test: Neugier-Tease (A) vs. konkreter Geschenk-Frame (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>08:01</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(5/5) Wir legen was drauf 🎁</div>
+            <div class="preheader">Die letzten 3 Tage beginnen — mit einer Überraschung<span class="gwp-gated"> im Wert von <!-- FLAG:ZAHL Rafael --> €</span>. Automatisch in deinem Warenkorb.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">⏳ Nur noch 3 Tage · 25 % auf alles<span class="gwp-gated"> + gratis Valentins-Überraschung ab 69 €</span></div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Finale · 20.–15. Februar</span>
+              <div class="em-h1">Wir legen was drauf.</div>
+              <div class="em-hero gwp-gated"><img src="assets/valentins-ueberraschung.png" alt="Die glow25 Valentins-Überraschung — dein Gratis-Geschenk im Finale" class="is-product"></div>
+              <p>Liebe {{Vorname}},</p>
+              <p>am Montag um 23:59 Uhr enden die Valentinstag Days — endgültig. Und weil die letzten drei Tage die schönsten sein sollen, haben wir uns etwas aufgehoben, das bis heute Morgen <strong>niemand außerhalb unseres Teams wusste:</strong></p>
+              <div class="em-gwp gwp-gated"><img src="assets/valentins-ueberraschung.png" alt="Valentins-Überraschung"><div class="gt"><strong>Deine Valentins-Überraschung — gratis (Wert · FLAG:ZAHL €).</strong><br>Ab 69 € Bestellwert (nach Rabatt). Wird automatisch in deinen Warenkorb gelegt — kein Code, kein Haken.</div></div>
+              <p class="gwp-gated"><em>Wohin dich die Liebe auch bringt, dein Glow reist mit:</em> Die Überraschung ist gemacht für genau das — dein Kollagen, deine Augenpads, deine Creme, gepackt für Strandtasche, Handgepäck, Wochenende.</p>
+              <p class="gwp-gated"><strong>Und sie ist wirklich limitiert.</strong> Keine Marketing-Verknappung: Für Deutschland sind gut 8.000 Stück eingeplant — wenn sie weg sind, sind sie weg.</p>
+              <p class="em-h2 gwp-gated">So sieht dein Finale in Zahlen aus:</p>
+              <div class="em-math gwp-gated">
+                <div class="row"><span>3× Kollagen Plus (3 Monate)</span><span>119,97 €</span></div>
+                <div class="row"><span>−25 % mit LOVE25</span><span class="neg">−29,99 €</span></div>
+                <div class="row"><span>Valentins-Überraschung (Wert · FLAG:ZAHL €)</span><span class="free">GRATIS</span></div>
+                <div class="row total"><span>Du zahlst</span><span>89,98 €</span></div>
+                <div class="row"><span>Dein Gesamtvorteil</span><span class="neg">44,98 €</span></div>
+              </div>
+              <p class="gwp-gated"><strong>Dein kompletter Geschenke-Stack ist damit bis zu 44,79 € wert:</strong> Summer-Glow-Guide (19,90 €, ab 3 Monatspaketen) + Rezepte-PDF (9,90 €) + Valentins-Überraschung (<!-- FLAG:ZAHL Rafael --> €) — alles gratis, zusätzlich zu deinen 25 %.</p>
+              <a class="em-btn em-btn--sale" href="plp.html">25 % sichern<span class="gwp-gated"> + Valentins-Überraschung freischalten</span></a>
+              <p class="em-sub"><span class="gwp-gated">Automatisch im Warenkorb ab 69 € — solange der Vorrat reicht · </span>endet Montag, 23:59 Uhr</p>
+              <p style="margin-top:14px">Sonnige Grüße,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH<span class="gwp-gated"> · Valentins-Überraschung ab 69 € Bestellwert (nach Rabatt), solange der Vorrat reicht</span>.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 7 — PERSÖNLICH / PLAIN-TEXT VON RAFAEL (Di 14.2. · Sale-Tag 6) ============ -->
+<section id="mail-7" class="bg-cream2">
+  <div class="mail-row rev">
+    <div class="meta">
+      <div class="mail-no"><span class="n">7</span><span class="d">Di, 14. Februar · Persönlich</span></div>
+      <h2>Persönlich: Die Mail ohne Design</h2>
+      <p class="muted">Ein Job: der Musterbruch im Postfach. Nach sechs gestalteten Mails kommt eine, die aussieht wie von einem Menschen — Plain-Text, kein Banner, kein Produktblock, keine Bilder. Absender ist Rafael persönlich, Ton wie an eine Freundin, am Ende ein einziger nackter Link. Gerade WEIL sie nach nichts aussieht, wird sie gelesen.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Nicht-Käuferinnen der Kampagne</b>, engagiert (Öffnung von mind. einer Glow-Days-Mail). Käuferinnen ausschließen — die persönliche Karte spielt man nur bei denen, die noch zögern.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>09:30 Uhr</b> — deutlich vor der Last-Call-Mail (17:00): morgens der leise, persönliche Ton, abends die Verknappung. Zwei Mails an Tag 6, beide mit „(FLAG: über 5)".</div></div>
+        <div class="meta-card"><div class="lbl">Format (Briefing)</div><div class="val"><b>Echte Plain-Text-Mail im ESP</b> — kein HTML-Template, kein Logo, keine Trackingpixel-Optik. Antworten landen direkt in Rafaels Postfach (Reply-To echt schalten). Kein A/B-Test: Der Betreff IST der Test des Formats.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>09:30</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">R</span>
+              <div><div class="from-name">Rafael von glow25</div><div class="from-mail">rafael@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(FLAG: über 5) Kurz von mir persönlich</div>
+            <div class="preheader">Keine Grafiken, kein Banner — nur ein paar ehrliche Zeilen und ein Link.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-plain">Liebe {{Vorname}},
+
+hier ist Rafael — sonst schreibt dir unser Team, heute schreibe ich selbst. Ohne Bilder, ohne Banner. Nur das hier.
+
+Ich habe diese Woche viele eurer Nachrichten gelesen. Die häufigste Frage: „Lohnt sich das wirklich für mich?" Meine ehrliche Antwort, so wie ich sie einer Freundin geben würde: Wenn du dein Kollagen sowieso jeden Tag nimmst, dann ist genau jetzt der günstigste Moment des Jahres, deinen Vorrat aufzufüllen. 25 % auf alles gab es bei uns noch nie<!-- FLAG:ZAHL — Erstmaligkeit gegen Promo-Historie prüfen --> — und ich weiß heute schon, dass wir das so schnell nicht wiederholen werden.<!-- FLAG:ZAHL — „nicht wiederholen" gegen BFCM-Planung 2026 abgleichen -->
+
+Und wenn es gerade nicht passt: auch gut. Dann lösch diese Mail einfach — die nächste ist wieder hübsch, versprochen.
+
+Morgen Nacht um 23:59 Uhr ist es vorbei. Hier ist der Link:
+
+<a href="lp1.html#angebot">lp1.html#angebot</a>
+
+Danke, dass du das hier liest.
+
+Rafael
+Gründer &amp; Geschäftsführer, glow25</div>
+            <div class="em-footer">glow25 GmbH · Antworte einfach auf diese Mail — sie landet wirklich bei mir.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 8 — LAST CALL / REGRET (Di 14.2. · Sale-Tag 6) ============ -->
+<section id="mail-8" class="bg-cream">
+  <div class="mail-row">
+    <div class="meta">
+      <span class="gwp-chip">🔒 GWP · ab 14.2. — vorher geheim</span>
+      <div class="mail-no"><span class="n">8</span><span class="d">Di, 14. Februar · Last Call</span></div>
+      <h2>Last Call: Was Glowies letztes Mal bereut haben</h2>
+      <p class="muted">Ein Job: den Aufschub emotional teuer machen. Regret-Framing statt Rabatt-Geschrei — echte Reue-Momente (als Beispiele gekennzeichnet), Countdown als Fakt, <span class="gwp-gated">Bestand-Verknappung als zweiter Zeitdruck</span>.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>NUR Nicht-Käuferinnen der Kampagne.</b> Käuferinnen komplett ausschließen — wer gekauft hat, braucht keine Reue-Mail über den eigenen Deal.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>17:00 Uhr</b> — „morgen ist Schluss" wirkt am frühen Abend am stärksten und lässt der Finale-Mail am Montagabend Raum.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(FLAG: über 5) Morgen um 23:59 Uhr ist es vorbei" — Test: Regret-Neugier (A) vs. harte, ehrliche Deadline (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>17:00</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(FLAG: über 5) Was Glowies letztes Mal bereut haben</div>
+            <div class="preheader">Drei Sätze, die uns nach jedem Sale erreichen — damit du sie nächste Woche nicht schreiben musst.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">⏳ Endet morgen, 23:59 Uhr · <span class="code">LOVE25</span></div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Noch 1 Tag</span>
+              <div class="em-h1">Drei Sätze, die wir nach jedem Sale lesen.</div>
+              <div class="em-cd"><div class="u"><b>1</b><span>Tag</span></div><div class="u"><b>06</b><span>Std</span></div><div class="u"><b>59</b><span>Min</span></div></div>
+              <p>Liebe {{Vorname}},</p>
+              <p>morgen um 23:59 Uhr enden die Valentinstag Days — endgültig, kein verlängerter Sale, keine Zugabe-Runde. Und wir wissen ziemlich genau, welche Nachrichten uns nächste Woche erreichen werden. Weil sie uns nach jedem Sale erreichen:</p>
+              <div class="em-tcard">
+                <p style="margin:0">„<strong>Ich wollte nur eine Nacht drüber schlafen.</strong> Am Morgen war der Sale vorbei — und im August habe ich zum Normalpreis nachbestellt."</p>
+                <div class="who">Bettina, 49 · <span>(Beispiel)</span></div>
+              </div>
+              <div class="em-tcard">
+                <p style="margin:0">„<strong>Ich habe auf Black Friday gewartet.</strong> Vier Monate Normalpreis später weiß ich: Warten war die teurere Entscheidung."</p>
+                <div class="who">Karin, 55 · <span>(Beispiel)</span></div>
+              </div>
+              <div class="em-tcard gwp-gated">
+                <p style="margin:0">„<strong>Die Valentins-Überraschung war weg, als ich endlich bestellt habe.</strong> Über die 25 % habe ich mich trotzdem gefreut — aber das Geschenk hätte ich wirklich gern gehabt."</p>
+                <div class="who">Susanne, 51 · <span>(Beispiel)</span></div>
+              </div>
+              <!-- FLAG:ECHTE STIMMEN — alle drei Regret-Zitate sind Beispiele; vor Versand durch echte, verifizierte Stimmen ersetzen -->
+              <p><span class="gwp-gated">Und dieses Jahr gibt es einen zweiten Countdown: Die <strong>gratis Valentins-Überraschung (Wert · FLAG:ZAHL €, ab 69 €)</strong> ist real limitiert — sie kann schon vor Montagnacht weg sein. </span>25 % auf alles gab es bei uns noch nie<!-- FLAG:ZAHL — Erstmaligkeit gegen Promo-Historie prüfen --> — und dieser Preis kommt so schnell nicht wieder.<!-- FLAG:ZAHL — „kommt so schnell nicht wieder" gegen BFCM-Planung 2026 abgleichen --></p>
+              <p>Du musst nicht drüber schlafen. Du musst nur wählen, zu welcher Gruppe du nächste Woche gehörst.</p>
+              <a class="em-btn em-btn--sale" href="plp.html">Jetzt sichern, statt morgen bereuen</a>
+              <p class="em-sub">25 % auf alles (LOVE25)<span class="gwp-gated"> + Valentins-Überraschung ab 69 €</span> · nur noch bis morgen, 23:59 Uhr</p>
+              <p class="em-sub">Direkt zum Angebot: <a href="lp1.html#angebot">lp1.html#angebot</a></p>
+              <p style="margin-top:14px">Bis morgen — oder besser: bis gleich,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · 60 Tage Geld-zurück-Garantie — auch im Sale.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAIL 9 — FINAL HOURS (Mi 15.2. · Sale-Tag 7) ============ -->
+<section id="mail-9" class="bg-love-sale">
+  <div class="mail-row rev">
+    <div class="meta">
+      <span class="gwp-chip">🔒 GWP · ab 14.2. — vorher geheim</span>
+      <div class="mail-no"><span class="n">9</span><span class="d">Mi, 15. Februar · Final Hours</span></div>
+      <h2>Final Hours: Die kürzeste Mail des Jahres</h2>
+      <p class="muted">Ein Job: Entscheidung auslösen. Eine Headline, ein Countdown, EIN CTA in Ich-Form — keine neuen Argumente, kein Produktblock. Einzige Ergänzung: die nackte Angebots-Link-Zeile als Fallback unter dem CTA. Alles, was zu sagen war, ist gesagt.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Nicht-Käuferinnen</b>, priorisiert: Klickerinnen der Mails 2–7 (nachweisbares Interesse, kein Kauf). Käuferinnen komplett ausschließen.</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit-Empfehlung</div><div class="val"><b>18:30 Uhr</b> — „nur noch Stunden" ist wörtlich wahr; trifft die abendliche Handy-Zeit vor Deal-Ende 23:59 Uhr.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„(FLAG: über 5) Heute, 23:59 Uhr. Danach nicht mehr." — Test: minimalistische Neugier (A) vs. reiner Endzeit-Frame (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>18:30</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">(FLAG: über 5) Letzte Stunden</div>
+            <div class="preheader">Die kürzeste Mail des Jahres — aus gutem Grund.</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-bar">⏳ Endet heute, 23:59 Uhr</div>
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Valentinstag Days · Letzte Stunden</span>
+              <div class="em-h1">Um 23:59 Uhr ist dieser Deal Geschichte.</div>
+              <div class="em-cd"><div class="u"><b>05</b><span>Std</span></div><div class="u"><b>29</b><span>Min</span></div><div class="u"><b>10</b><span>Sek</span></div></div>
+              <p>{{Vorname}}, das ist die kürzeste Mail, die wir dieses Jahr schreiben. Weil alles gesagt ist — bis auf das hier:</p>
+              <a class="em-btn em-btn--sale" href="plp.html">Ja, ich will meinen Valentinstags Glow sichern</a>
+              <p class="em-sub">25 % auf alles (LOVE25)<span class="gwp-gated"> + gratis Valentins-Überraschung ab 69 €</span> · endet heute, 23:59 Uhr · 60 Tage Geld-zurück-Garantie</p>
+              <p class="em-sub">Direkt zum Angebot: <a href="lp1.html#angebot">lp1.html#angebot</a></p>
+              <p style="margin-top:14px"><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · Danach gilt wieder der reguläre Preis.<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIGGER-MAIL — POST-PURCHASE (+30 Min nach Kauf, außerhalb der Tages-Nummerierung) ============ -->
+<section id="mail-pp" class="bg-cream">
+  <div class="mail-row">
+    <div class="meta">
+      <div class="mail-no"><span class="n">+</span><span class="d">Trigger · 30 Min nach Kauf · Käuferinnen</span></div>
+      <h2>Post-Purchase: 30 Minuten nach dem Kauf</h2>
+      <p class="muted">Ein Job: die Kaufentscheidung bestätigen und im Hoch der Kaufenergie das Nachlegen anbieten. Reaffirm → Future-Pacing → Stock-up („1 Packung zum Sale-Preis dazulegen") → Savings-Math. Läuft als automatisierter Trigger die ganze Sale-Woche — deshalb ohne Tages-Zähler im Betreff und bewusst ohne jede Finale-Überraschung.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="lbl">Segment</div><div class="val"><b>Käuferinnen der Kampagne</b> — automatisiert, exakt 30 Minuten nach der Bestellbestätigung. Pro Kundin nur einmal pro Sale-Woche ausspielen (Trigger-Suppression nach erstem Versand).</div></div>
+        <div class="meta-card"><div class="lbl">Versandzeit</div><div class="val"><b>+30 Minuten nach Kauf</b>, 11.–15. Februar durchgehend aktiv. Der Moment, in dem die Bestellbestätigung gelesen ist und die Vorfreude am höchsten — vor dem Versand-Cutoff fürs Beilegen.</div></div>
+        <div class="meta-card"><div class="lbl">Zusammenspiel mit danke.html</div><div class="val">Die Danke-Seite zeigt direkt nach dem Checkout dasselbe Nachlege-Angebot (One-Click-Add-on zur bestehenden Bestellung). Diese Mail ist das <b>30-Minuten-Sicherheitsnetz</b> für alle, die dort weitergeklickt haben — gleiche Mechanik, gleicher Preis, gleicher Link.</div></div>
+        <div class="meta-card ab"><div class="lbl">A/B-Betreff (Variante B)</div><div class="val">„Dein Sale-Preis gilt noch für eine Sache, {{Vorname}}" — Test: Bestätigungs-Frame (A) vs. konkreter Nachlege-Anlass (B).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>12:47</span><span>📶 🔋</span></div>
+          <div class="mailhead">
+            <div class="from">
+              <span class="avatar">g</span>
+              <div><div class="from-name">glow25</div><div class="from-mail">hallo@glow25.de · an dich</div></div>
+            </div>
+            <div class="subject">Gute Entscheidung, {{Vorname}} — und eine kleine Idee</div>
+            <div class="preheader">Deine Bestellung ist sicher. Und dein Sale-Preis gilt noch für genau eine Sache …</div>
+          </div>
+          <div class="mailbody">
+            <div class="em-logo">glow<sup>25</sup></div>
+            <div class="em-inner">
+              <span class="em-kicker">Deine Bestellung · Bestätigt ✓</span>
+              <div class="em-h1">Das hast du richtig gut gemacht.</div>
+              <p>Liebe {{Vorname}},</p>
+              <p>deine Bestellung ist eingegangen, dein Sale-Preis ist gesichert, unser Lager packt bereits. <strong>Du hast dir gerade den besten Preis des Alltags geholt</strong> — genau richtig entschieden.</p>
+              <p>Stell dir den ersten Morgen damit vor: Kaffee, ein Löffel Kollagen, Valentinstag vor dem Fenster — und du weißt, dass deine Routine bis weit in den Herbst versorgt ist, während alle anderen ab Donnerstag wieder Normalpreis zahlen.</p>
+              <p class="em-h2">Eine Sache noch, solange dein Paket offen ist:</p>
+              <p><strong>Leg jetzt noch 1 Packung zum Sale-Preis dazu — nur über diesen Link.</strong> Wir packen sie direkt in deine bestehende Lieferung: keine zweite Bestellung, keine neuen Versandkosten, derselbe Karton.<!-- FLAG:TECH Post-Purchase-Link/Shopify-Umsetzung klären --></p>
+              <div class="em-math">
+                <div class="row"><span>1× Kollagen Plus dazugelegt</span><span>39,99 €</span></div>
+                <div class="row"><span>−25 % Sale-Preis (nur über diesen Link)</span><span class="neg">−10,00 €</span></div>
+                <div class="row"><span>Extra-Versandkosten</span><span class="free">0,00 €</span></div>
+                <div class="row total"><span>Du zahlst</span><span>29,99 €</span></div>
+                <div class="row"><span>Dieselbe Packung ab Donnerstag wieder</span><span>39,99 €</span></div>
+              </div>
+              <p>Ein Paket begleitet dich etwa einen Monat — die dazugelegte Packung ist der Monat, den du dir sonst im August zum Normalpreis kaufst.</p>
+              <a class="em-btn" href="cart.html">1 Packung zum Sale-Preis dazulegen</a>
+              <p class="em-sub">Nur über diesen Link · nur solange deine Bestellung noch nicht gepackt ist<!-- FLAG:TECH — Zeitfenster (Packing-Cutoff) mit Logistik definieren --></p>
+              <p style="margin-top:14px">Danke für dein Vertrauen,<br><strong>dein Team von glow25</strong></p>
+            </div>
+            <div class="em-footer">glow25 GmbH · 60 Tage Geld-zurück-Garantie · Gratis Versand ab 29 €<br><a href="#">Abmelden</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEQUENZ-ÜBERSICHT (Tag / Segment / Ziel / KPI) ===== -->
+<section class="bg-cream2">
+  <div class="wrap">
+    <div class="center"><span class="kicker">Für den Versand-Plan</span></div>
+    <h2 class="center">Die Sequenz auf einen Blick</h2>
+    <p class="lead center" style="max-width:640px;margin:0 auto var(--sp-4)">Jede Mail ein Job — mit Segment, Ziel und der einen KPI, an der sie gemessen wird. Tages-Zähler (1/5)–(FLAG: über 5) ab der Launch-Mail; VIP-Mail 1b und die Post-Purchase-Trigger-Mail laufen außerhalb der Zählung.</p>
+    <div class="seq-table-wrap">
+      <table class="seq-table">
+        <thead>
+          <tr><th>Tag</th><th>Mail</th><th>Segment</th><th>Ziel</th><th>KPI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="day">Mi 10.2. · 18:00</td><td class="mn">1 · Tease</td><td>Gesamte aktive Liste (ohne VIPs)</td><td>Neugier aufbauen, Launch-Öffnung morgen sichern — kein Code, kein Detail</td><td>Öffnungsrate (Ziel: Top-Wert der Sequenz)</td></tr>
+          <tr><td class="day">Mi 10.2. · 18:00</td><td class="mn">1b · VIP-Frühzugang</td><td><strong>Nur VIP/Top-Glowies</strong></td><td>Frühzugang öffnen („Du zuerst") — Zugang als Privileg, nie Extra-Rabatt</td><td>Öffnungsrate + Umsatz vor offiziellem Start</td></tr>
+          <tr><td class="day">Do 11.2. · 08:00</td><td class="mn">2 · Launch (1/5)</td><td>Gesamte Liste, Resend an Nicht-Öffnerinnen 19:00</td><td>Offer-Klarheit: 25 % auf alles, Mix &amp; Match, Code aktiv, Fast-Action-Bonus (erste 1.000), Boni-Stack-Recap, „jetzt für alle offen"</td><td>CTR + Umsatz pro 1.000 Empfängerinnen</td></tr>
+          <tr><td class="day">Fr 12.2. · 11:30</td><td class="mn">3 · Zeit-Story (2/5)</td><td>Gesamte Liste (inkl. Käuferinnen)</td><td>Sale-Begründung verankern (Zeit/Stress/Salz, 80-%-Studienzahl¹), Video-Views, Restmengen-Beat Fast-Action</td><td>Video-Klickrate, Zeit auf LP</td></tr>
+          <tr><td class="day">Sa 13.2. · 10:00</td><td class="mn">4 · Einwände (3/5)</td><td>Nicht-Käuferinnen + Openerinnen ohne Klick</td><td>Skepsis abbauen: FAQ, Ausschlüsse, Garantie</td><td>CVR der Klickerinnen</td></tr>
+          <tr><td class="day">So 13.2. · 09:00</td><td class="mn">5 · Halbzeit (4/5)</td><td>Bestandskundinnen priorisiert, dann Rest</td><td>Stock-up: 1 €/Tag, 59,98 € Ersparnis beim 6-Monats-Vorrat, Timeline-Reframe (Woche 4–8)</td><td>AOV (Ziel DACH: 80 €)</td></tr>
+          <tr><td class="day">Mo 14.2. · 08:00</td><td class="mn">6 · <span class="gwp-gated">GWP-</span>Reveal (5/5)</td><td>Gesamte Liste — auch Käuferinnen</td><td>Überraschungs-Moment<span class="gwp-gated">: Valentins-Überraschung gratis ab 69 €</span>; zweiter Öffnungs-Grund</td><td>Öffnungsrate<span class="gwp-gated"> + Anteil Warenkörbe ≥ 79 €</span></td></tr>
+          <tr><td class="day">Di 14.2. · 09:30</td><td class="mn">7 · Persönlich (FLAG: über 5)</td><td>Nicht-Käuferinnen, engagiert</td><td>Musterbruch: Plain-Text von Rafael, ehrlicher Freundinnen-Ton, ein nackter Link</td><td>Antwortrate + CTR des nackten Links</td></tr>
+          <tr><td class="day">Di 14.2. · 17:00</td><td class="mn">8 · Last Call (FLAG: über 5)</td><td><strong>Nur Nicht-Käuferinnen</strong></td><td>Regret-Framing + ehrliche Doppel-Verknappung (Zeit<span class="gwp-gated"> + Überraschungs-Bestand</span>)</td><td>CVR, Umsatz des Tages</td></tr>
+          <tr><td class="day">Mi 15.2. · 18:30</td><td class="mn">9 · Final Hours (FLAG: über 5)</td><td>Nicht-Käuferinnen, Klickerinnen priorisiert</td><td>Entscheidung: eine Headline, ein CTA, Deadline 23:59 Uhr</td><td>Umsatz der letzten 6 Stunden</td></tr>
+          <tr><td class="day">Trigger · +30 Min</td><td class="mn">+ · Post-Purchase</td><td><strong>Käuferinnen</strong> (automatisiert, 16.–15.2.)</td><td>Reaffirm + Future-Pacing + Stock-up: 1 Packung zum Sale-Preis dazulegen (danke.html-Mechanik)</td><td>Attach-Rate des Nachlege-Links</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WAS DU NOCH BRAUCHST (gesammelte Flags) ===== -->
+<section class="bg-cream">
+  <div class="col">
+    <div class="center"><span class="kicker">Interne Checkliste</span></div>
+    <h2 class="center">Was du noch brauchst</h2>
+    <ul class="flaglist">
+      <li><b>FLAG:STUDIE</b> — Mail 3: „Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort" — Studie beschaffen bzw. claim-konforme Freigabe (Kern-Hook der Kampagne). Die 80-%-Zahl („bis zu 80 % der sichtbaren Hautalterung"¹, Flament et al. 2013) vor Versand verifizieren; Formulierung identisch mit LP1 halten. EFSA-Claims (Vitamin C/Biotin/Zink) sind wörtlich übernommen und freigabefähig.</li>
+      <li><b>FLAG:ZAHL</b> — Mails 1/2/7/8: Erstmaligkeit („gab es noch nie") gegen die Promo-Historie prüfen; „dieser Preis kommt so schnell nicht wieder" (Mails 5/7/8) gegen die BFCM-Planung 2026 abgleichen.</li>
+      <li><b>FLAG:ZAHL</b> — Fast-Action-Bonus (Mails 2/3): Kontingent „erste 1.000 Bestellungen" mit Logistik/Lemon-Bestand bestätigen; Restmengen-Angabe in Mail 3 täglich live pflegen.</li>
+      <li><b>FLAG:ZAHL</b> — Mail 4: Kundenzahl „über 2,5 Mio." und Garantie-Konditionen (60 Tage) mit aktuellem Stand bestätigen. Boni-Werte (Guide 19,90 €, Rezepte-PDF 9,90 €) in Mails 2/6 mit den LP-Angaben synchron halten.</li>
+      <li><b>FLAG:TECH</b> — Post-Purchase-Mail: Nachlege-Link („1 Packung zum Sale-Preis, nur über diesen Link") in Shopify klären — Order-Edit vs. Zero-Shipping-Checkout, Packing-Cutoff mit Logistik definieren, Trigger +30 Min im ESP.</li>
+      <li><b>FLAG:ECHTE STIMMEN</b> — Mail 4 (Claudia) und Mail 8 (Bettina, Karin, Susanne): alle Zitate sind als „(Beispiel)" gekennzeichnet — vor Versand durch echte, verifizierte Kundinnen-Stimmen ersetzen.</li>
+      <li><b>FOTO</b> — 2 Foto-Platzhalter (Mail 1: versiegelter Umschlag, Mail 5: Sonntags-Kaffee-Flatlay): GPT-Image-2-Prompts stehen komplett in der Kachel und im <code>data-prompt</code>-Attribut — direkt kopierbar.</li>
+      <li><b>TECH</b> — Merge-Tag {{Vorname}} mit Fallback „Glowie" im ESP konfigurieren; UTM-Auto-Apply des Codes pro CRM-Link testen; Countdown-Module in Mail 8/9 als Live-Timer im ESP rendern (hier statisch als Mockup); Mail 7 als echte Plain-Text-Mail mit echtem Reply-To (rafael@) aufsetzen; VIP-Link-Parameter <code>early=1</code> für den Frühzugang scharf schalten.</li>
+      <li><b>LOKALISIERUNG</b> — GWP-Schwelle 79 € gilt für DE; NL/FR/IT-Versionen mit 64/69/59 € ausspielen. Kollagen Plus Lemon in INT-Varianten der Mail 2 als „Neu — und direkt mit 25 %" featuren.</li>
+      <li><b>REVEAL-DISZIPLIN</b> — Mails 1–5 sowie VIP-Mail 1b und die Post-Purchase-Trigger-Mail erwähnen die Valentins-Überraschung bewusst NICHT (der Trigger läuft schon vor dem 14.2.!); alle GWP-Erwähnungen (Mails 6–9, Tabelle) tragen <code>class="gwp-gated"</code> und sind pro Mail mit dem Chip „ab 14.2. — vorher geheim" markiert. Betreff-Zähler: (1/5)–(FLAG: über 5) = Sale-Tag, zwei Mails an Tag 6 teilen sich „(FLAG: über 5)".</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo">glow<sup>25</sup></span>
+    <p>Valentinstags Glow Sale 2026 · Internes Kampagnen-Demo · CRM-Mail-Sequenz (6 Mails, 15.–15. Februar) — kein Kundenkontakt</p>
+  </div>
+</footer>
+
+<!-- Hub-Chip -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<script>
+/* ===== Countdown (FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ) ===== */
+(function(){
+  var els=[document.getElementById('cdClock'),document.getElementById('miniCd')].filter(Boolean);
+  if(!els.length)return;
+  var DL=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DL-Date.now();
+    var txt;
+    if(diff<=0){ txt='00:00:00'; }
+    else{
+      var d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000),
+          m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+      txt=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+    }
+    els.forEach(function(el){el.textContent=txt;});
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* GWP-Zeitsteuerung — Valentins-Überraschung-Erwähnungen (.gwp-gated) sind live erst im Finale (20.–15.2.) relevant.
+   GWP_DEMO=true: Demo-Modus — alles sichtbar + Vorschau-Button (Muster wie pdp/lp1). Live auf false setzen. */
+(function(){
+  var GWP_DEMO = true;
+  var gated = document.querySelectorAll('.gwp-gated');
+  var note = document.getElementById('gwpDemoNote');
+  var btn = document.getElementById('gwpPreviewBtn');
+  function imFinale(){
+    var n = new Date();
+    return n >= new Date('2027-02-14T00:00:00+01:00') && n <= new Date('2027-02-15T23:59:59+01:00');
+  }
+  if (!GWP_DEMO) {
+    if (note && note.parentElement) note.parentElement.remove();
+    if (!imFinale()) {
+      gated.forEach(function(el){ el.remove(); });
+    }
+    return;
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var hide = !document.body.classList.contains('gwp-preview-phase1');
+    document.body.classList.toggle('gwp-preview-phase1', hide);
+    gated.forEach(function(el){ el.classList.toggle('gwp-phase1-hidden', hide); });
+    btn.textContent = hide
+      ? 'Finale-Ansicht wiederherstellen (mit Valentins-Überraschung)'
+      : 'Vorschau: Seite ohne Überraschungs-Inhalte (Stand vor 14.2.)';
+  });
+})();
+</script>
+
+</body>
+</html>

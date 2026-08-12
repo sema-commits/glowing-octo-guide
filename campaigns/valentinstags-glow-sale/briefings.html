@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influencer-Briefings — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar (Countdown) ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{position:relative; display:inline-flex; align-items:center; color:var(--brand); text-decoration:none; font-size:1.35rem; line-height:1}
+.cart-link .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+@media(max-width:860px){.nav .nav-sec{display:none}}
+@media(max-width:540px){.nav{gap:14px} .nav a{font-size:.85rem}}
+
+/* ===== 25/30%-Badge (Kampagnen-Signet) ===== */
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+.badge-25--sm{width:64px; height:64px} .badge-25--sm b{font-size:1.15rem} .badge-25--sm span{font-size:.5rem}
+
+/* ===== Sale-Badge ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+
+/* ===== Hero der Briefing-Seite ===== */
+.brief-hero{display:grid; grid-template-columns:1.1fr .9fr; gap:var(--sp-12); align-items:center}
+.brief-hero .badge-wrap{display:flex; justify-content:center}
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block; position:relative}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+.brief-hero .postcard{max-width:360px}
+.brief-hero .postcard .badge-25{position:absolute; top:-18px; right:-14px}
+@media(max-width:900px){.brief-hero{grid-template-columns:1fr} .brief-hero .badge-wrap{margin-top:var(--sp-8)}}
+
+/* ===== Tab-Navigation (Global / DACH / FR / NL / IT) ===== */
+.tabbar{position:sticky; top:100px; z-index:40; background:rgba(253,251,247,.96); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--cream-4)}
+.tabbar .wrap{display:flex; gap:var(--sp-2); overflow-x:auto; padding-top:10px; padding-bottom:10px}
+.tab-link{flex:none; display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  font-family:var(--font-body); font-weight:700; font-size:.92rem; letter-spacing:.03em;
+  color:var(--coffee-400); background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:100px; padding:8px 20px; transition:color .15s ease, border-color .15s ease, background .15s ease}
+.tab-link:hover{color:var(--orange-dark); border-color:var(--orange-light)}
+.tab-link.is-active{background:var(--brand); border-color:var(--brand); color:var(--cream)}
+.tab-panel{display:none}
+.tab-panel.is-open{display:block}
+
+/* ===== Karten & Boxen ===== */
+.card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-6)}
+.card h3{display:flex; align-items:center; gap:10px}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+.checks{list-style:none; margin:0}
+.checks li{padding:6px 0 6px 28px; position:relative}
+.checks li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700}
+.crosses{list-style:none; margin:0}
+.crosses li{padding:6px 0 6px 28px; position:relative}
+.crosses li::before{content:"✕"; position:absolute; left:0; color:var(--sale); font-weight:700}
+
+.code-box{display:inline-flex; flex-direction:column; align-items:center; gap:2px; background:var(--paper);
+  border:2px dashed var(--sale); border-radius:var(--r); padding:12px 26px}
+.code-box .code-label{font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.code-box .code-value{font-family:var(--font-head); font-weight:700; font-size:1.5rem; color:var(--sale); letter-spacing:.08em}
+
+.note-box{background:var(--orange-tint); border:1px solid var(--orange-light); border-radius:var(--r);
+  padding:var(--sp-4) var(--sp-6); font-size:.95rem}
+.note-box strong{color:var(--orange-darker)}
+.warn-box{background:var(--sale-tint); border:1px solid var(--sale); border-radius:var(--r);
+  padding:var(--sp-4) var(--sp-6); font-size:.95rem}
+.warn-box strong{color:var(--sale)}
+
+/* ===== Offer-Hierarchie-Leiter ===== */
+.ladder{list-style:none; margin:0; counter-reset:step}
+.ladder li{display:flex; align-items:flex-start; gap:var(--sp-4); background:var(--paper);
+  border:1px solid var(--cream-4); border-radius:var(--r); padding:var(--sp-4) var(--sp-6); margin-bottom:var(--sp-2)}
+.ladder li.top{border:2px solid var(--sale); background:linear-gradient(180deg, var(--sale-tint), var(--paper) 70%)}
+.ladder .rung{flex:none; font-family:var(--font-head); font-weight:700; font-size:1.6rem; color:var(--sale); line-height:1.2; min-width:74px}
+.ladder li:not(.top) .rung{color:var(--coffee-400)}
+.ladder p{margin:0; font-size:.98rem}
+
+/* ===== Tabellen ===== */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--cream-4); border-radius:14px; background:var(--paper)}
+table{width:100%; border-collapse:collapse; font-size:.95rem; min-width:560px}
+th{font-family:var(--font-head); font-weight:700; text-align:left; background:var(--cream-3);
+  padding:14px 18px; border-bottom:2px solid var(--cream-4); white-space:nowrap}
+td{padding:13px 18px; border-bottom:1px solid var(--cream-4); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td .sale-badge--soft{font-size:.72rem; padding:3px 10px}
+
+/* ===== Caption-Vorschau (Beispiel-Caption im Markt-Ton) ===== */
+.caption-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; overflow:hidden}
+.caption-head{display:flex; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--cream-4); background:var(--cream-2)}
+.caption-head .avatar{width:38px; height:38px; border-radius:50%; background:var(--gold-light);
+  display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--brand); flex:none}
+.caption-head .handle{font-weight:700; font-size:.95rem}
+.caption-head .tag{display:block; font-size:.74rem; color:var(--muted); font-weight:600}
+.caption-body{padding:var(--sp-6)}
+.caption-body p{font-size:.98rem}
+.caption-body .hash{color:var(--blue); font-size:.9rem}
+
+/* ===== Markt-Kopf (Bild + Fakten) ===== */
+.market-head{display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--sp-12); align-items:center}
+.market-head.img-right{grid-template-columns:1.1fr .9fr}
+.market-head .pshot{background:var(--cream-2); border:1px solid var(--cream-4); border-radius:14px;
+  padding:var(--sp-6); display:flex; align-items:center; justify-content:center; min-height:280px}
+.market-head .pshot img{object-fit:contain; max-height:300px; width:auto; max-width:100%}
+.facts{list-style:none; margin:var(--sp-4) 0 0}
+.facts li{padding:8px 0; border-bottom:1px dashed var(--cream-4); font-size:.98rem; display:flex; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap}
+.facts li:last-child{border-bottom:none}
+.facts b{font-weight:700}
+@media(max-width:900px){.market-head,.market-head.img-right{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer{background:var(--cream-3); border-top:1px solid var(--cream-4); padding:var(--sp-12) 0; text-align:center}
+footer .logo{display:inline-block; margin-bottom:var(--sp-4)}
+footer p{font-size:.86rem; color:var(--muted); margin:0}
+footer .flinks{display:flex; justify-content:center; gap:var(--sp-6); flex-wrap:wrap; margin:var(--sp-4) 0}
+footer .flinks a{font-size:.9rem; color:var(--coffee-400); text-decoration:none; font-weight:600}
+footer .flinks a:hover{color:var(--orange-dark)}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+  .tabbar{top:96px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (identisch auf allen Seiten) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="plp.html">Unsere Produkte</a>
+      <a href="plp.html" class="nav-sale">Valentinstags Glow −25%</a>
+      <a href="#" class="nav-sec">Spar-Abo</a>
+      <a href="#" class="nav-sec">Wissenschaft</a>
+      <a href="#" class="nav-sec">Über uns</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="cart-link" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. BRIEFING-HERO -->
+<section class="bg-love-hero">
+  <div class="wrap brief-hero">
+    <div>
+      <span class="kicker">Internes Kampagnen-Asset · Influencer-Marketing</span>
+      <h1>Influencer-Briefing: Valentinstag Days 2026</h1>
+      <p class="lead">Alles, was du als Creator-Partnerin für die Summer-Glow-Kampagne brauchst —
+      Story, Timing, dein exklusiver 30-%-Code, Deliverables und die Markt-Besonderheiten
+      für <strong>DACH, Frankreich, Niederlande und Italien</strong>.</p>
+      <p class="muted" style="font-size:.9rem">Stand: 02.07.2026 · Quelle: Campaign-Kick-off-Deck (Juni 2026) ·
+      Bei Fragen: dein glow25-Partner-Management.</p>
+    </div>
+    <div class="badge-wrap">
+      <div class="postcard pc-r">
+        <div class="badge-25"><b>−30%</b><span>mit Code</span></div>
+        <img src="assets/geschenk-set-fuer-sie.jpg" alt="glow25 Geschenk-Set „Für sie" — Kollagen Plus Original, Strawberry und Lemon" style="object-fit:contain;background:var(--cream-2)">
+        <div class="pc-cap">Valentinstag Days: Liebe geht durch die Haut · 11.–15. Februar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TAB-NAVIGATION -->
+<nav class="tabbar" aria-label="Briefing-Navigation">
+  <div class="wrap">
+    <a class="tab-link is-active" href="#global" data-tab="global">🌍 Global-Briefing</a>
+    <a class="tab-link" href="#dach" data-tab="dach">🇩🇪 DACH</a>
+    <a class="tab-link" href="#fr" data-tab="fr">🇫🇷 Frankreich</a>
+    <a class="tab-link" href="#nl" data-tab="nl">🇳🇱 Niederlande</a>
+    <a class="tab-link" href="#it" data-tab="it">🇮🇹 Italien</a>
+  </div>
+</nav>
+
+<!-- ============================================================= -->
+<!-- TAB: GLOBAL                                                    -->
+<!-- ============================================================= -->
+<div class="tab-panel is-open" id="global">
+
+  <!-- Kampagnen-Story -->
+  <section>
+    <div class="col">
+      <span class="kicker">Die Kampagnen-Story</span>
+      <h2>Valentinstag Days: Liebe geht durch die Haut.</h2>
+      <p class="lead">Die Idee ist ein Gefühl zum Festhalten: <strong>Behalte das Verliebtheit — und deinen Glow —
+      lange nachdem der Rosenblätter wieder im Keller steht.</strong> Visuell erzählen wir das über sonnige
+      Liebesbrief-Nostalgie: Liebesbriefe, Wachssiegel, Rosenblätter, Collagen. Warm und premium, keine Rabatt-Schlacht.</p>
+      <p>Der ehrliche Grund, warum Kollagen ausgerechnet jetzt zählt:
+      <strong>Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort.</strong> Dazu Stress, Schlafmangel, trockene Haut,
+      trockenes Haar — der Alltag, den deine Community liebt, ist genau die Jahreszeit, die ihrem Glow am meisten
+      abverlangt. Kollagen hilft, den Valentinstags Glow das ganze Jahr zu behalten.
+      <!-- FLAG:STUDIE — Zeit/Stress/Schlafmangel als Kollagen-Feinde: Studie beschaffen bzw. claim-konforme Formulierung freigeben (Kern-Hook der Kampagne). Gilt für ALLE Creator-Captions, die den Hook übernehmen. --></p>
+      <p>Und das Offer dazu ist maximal einfach: <strong>Mix &amp; Match — Wähle deine Selbstliebe Glow.</strong>
+      Kein vorgegebenes Bundle, keine Funnel-Seite: Deine Community wählt ihre Lieblinge frei — und dein
+      persönlicher Code macht sie günstiger als für alle anderen.</p>
+      <div class="note-box"><strong>Dein Satz für die Kamera:</strong> „Wohin dich die Liebe auch bringt —
+      dein Glow reist mit."</div>
+    </div>
+  </section>
+
+  <!-- Timing -->
+  <section class="bg-cream2">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:var(--sp-8)">
+        <span class="kicker">Timing</span>
+        <h2>7 Tage Kampagne — 3 Tage Finale</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>💝 Hauptphase: Do 16. – So 13. Februar</h3>
+          <p style="margin:0">Sale-Start sitewide. Öffentlich gelten <strong>25 % auf alles</strong> mit
+          <strong>LOVE25</strong> — über deinen Link gelten <strong>30 %</strong>. Dein Reel und die erste
+          Story gehören in dieses Fenster: Der früheste Post bekommt die volle Aufmerksamkeit der Kampagne.</p>
+        </div>
+        <div class="card" style="border:2px solid var(--sale)">
+          <h3>🎁 GWP-Finale: Mo 20. – Sa 14. Februar</h3>
+          <p style="margin:0">Die letzten 3 Tage legen wir jeder Bestellung ab der Markt-Schwelle
+          <strong>automatisch die Valentins-Überraschung (Wert · FLAG:ZAHL €) gratis</strong> in den Warenkorb —
+          real limitiert, nur solange der Vorrat reicht. Dein zweiter Content-Moment: Überraschung zeigen, Schwelle nennen,
+          am <strong>15. Februar</strong> mit Story-Countdown schließen. Sale-Ende: <strong>15. Februar, 23:59 Uhr</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer-Hierarchie -->
+  <section>
+    <div class="col">
+      <span class="kicker">Das Offer — und wo du stehst</span>
+      <h2>Dein Code ist die beste Rabattstufe der ganzen Kampagne</h2>
+      <p class="lead">Das ist dein wichtigstes Argument — sag es explizit: <strong>Deine Community bekommt über
+      dich mehr als alle anderen.</strong></p>
+      <ol class="ladder">
+        <li class="top">
+          <span class="rung">−30 %</span>
+          <p><strong>Dein persönlicher Influencer-Code — exklusiv, die höchste Stufe.</strong> Mehr Rabatt gibt es
+          in dieser Kampagne nirgendwo. Auto-applied über deinen Link (UTM), gültig 11.–15. Februar,
+          Mindestbestellwert 30&nbsp;€.</p>
+        </li>
+        <li>
+          <span class="rung">−25 %</span>
+          <p><strong>LOVE25</strong> — der öffentliche Sitewide-Code für alle. Dein Referenzpunkt:
+          „Ihr bekommt über mich <strong>5 Prozentpunkte mehr</strong>."</p>
+        </li>
+        <li>
+          <span class="rung">Fix</span>
+          <p><strong>Geschenk-Set „Für sie"</strong> (Kollagen Plus Original + Strawberry + Lemon): 119,97&nbsp;€ →
+          <strong>89,98&nbsp;€</strong> — hier sind die 25 % schon fertig gerechnet, <strong>Codes gelten darauf nicht</strong>.</p>
+        </li>
+        <li>
+          <span class="rung">🎁</span>
+          <p><strong>Valentins-Überraschung (Wert · FLAG:ZAHL €)</strong> — gratis on top ab Markt-Schwelle, nur 20.–15. Februar,
+          automatisch im Warenkorb. Gilt auch für Bestellungen mit deinem Code.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Codes, UTM, PLP -->
+  <section class="bg-love-sunset" id="angebot">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:var(--sp-8)">
+        <span class="kicker">Dein Code &amp; dein Link</span>
+        <h2>Persönlicher Code, automatisch angewendet</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔑 So funktioniert dein Setup</h3>
+          <ul class="checks">
+            <li><strong>Du bekommst einen persönlichen Code</strong> (Muster: <strong>DEINNAME30</strong>) —
+            er ist deine Attribution und dein Community-Geschenk in einem.</li>
+            <li><strong>Auto-Apply via UTM:</strong> Wer über deinen Link kommt, hat den Code schon aktiv —
+            niemand muss etwas eintippen. Sag das dazu, es senkt die Hürde enorm.</li>
+            <li><strong>Dein Link führt auf deine persönliche Shop-Seite</strong> mit deinem Namen und Code im
+            Hero-Banner und deinen Favoriten zuerst.</li>
+            <li>Nenn den Code trotzdem <strong>immer auch mündlich und im Text</strong> — für alle, die
+            über die Suche statt über den Link kommen.</li>
+          </ul>
+          <div class="center" style="margin-top:var(--sp-6)">
+            <div class="code-box">
+              <span class="code-label">Beispiel-Code (Demo)</span>
+              <span class="code-value">ANNA30</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🛍️ Deine Influencer-Shop-Seite (Demo: Anna)</h3>
+          <p>So sieht die Seite aus, auf die dein Link zeigt — persönlicher Hero-Banner, „exklusiv 30 %"-Messaging,
+          deine drei Favoriten zuerst, Valentins-Überraschung-Hinweis fürs Finale:</p>
+          <p class="center" style="margin:var(--sp-6) 0 var(--sp-2)">
+            <a class="btn" href="influencer-plp.html">Influencer-PLP ansehen</a>
+          </p>
+          <p class="cta-sub center">Demo mit Beispiel-Creatorin „Anna" und Code ANNA30 —
+          deine Seite wird 1:1 mit deinem Namen gebaut.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Do's & Don'ts -->
+  <section>
+    <div class="wrap">
+      <div class="center" style="margin-bottom:var(--sp-8)">
+        <span class="kicker">Die Spielregeln</span>
+        <h2>Do&#8217;s &amp; Don&#8217;ts</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>✅ Do&#8217;s</h3>
+          <ul class="checks">
+            <li><strong>Ehrliche Empfehlung:</strong> Zeig nur, was du wirklich nutzt und magst. Deine Community
+            merkt den Unterschied — und glow25 ist eine Trust-Marke.</li>
+            <li><strong>Eigener Valentinstag-Bezug:</strong> Erzähl deine Szene — das Haar nach dem dritten Poolbad,
+            der Rosenblätter-Pack-Moment, das Kollagen in der Strandtasche. Konkret schlägt generisch.</li>
+            <li><strong>Code früh nennen:</strong> in den ersten 3 Sekunden im Reel, im ersten Story-Frame.
+            Plus: „über meinen Link ist er schon aktiv".</li>
+            <li><strong>„Beste Rabattstufe" explizit machen:</strong> 30 % über dich vs. 25 % für alle —
+            der Mehrwert deiner Community muss hörbar sein.</li>
+            <li><strong>Werbung kennzeichnen</strong> (Werbung/Anzeige bzw. Markt-Äquivalent) — immer, sichtbar, von Anfang an.</li>
+            <li><strong>Valentins-Überraschung im Finale feiern</strong> (20.–15.2.): Wert · FLAG:ZAHL € immer nennen,
+            „solange der Vorrat reicht" ist echt.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:var(--sale)">
+          <h3>⛔ Don&#8217;ts</h3>
+          <ul class="crosses">
+            <li><strong>Kein Code-Stacking versprechen:</strong> Dein Code ist nicht mit LOVE25 oder anderen
+            Codes kombinierbar. „30 % + 25 %" gibt es nicht — bitte nie andeuten.</li>
+            <li><strong>Keine Heilversprechen:</strong> keine Aussagen wie „heilt", „repariert Haut",
+            „macht Falten weg", keine Krankheitsbezüge, keine Vorher-Nachher-Versprechen.
+            Der Zeit-/Kollagen-Hook aus diesem Briefing ist die stärkste freigegebene Erzählung —
+            bleib bei den Formulierungen von hier.
+            <!-- FLAG:LEGAL — Heilversprechen-Grenze (NEM-Compliance): freigegebene Claim-Liste für Creator erstellen; Zeit/Kollagen-Hook selbst steht unter FLAG:STUDIE (s. o.) und braucht Beleg-Freigabe vor Creator-Rollout. --></li>
+            <li><strong>Abos nicht bewerben:</strong> Subscriptions sind vom Rabatt ausgenommen.
+            Dein Code gilt für Einmalkäufe.</li>
+            <li><strong>Keine eigenen Zahlen erfinden:</strong> keine abweichenden Rabatte, Preise, Fristen
+            oder GWP-Schwellen — alles Kommunizierbare steht in diesem Briefing.</li>
+            <li><strong>Kein Fake-Urgency:</strong> Der Countdown endet wirklich am 15.2., 23:59 Uhr, die
+            Valentins-Überraschung-Stückzahlen sind wirklich begrenzt. Das reicht — nichts dazuerfinden.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables -->
+  <section class="bg-cream2">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:var(--sp-8)">
+        <span class="kicker">Deliverables</span>
+        <h2>Was wir von dir brauchen — Minimum</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🎬 1 Reel</h3>
+          <p style="margin:0">Im Launch-Fenster <strong>16.–13. Februar</strong>. Dein Valentinstag-Moment + ehrliche
+          Empfehlung + Code in den ersten 3 Sekunden + Link-Hinweis. Länge frei, dein Stil, dein Ton —
+          wir briefen die Story, nicht das Drehbuch.</p>
+        </div>
+        <div class="card">
+          <h3>📱 2 Stories (min.)</h3>
+          <p style="margin:0"><strong>Story 1</strong> am Posting-Tag des Reels: Code + Link-Sticker + „schon aktiv".
+          <strong>Story 2</strong> im GWP-Finale (20.–15.2.): Valentins-Überraschung zeigen, Wert · FLAG:ZAHL € und
+          Markt-Schwelle nennen.</p>
+        </div>
+        <div class="card" style="border:2px solid var(--sale)">
+          <h3>⏳ Story-Countdown am 15. Februar</h3>
+          <p style="margin:0"><strong>Pflicht-Slot:</strong> Am letzten Tag eine Story mit Countdown-Sticker auf
+          <strong>15.2., 23:59 Uhr</strong> — ein Argument, ein Link, ein Ende. Der ehrlichste Urgency-Push
+          der Kampagne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section>
+    <div class="wrap">
+      <div class="center" style="margin-bottom:var(--sp-8)">
+        <span class="kicker">Timeline</span>
+        <h2>Vom Briefing bis zum letzten Countdown</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Phase</th><th>Zeitraum</th><th>Was passiert</th><th>Wer</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Briefing</strong></td>
+              <td>Mo 06.07. – Mi 08.07.</td>
+              <td>Du bekommst dieses Briefing, deinen persönlichen Code + UTM-Link und Produkt-Seeding
+              (falls noch nicht geschehen). Kick-off-Call optional.</td>
+              <td>glow25 → du</td>
+            </tr>
+            <tr>
+              <td><strong>Konzept &amp; Produktion</strong></td>
+              <td>Do 09.07. – So 12.07.</td>
+              <td>Du drehst Reel + Stories nach diesem Briefing. Kurzes Konzept (3 Sätze reichen) gern vorab —
+              spart Korrekturschleifen.</td>
+              <td>Du</td>
+            </tr>
+            <tr>
+              <td><strong>Content-Freigabe</strong></td>
+              <td>Mo 13.07. – Mi 15.07.</td>
+              <td>Upload in den Shared Folder · Feedback binnen 24&nbsp;h · Check: Code sichtbar, Kennzeichnung,
+              keine Don&#8217;t-Claims, Zahlen korrekt.</td>
+              <td>glow25 ↔ du</td>
+            </tr>
+            <tr>
+              <td><strong>Posting-Fenster Reel</strong> <span class="sale-badge--soft sale-badge">Launch</span></td>
+              <td>Do 16.07. – Sa 18.07.</td>
+              <td>Reel + Story 1 live. Code + Link in Caption und Story-Sticker.</td>
+              <td>Du</td>
+            </tr>
+            <tr>
+              <td><strong>GWP-Finale</strong> <span class="sale-badge--soft sale-badge">🎁 Valentins-Überraschung</span></td>
+              <td>Mo 20.07. – Mi 22.07.</td>
+              <td>Story 2: Valentins-Überraschung (Wert · FLAG:ZAHL €) ab Markt-Schwelle, „solange der Vorrat reicht".</td>
+              <td>Du</td>
+            </tr>
+            <tr>
+              <td><strong>Story-Countdown</strong></td>
+              <td>Mi 22.07.</td>
+              <td>Countdown-Sticker auf 23:59 Uhr — letzter Push, ein CTA.</td>
+              <td>Du</td>
+            </tr>
+            <tr>
+              <td><strong>Reporting</strong></td>
+              <td>bis Fr 24.07.</td>
+              <td>Insights-Screenshots (Reichweite, Views, Link-Klicks) in den Shared Folder.</td>
+              <td>Du → glow25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracking & Reporting -->
+  <section class="bg-cream2">
+    <div class="col">
+      <span class="kicker">Tracking &amp; Reporting</span>
+      <h2>So messen wir gemeinsam</h2>
+      <ul class="checks">
+        <li><strong>Attribution über deinen Code + UTM-Link:</strong> Jede Bestellung mit deinem Code oder über
+        deinen Link zählt auf dich — auch wenn die Kundin erst später kauft.</li>
+        <li><strong>Nutze ausschließlich deinen persönlichen Link</strong> (kein Verkürzen über Dritt-Tools,
+        das zerstört die UTM-Parameter). Link-Sticker in Stories: immer dein Original-Link.</li>
+        <li><strong>Live-Zwischenstand:</strong> Auf Wunsch bekommst du während der Kampagne deinen
+        Code-Umsatz-Stand vom Partner-Management.</li>
+        <li><strong>Reporting bis 24.07.:</strong> Screenshots der Insights (Reel: Reichweite, Views, Interaktionen ·
+        Stories: Views, Link-Klicks, Sticker-Taps) — Basis fürs gemeinsame Post-mortem und künftige Kooperationen.</li>
+      </ul>
+      <div class="note-box" style="margin-top:var(--sp-6)"><strong>Kurz gesagt:</strong> Dein Code ist deine Bühne
+      und deine Messlatte zugleich. Je früher und klarer du ihn platzierst, desto besser performst du.</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- TAB: DACH                                                      -->
+<!-- ============================================================= -->
+<div class="tab-panel" id="dach">
+
+  <section>
+    <div class="wrap market-head">
+      <div class="pshot">
+        <img src="assets/kollagen-plus.jpg" alt="glow25 Kollagen Plus — Bestseller im DACH-Markt">
+      </div>
+      <div>
+        <span class="kicker">🇩🇪 🇦🇹 🇨🇭 Markt-Briefing DACH</span>
+        <h2>DACH: Die Community kennt uns — gib ihr den besten Deal des Alltags</h2>
+        <p class="lead">DACH ist unser Heimatmarkt: Millionen Glowies kennen Kollagen Plus und das Original bereits.
+        Dein Job ist nicht Erklären, sondern <strong>Erinnern + Exklusivität</strong> — „genau jetzt eindecken,
+        über mich zum besten Preis".</p>
+        <ul class="facts">
+          <li><span>Überraschungs-Schwelle (Warenkorbwert nach Rabatt)</span><b>79&nbsp;€</b></li>
+          <li><span>Valentins-Überraschung-Mengen</span><b>&gt;8.000 Stück (real limitiert)</b></li>
+          <li><span>Dein Rabatt-Argument</span><b>30&nbsp;% statt 25&nbsp;% — nur über dich</b></li>
+          <li><span>Fokus-Produkte</span><b>Kollagen Plus, Original, Kollagen Intensiv fürs Reisegepäck</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream2">
+    <div class="col">
+      <span class="kicker">Key Messages DACH</span>
+      <h2>Das erzählst du</h2>
+      <ul class="checks">
+        <li><strong>„Valentinstag Days: Deine Haut. Dein Glow."</strong> — 7 Tage, in denen sich der Vorrat wirklich lohnt.</li>
+        <li><strong>Zeit, Stress, Schlafmangel fordern dein Kollagen am meisten</strong> — ausgerechnet im Alltag.
+        Deshalb jetzt weitermachen statt pausieren.
+        <!-- FLAG:STUDIE — Zeit/Stress/Schlafmangel-Kollagen-Claim: Beleg + claim-konforme Freigabe nötig, bevor Creator ihn übernehmen. --></li>
+        <li><strong>Stock-up-Nudge:</strong> Wer täglich nimmt, braucht Nachschub — bei 30 % ist das große Paket
+        der rational richtige Moment. „Dieser Preis kommt so schnell nicht wieder."</li>
+        <li><strong>Valentins-Überraschung-Finale ab 79&nbsp;€</strong> (20.–15.2.): Wert · FLAG:ZAHL €, automatisch im Warenkorb,
+        solange der Vorrat reicht.</li>
+      </ul>
+      <h3 style="margin-top:var(--sp-8)">Kulturelle Notes</h3>
+      <p>Die DACH-Community ist die anspruchsvollste: Frauen 40+, klug, skeptisch, müde von leeren Versprechen.
+      <strong>Ruhige Autorität schlägt Hype</strong> — keine Caps-Lock-Captions, keine „ALLES MUSS RAUS"-Ästhetik.
+      Konkrete Alltagsszenen („das Haar nach dem dritten Poolbad") funktionieren besser als jedes generische
+      „Pflege". Kennzeichnung: „Werbung" oder „Anzeige" ab dem ersten Frame.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <span class="kicker">Beispiel-Caption DACH</span>
+      <h2>So kann es klingen</h2>
+      <div class="caption-card">
+        <div class="caption-head">
+          <span class="avatar">A</span>
+          <div>
+            <span class="handle">@deine.creatorin · Werbung</span>
+            <span class="tag">Beispiel-Caption (Beispiel) — dein eigener Ton geht immer vor <!-- FLAG: [ECHTE CREATOR-COPY NÖTIG] — Beispiel-Caption, wird durch die eigene Sprache der Creatorin ersetzt --></span>
+          </div>
+        </div>
+        <div class="caption-body">
+          <p>Ehrlich: Der Alltag ist die Zeit, in der ich mein Kollagen am wenigsten weglasse.
+          <strong>Zeit, Stress, Schlafmangel — genau jetzt arbeitet deine Haut am härtesten.</strong>
+          <!-- FLAG:STUDIE — Zeit/Kollagen-Hook in Creator-Caption: erst nach Beleg-Freigabe ausrollen -->
+          Deshalb liegt das Kollagen Plus bei mir im Alltag nicht im Schrank, sondern in der Strandtasche. 🧳</p>
+          <p>Und weil ihr die Besten seid: Mit <strong>ANNA30</strong> bekommt ihr diese Woche
+          <strong>30 % auf alles</strong> — mehr als im offiziellen Sale (da sind es 25 %).
+          Über meinen Link ist der Code schon aktiv, ihr müsst nichts eintippen. Nur bis 15. Februar. 💝</p>
+          <p class="hash" style="margin:0">#glow25partner #werbung #glowdays #summerglow</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- TAB: FRANKREICH                                                -->
+<!-- ============================================================= -->
+<div class="tab-panel" id="fr">
+
+  <section>
+    <div class="wrap market-head img-right">
+      <div>
+        <span class="kicker">🇫🇷 Markt-Briefing Frankreich</span>
+        <h2>FR: Du launchst hier etwas — Kollagen Plus Lemon zuerst bei dir</h2>
+        <p class="lead">Frankreich bekommt in dieser Kampagne mehr als einen Sale:
+        <strong>Kollagen Plus Lemon startet hier neu — als Soft Launch, exklusiv in der Glow-Days-Woche.</strong>
+        Dein Angle: „Ich zeige euch etwas, das es gerade erst gibt — und ihr bekommt es direkt mit 30 %."
+        Neu + bester Preis = der perfekte Moment zum Probieren.</p>
+        <ul class="facts">
+          <li><span>Überraschungs-Schwelle (Warenkorbwert nach Rabatt)</span><b>69&nbsp;€</b></li>
+          <li><span>Valentins-Überraschung-Mengen</span><b>&gt;1.200 Stück (real limitiert)</b></li>
+          <li><span>Exclusive-Angle</span><b>Kollagen Plus Lemon LAUNCH — neu im FR-Shop</b></li>
+          <li><span>Markt-Kontext</span><b>58&nbsp;% Neukunden-Ziel — viele sehen glow25 zum ersten Mal</b></li>
+        </ul>
+      </div>
+      <div class="pshot">
+        <img src="assets/kollagen-plus-lemon.jpg" alt="glow25 Kollagen Plus Typ Lemon — Launch-Produkt in Frankreich">
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream2">
+    <div class="col">
+      <span class="kicker">Key Messages FR</span>
+      <h2>Das erzählst du</h2>
+      <ul class="checks">
+        <li><strong>Kollagen Plus Lemon ist der Star:</strong> neu, liebelich, mit Zitronengeschmack — ideal in kaltem Wasser
+        für heiße Tage. „Neu + direkt 30 % über mich — besser wird der Einstieg nie."</li>
+        <li><strong>Vertrauens-Transfer zuerst:</strong> Viele deiner Follower kennen glow25 noch nicht.
+        Erzähl kurz, warum du der Kollagen-Marke vertraust (deine Erfahrung, die 60-Tage-Garantie) —
+        dann erst das Offer.</li>
+        <li><strong>Der Alltag-Hook:</strong> Zeit und Meer sind genau die Zeit, in der dein Kollagen
+        Unterstützung braucht.
+        <!-- FLAG:STUDIE — Zeit/Kollagen-Claim: Beleg + claim-konforme Freigabe nötig (gilt für alle Märkte). --></li>
+        <li><strong>Valentins-Überraschung-Finale ab 69&nbsp;€</strong> (20.–15.2.): Wert · FLAG:ZAHL €, automatisch,
+        solange der Vorrat reicht.</li>
+      </ul>
+      <h3 style="margin-top:var(--sp-8)">Kulturelle Notes</h3>
+      <p>Frankreich ist Beauty-Kernland: <strong>Ästhetik und Ritual schlagen Rabatt-Lautstärke.</strong>
+      Erzähl Kollagen Plus Lemon als „éclat"-Ritual — das Glas kaltes Zitronenwasser am Morgen, die Routine im Urlaub.
+      Der Preis kommt als elegante Pointe, nicht als Schlagzeile. Kennzeichnung nach französischem Recht:
+      „Collaboration commerciale" sichtbar ab Sekunde 1.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <span class="kicker">Beispiel-Caption FR</span>
+      <h2>So kann es klingen</h2>
+      <p class="muted" style="font-size:.9rem">Auf Deutsch skizziert — <strong>wird lokalisiert</strong>
+      (Französisch, durch Native-Copywriterin im Markt-Ton).</p>
+      <div class="caption-card">
+        <div class="caption-head">
+          <span class="avatar">C</span>
+          <div>
+            <span class="handle">@ta.creatrice · Collaboration commerciale</span>
+            <span class="tag">Beispiel-Caption (Beispiel) — Skizze auf Deutsch, wird lokalisiert <!-- FLAG: [ECHTE CREATOR-COPY NÖTIG] + Lokalisierung FR durch Native-Copy --></span>
+          </div>
+        </div>
+        <div class="caption-body">
+          <p>Es gibt Produkte, die man vor allen anderen zeigen darf — das hier ist so eins:
+          <strong>Kollagen Plus Lemon, gerade erst in Frankreich gestartet.</strong> Zitrone, eiskaltes Wasser,
+          Zeit auf der Terrasse — mein neues Valentinstag-Ritual. 🍋</p>
+          <p>Und der Moment könnte nicht besser sein: Mit meinem Code <strong>[CODE]30</strong> bekommt ihr
+          diese Woche <strong>30 % auf alles</strong> — mehr als im offiziellen Sale. Über meinen Link ist er
+          schon aktiv. Nur bis zum 15. Februar.</p>
+          <p class="hash" style="margin:0">#collaborationcommerciale #glow25 #glowdays</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- TAB: NIEDERLANDE                                               -->
+<!-- ============================================================= -->
+<div class="tab-panel" id="nl">
+
+  <section>
+    <div class="wrap market-head">
+      <div class="pshot">
+        <img src="assets/kollagen-plus-lemon.jpg" alt="glow25 Kollagen Plus Typ Lemon — Launch-Produkt in den Niederlanden">
+      </div>
+      <div>
+        <span class="kicker">🇳🇱 Markt-Briefing Niederlande</span>
+        <h2>NL: Klarer Deal, neues Produkt — beides zuerst über dich</h2>
+        <p class="lead">Auch in den Niederlanden ist <strong>Kollagen Plus Lemon der Exclusive-Angle: Soft Launch genau in
+        der Glow-Days-Woche.</strong> Kombiniert mit dem klarsten Deal der Kampagne — 30 % über dich,
+        automatisch aktiv — hast du zwei Neuigkeiten in einem Post.</p>
+        <ul class="facts">
+          <li><span>Überraschungs-Schwelle (Warenkorbwert nach Rabatt)</span><b>64&nbsp;€</b></li>
+          <li><span>Valentins-Überraschung-Mengen</span><b>&gt;1.400 Stück (real limitiert)</b></li>
+          <li><span>Exclusive-Angle</span><b>Kollagen Plus Lemon LAUNCH — neu im NL-Shop</b></li>
+          <li><span>Markt-Kontext</span><b>53&nbsp;% Neukunden-Ziel — Einstieg leicht machen</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream2">
+    <div class="col">
+      <span class="kicker">Key Messages NL</span>
+      <h2>Das erzählst du</h2>
+      <ul class="checks">
+        <li><strong>Der Deal, in einem Satz:</strong> „30 % auf alles über meinen Link — schon aktiv,
+        kein Code-Getippe, nur bis 15. Februar." Niederländische Follower schätzen Klarheit — gib sie ihnen.</li>
+        <li><strong>Kollagen Plus Lemon als Launch-News:</strong> neu im Shop, liebelich-frisch in kaltem Wasser —
+        „testen war nie günstiger".</li>
+        <li><strong>Der ehrliche Valentinstag-Grund:</strong> Zeit, Pool und Meer fordern dein Kollagen —
+        gerade jetzt dranbleiben.
+        <!-- FLAG:STUDIE — Zeit/Kollagen-Claim: Beleg + claim-konforme Freigabe nötig (gilt für alle Märkte). --></li>
+        <li><strong>Valentins-Überraschung-Finale ab 64&nbsp;€</strong> (20.–15.2.): Wert · FLAG:ZAHL €, automatisch,
+        solange der Vorrat reicht.</li>
+      </ul>
+      <h3 style="margin-top:var(--sp-8)">Kulturelle Notes</h3>
+      <p><strong>Nuchter wint:</strong> Der niederländische Ton ist direkt, pragmatisch, mit Augenzwinkern —
+      kein Beauty-Pathos, keine Superlativ-Kaskaden. Zeig den Alltag (Fahrrad, Terrasse, Strandtag in Zandvoort),
+      nenn Preisvorteil und Deadline konkret, fertig. Value-for-money-Argumente („mehr Rabatt als alle anderen")
+      ziehen hier besonders. Kennzeichnung: „Reclame" / „Betaalde samenwerking" ab dem ersten Frame.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <span class="kicker">Beispiel-Caption NL</span>
+      <h2>So kann es klingen</h2>
+      <p class="muted" style="font-size:.9rem">Auf Deutsch skizziert — <strong>wird lokalisiert</strong>
+      (Niederländisch, durch Native-Copywriterin im Markt-Ton).</p>
+      <div class="caption-card">
+        <div class="caption-head">
+          <span class="avatar">J</span>
+          <div>
+            <span class="handle">@jouw.creator · Reclame</span>
+            <span class="tag">Beispiel-Caption (Beispiel) — Skizze auf Deutsch, wird lokalisiert <!-- FLAG: [ECHTE CREATOR-COPY NÖTIG] + Lokalisierung NL durch Native-Copy --></span>
+          </div>
+        </div>
+        <div class="caption-body">
+          <p>Kurz und ehrlich: <strong>glow25 hat gerade Kollagen Plus Lemon bei uns gelauncht</strong> —
+          und ich darf es euch als Erste zeigen. Zitrone in eiskaltem Wasser, perfekt für Terrassen-Wetter. 🍋</p>
+          <p>Der Deal dazu: <strong>30 % auf alles mit [CODE]30</strong> — das sind 5 % mehr als im offiziellen
+          Sale, und über meinen Link ist der Code schon aktiv. Läuft bis 15. Februar, danach ist es vorbei.
+          So einfach ist es diesmal wirklich.</p>
+          <p class="hash" style="margin:0">#reclame #glow25 #glowdays</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- TAB: ITALIEN                                                   -->
+<!-- ============================================================= -->
+<div class="tab-panel" id="it">
+
+  <section>
+    <div class="wrap market-head img-right">
+      <div>
+        <span class="kicker">🇮🇹 Markt-Briefing Italien</span>
+        <h2>IT: Kleiner Markt, große Chance — du bringst glow25 neuen Kundinnen</h2>
+        <p class="lead">Italien ist unser jüngster Markt — <strong>dein Fokus sind Neukundinnen.</strong>
+        Die meisten deiner Follower hören hier zum ersten Mal von glow25: Du bist nicht Verstärkerin,
+        sondern <strong>die Stimme, die die Marke vorstellt</strong>. Dazu kommt der Exclusive-Angle:
+        <strong>Kollagen Plus Lemon launcht in Italien genau in der Glow-Days-Woche.</strong></p>
+        <ul class="facts">
+          <li><span>Überraschungs-Schwelle (Warenkorbwert nach Rabatt)</span><b>59&nbsp;€ — die niedrigste aller Märkte</b></li>
+          <li><span>Valentins-Überraschung-Mengen</span><b>&gt;60 Stück — extrem limitiert, ehrlich knapp</b></li>
+          <li><span>Exclusive-Angle</span><b>Kollagen Plus Lemon LAUNCH — neu im IT-Shop</b></li>
+          <li><span>Markt-Kontext</span><b>Fokus Neukundinnen — Marke vorstellen, Einstieg leicht machen</b></li>
+        </ul>
+      </div>
+      <div class="pshot">
+        <img src="assets/kollagen-plus-lemon.jpg" alt="glow25 Kollagen Plus Typ Lemon — Launch-Produkt in Italien">
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream2">
+    <div class="col">
+      <span class="kicker">Key Messages IT</span>
+      <h2>Das erzählst du</h2>
+      <ul class="checks">
+        <li><strong>Marke zuerst:</strong> Stell glow25 kurz vor — die Kollagen-Marke, der Millionen Frauen
+        vertrauen, mit 60-Tage-Geld-zurück-Garantie. Dann erst der Deal. Neukundinnen brauchen den
+        Vertrauens-Transfer über dich.</li>
+        <li><strong>Kollagen Plus Lemon als Launch-Moment:</strong> „Neu in Italien — und du gehörst zu den Ersten,
+        die es probieren. Mit 30 % über mich."</li>
+        <li><strong>Einstieg ohne Risiko:</strong> 30 % Rabatt + Mindestbestellwert nur 60&nbsp;€ +
+        Geld-zurück-Garantie — testen war nie leichter.</li>
+        <li><strong>Der Alltag-Grund:</strong> Zeit und Schlafmangel fordern dein Kollagen — der ehrliche Anlass,
+        genau jetzt zu starten.
+        <!-- FLAG:STUDIE — Zeit/Kollagen-Claim: Beleg + claim-konforme Freigabe nötig (gilt für alle Märkte). --></li>
+        <li><strong>Valentins-Überraschung-Finale ab 59&nbsp;€</strong> (20.–15.2.) — und in Italien ist der Vorrat
+        wirklich winzig: „first come, first served" ist hier keine Floskel.</li>
+      </ul>
+      <h3 style="margin-top:var(--sp-8)">Kulturelle Notes</h3>
+      <p>Italien liebt <strong>Wärme, Familie, Genuss</strong> — erzähl glow25 als Ritual, das zum Valentinstagleben
+      passt: der Espresso-Moment am Morgen, das Zitronenwasser in der Mittagshitze, la cura di sé.
+      Empfehlungen von Person zu Person zählen hier mehr als überall sonst — sprich wie mit einer Freundin,
+      nicht wie ein Spot. Kennzeichnung: „ADV" / „Pubblicità" sichtbar ab dem ersten Frame.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <span class="kicker">Beispiel-Caption IT</span>
+      <h2>So kann es klingen</h2>
+      <p class="muted" style="font-size:.9rem">Auf Deutsch skizziert — <strong>wird lokalisiert</strong>
+      (Italienisch, durch Native-Copywriterin im Markt-Ton).</p>
+      <div class="caption-card">
+        <div class="caption-head">
+          <span class="avatar">G</span>
+          <div>
+            <span class="handle">@la.tua.creator · ADV</span>
+            <span class="tag">Beispiel-Caption (Beispiel) — Skizze auf Deutsch, wird lokalisiert <!-- FLAG: [ECHTE CREATOR-COPY NÖTIG] + Lokalisierung IT durch Native-Copy --></span>
+          </div>
+        </div>
+        <div class="caption-body">
+          <p>Darf ich euch etwas vorstellen? <strong>glow25 — die Kollagen-Marke, der Millionen Frauen
+          vertrauen — ist jetzt auch bei uns.</strong> Und sie starten direkt mit einer Neuheit:
+          Kollagen Plus Lemon, frisch-zitronig im kalten Wasser. Mein neues Valentinstag-Ritual neben dem Espresso. 🍋</p>
+          <p>Zum Start bekommt ihr über mich <strong>30 % auf alles mit [CODE]30</strong> — die beste
+          Rabattstufe der ganzen Kampagne, über meinen Link schon aktiv. Dazu gibt es eine
+          Geld-zurück-Garantie: Probieren ist wirklich ohne Risiko. Nur bis zum 15. Februar.</p>
+          <p class="hash" style="margin:0">#adv #glow25 #glowdays</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 5. FOOTER -->
+<footer>
+  <div class="wrap">
+    <span class="logo">glow<sup>25</sup></span>
+    <div class="flinks">
+      <a href="homepage.html">Home</a>
+      <a href="plp.html">Alle Produkte</a>
+      <a href="influencer-plp.html">Influencer-PLP</a>
+      <a href="cart.html">Warenkorb</a>
+      <a href="valentinstags-glow-sale.html">Valentinstags Glow Hub</a>
+    </div>
+    <p>© 2020 – 2026 www.glow25.de · Internes Demo-Asset (Influencer-Briefing) für die Summer-Glow-Kampagne — kein echter Shop.</p>
+  </div>
+</footer>
+
+<!-- Hub-Chip -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- Sticky-Mobile-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>Influencer: −30%</b><span>Beste Rabattstufe · nur bis 15. Februar</span></div>
+  <a href="influencer-plp.html" class="btn">Zur Influencer-PLP</a>
+</div>
+
+<!-- 6. Scripts -->
+<script>
+/* Countdown — FIXE Kampagnen-Deadline (identisch auf allen Seiten) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Topbar unter die Announcement-Bar setzen (Höhe kann umbrechen) */
+(function(){
+  var bar=document.querySelector('.countdown-bar'), tb=document.querySelector('.topbar'), tabs=document.querySelector('.tabbar');
+  if(!bar||!tb)return;
+  function fit(){
+    tb.style.top=bar.offsetHeight+'px';
+    if(tabs){ tabs.style.top=(bar.offsetHeight+tb.offsetHeight)+'px'; }
+  }
+  fit(); window.addEventListener('resize',fit);
+})();
+
+/* Tab-Navigation (Global / DACH / FR / NL / IT) mit Hash-Support */
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('.tab-link'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  function open(id){
+    var found=false;
+    panels.forEach(function(p){
+      var on=(p.id===id); p.classList.toggle('is-open',on); if(on)found=true;
+    });
+    if(!found){ panels.forEach(function(p){p.classList.toggle('is-open',p.id==='global');}); id='global'; }
+    links.forEach(function(l){ l.classList.toggle('is-active', l.getAttribute('data-tab')===id); });
+    return id;
+  }
+  links.forEach(function(l){
+    l.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=open(l.getAttribute('data-tab'));
+      if(history.replaceState){ history.replaceState(null,'','#'+id); }
+      var tb=document.querySelector('.tabbar');
+      window.scrollTo({top:tb?tb.offsetTop-110:0, behavior:'smooth'});
+    });
+  });
+  var initial=(location.hash||'').replace('#','');
+  if(initial){ open(initial); }
+})();
+
+/* Sticky-CTA erst nach erstem Angebots-Kontakt */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+</script>
+
+<!--
+Was du noch brauchst (gesammelte Flags dieser Seite):
+- FLAG:STUDIE — Zeit/Stress/Schlafmangel als Kollagen-Feinde (Kern-Hook, in Global + allen Markt-Sektionen und Beispiel-Captions): Studie beschaffen bzw. claim-konforme Formulierung freigeben, BEVOR Creator den Hook übernehmen.
+- FLAG:LEGAL — Heilversprechen-Grenze (NEM-Compliance): verbindliche freigegebene Claim-Liste für Creator erstellen (Don'ts-Sektion referenziert sie).
+- [ECHTE CREATOR-COPY NÖTIG] — Alle vier Beispiel-Captions sind (Beispiel)-Skizzen; FR/NL/IT zusätzlich durch Native-Copywriterinnen lokalisieren.
+- [ZAHL PRÜFEN] — Interne Timeline-Daten (Briefing 6.–8.7., Freigabe 13.–10.2., Reporting bis 24.7.) sind Demo-Annahmen im Rahmen der Deck-Timeline; mit Partner-Management bestätigen.
+-->
+
+</body>
+</html>

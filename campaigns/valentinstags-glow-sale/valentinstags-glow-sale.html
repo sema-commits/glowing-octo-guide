@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentinstags Glow Sale — Kampagnen-Hub · glow25</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+  --sale:#b04658; --sale-tint:#fbebed;
+  --font-head:'Jost',system-ui,sans-serif;
+  --font-body:'Jost',system-ui,sans-serif;
+  --font-serif:'Playfair Display',Georgia,serif;
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+.kicker{display:inline-block; background:var(--sale-tint); border:1px solid var(--sale);
+  color:var(--sale); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none}}
+
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.topnav{display:flex; gap:var(--sp-6); align-items:center}
+.topnav a{font-size:.88rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--coffee-400); text-decoration:none}
+.topnav a:hover{color:var(--sale)}
+@media(max-width:640px){.topnav{display:none}}
+
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--sale-tint), var(--cream) 62%)}
+
+.hero{text-align:center; padding-bottom:var(--sp-12)}
+.hero .lead{max-width:560px; margin:0 auto var(--sp-8)}
+.facts{display:flex; flex-wrap:wrap; justify-content:center; gap:var(--sp-2); margin-bottom:var(--sp-8)}
+.fact{display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:100px; padding:8px 18px; font-size:.88rem; font-weight:600; color:var(--coffee-400); white-space:nowrap}
+.fact b{color:var(--brand); font-weight:700}
+.fact--sale{background:var(--sale-tint); border-color:var(--sale); color:var(--sale)}
+.fact--sale b{color:var(--sale)}
+
+.badge-25{width:104px; height:104px; border-radius:50%; background:var(--sale); color:#fff;
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.8rem}
+.badge-25 span{font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+
+/* Flash-Sale: großer Countdown im Hero */
+.hero-timer{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4); max-width:520px;
+  margin:var(--sp-8) auto 0; background:var(--paper); border:1px solid var(--sale-tint);
+  border-radius:14px; padding:var(--sp-6); box-shadow:0 14px 40px rgba(75,51,52,.08)}
+.hero-timer .unit{text-align:center}
+.hero-timer .num{font-family:var(--font-head); font-weight:700; font-size:2.4rem; color:var(--sale); line-height:1; font-variant-numeric:tabular-nums}
+.hero-timer .label{font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-top:4px}
+.hero-badge{margin-top:var(--sp-8)}
+
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.tile{position:relative; display:flex; flex-direction:column; background:var(--paper);
+  border:1px solid var(--cream-4); border-radius:14px; overflow:hidden; text-decoration:none;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+a.tile:hover{transform:translateY(-4px); box-shadow:0 18px 44px rgba(75,51,52,.14); border-color:var(--sale)}
+.tile-media{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--cream-2); border-top:1px solid var(--cream-4)}
+.tile-media img{width:100%; height:100%; object-fit:cover; display:block}
+.tile-media img.is-product{object-fit:contain; padding:18px; background:var(--cream-2)}
+.tile-media--icon{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  aspect-ratio:16/7; background:linear-gradient(160deg, var(--cream-3), var(--sale-tint)); color:var(--sale)}
+.tile-media--icon .ic{font-size:2.6rem; line-height:1}
+.tile-media--icon .ic-note{font-size:.76rem; font-weight:600; letter-spacing:.04em; color:var(--coffee-400)}
+.tile-cap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 24px 16px}
+.tile-title{font-family:var(--font-head); font-weight:700; font-size:1.5rem; line-height:1.15; color:var(--brand)}
+.tile-go{flex:none; font-size:1.2rem; color:var(--sale); opacity:0; transform:translateX(-4px); transition:opacity .18s ease, transform .18s ease}
+a.tile:hover .tile-go{opacity:1; transform:translateX(0)}
+.tile-desc{padding:0 24px 22px; font-size:.94rem; color:var(--coffee-400); line-height:1.5}
+.tile-tag{position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-body); font-weight:700;
+  font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; padding:5px 11px; border-radius:100px;
+  background:var(--brand); color:#fff}
+.tile-tag--hot{background:var(--sale)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+.group-head{display:flex; align-items:center; gap:var(--sp-4); margin:var(--sp-12) 0 var(--sp-6)}
+.group-head .gh-label{font-family:var(--font-head); font-weight:700; font-size:.85rem;
+  text-transform:uppercase; letter-spacing:.18em; color:var(--sale)}
+.group-head .gh-line{flex:1; height:1px; background:var(--cream-4)}
+.group-head .gh-count{font-size:.78rem; font-weight:600; color:var(--muted)}
+
+footer{border-top:1px solid var(--cream-4); padding:var(--sp-8) 0; background:var(--cream-2)}
+footer .wrap{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap}
+footer p{margin:0; font-size:.85rem; color:var(--muted)}
+footer .logo{font-size:1.1rem}
+@media(max-width:640px){body{font-size:17px} section{padding:var(--sp-16) 0} .wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25 % auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (Hub-Nav) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="valentinstags-glow-sale.html">glow<sup>25</sup></a>
+    <nav class="topnav" aria-label="Hub-Navigation">
+      <a href="#foundation">Foundation</a>
+      <a href="#public">Public</a>
+      <a href="#crm">Bestandskunden</a>
+      <a href="#channels">Channels</a>
+      <a href="#care">Care</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 3. HERO -->
+<section class="bg-love-hero hero">
+  <div class="wrap">
+    <span class="kicker">Interner Hub · 360°-Kampagne · 11.–15. Februar 2027</span>
+    <h1>Valentinstags Glow Sale</h1>
+    <p class="lead">Die längste Beziehung deines Lebens führst du mit deiner Haut. Zeit, sie zu feiern.<br>
+      5&nbsp;Tage · 25&nbsp;% auf ALLES · Code <strong>LOVE25</strong> · Finale mit Valentins-Überraschung.</p>
+
+    <div class="facts" role="list">
+      <span class="fact" role="listitem"><b>11.–15. Februar</b> · 5 Tage</span>
+      <span class="fact fact--sale" role="listitem"><b>25 % sitewide</b> · MOV 30&nbsp;€</span>
+      <span class="fact" role="listitem">Code <b>LOVE25</b></span>
+      <span class="fact fact--sale" role="listitem">Staffeln <b>3er −30 % · 6er −35 %</b></span>
+      <span class="fact" role="listitem">🎁 <b>Valentins-Überraschung</b> ab 14.2. · ab 69 €</span>
+      <span class="fact" role="listitem">Influencer <b>30 %</b></span>
+    </div>
+
+    <!-- Flash-Sale: Countdown maximal prominent (Playbook 0.5) -->
+    <div class="hero-timer" role="timer" aria-live="polite">
+      <div class="unit"><div class="num" id="tD">–</div><div class="label">Tage</div></div>
+      <div class="unit"><div class="num" id="tH">–</div><div class="label">Std</div></div>
+      <div class="unit"><div class="num" id="tM">–</div><div class="label">Min</div></div>
+      <div class="unit"><div class="num" id="tS">–</div><div class="label">Sek</div></div>
+    </div>
+
+    <div class="hero-badge"><div class="badge-25"><b>−25 %</b><span>auf alles</span></div></div>
+  </div>
+</section>
+
+<!-- 5. ASSET-GRID -->
+<section id="assets">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">21 Assets · 1 Design-System · 1 Wissensbasis</span>
+      <h2>Alle Assets der Kampagne</h2>
+      <p class="lead" style="max-width:600px; margin:0 auto">Von der Spec bis zum Care-Makro — jede Kachel öffnet ein fertiges Kampagnen-Asset. Alles aus einem Guss, alles aus einer Quelle der Wahrheit (<a href="docs/sale-spec.json"><code>docs/sale-spec.json</code></a>).</p>
+    </div>
+
+    <!-- FOUNDATION -->
+    <div class="group-head" id="foundation">
+      <span class="gh-label">📚 Foundation (Docs)</span>
+      <span class="gh-line"></span>
+      <span class="gh-count">6 Assets</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="docs/sale-spec.json">
+        <div class="tile-media--icon"><span class="ic">📄</span><span class="ic-note">JSON · Single Source</span></div>
+        <div class="tile-cap"><span class="tile-title">Sale-Spec</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Die validierte Spec aus dem Wizard — jede Zahl, jedes Feld, jeder Kanal. Basis für Brief, Site-Map und CATALOG.</p>
+      </a>
+      <a class="tile" href="docs/campaign-brief.md">
+        <div class="tile-media--icon"><span class="ic">📝</span><span class="ic-note">Markdown · Copy-Direktion</span></div>
+        <div class="tile-cap"><span class="tile-title">Campaign Brief</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Offer-Fakten, Story-Hooks, Copy-Guardrails und Direktion pro Asset. Der Brief, den jeder Builder liest, bevor er tippt.</p>
+      </a>
+      <a class="tile" href="docs/site-map.md">
+        <div class="tile-media--icon"><span class="ic">💶</span><span class="ic-note">Preistabelle · CATALOG</span></div>
+        <div class="tile-cap"><span class="tile-title">Site-Map (Preisliste)</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Fixierte Preistabelle je Produkt/Staffel/Bundle, Deadline-ISOs, CATALOG-Definition, Asset-Herkunft.</p>
+      </a>
+      <a class="tile" href="docs/design-kit.md">
+        <div class="tile-media--icon"><span class="ic">🎨</span><span class="ic-note">Tokens · Rosé & Rot</span></div>
+        <div class="tile-cap"><span class="tile-title">Design-Kit</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">`:root`-Token-Block mit `--sale:#b04658` und `--sale-tint:#fbebed`, Flash-Sale-Reduktion, marken-invariante Regeln.</p>
+      </a>
+      <a class="tile" href="docs/nav-footer-kanon.md">
+        <div class="tile-media--icon"><span class="ic">🧭</span><span class="ic-note">Kanon · byte-identisch</span></div>
+        <div class="tile-cap"><span class="tile-title">Nav & Footer Kanon</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Topbar mit Megamenü (`:hover` + `:focus-within`) und Footer mit Newsletter, 3 Link-Spalten und Sale-Zeile — auf jeder Seite unverändert übernehmen.</p>
+      </a>
+      <a class="tile" href="FLAGS.md">
+        <span class="tile-tag tile-tag--hot">To-Do für Rafael</span>
+        <div class="tile-media--icon"><span class="ic">🚩</span><span class="ic-note">Was du noch brauchst</span></div>
+        <div class="tile-cap"><span class="tile-title">Flag-Sammelliste</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Alle FLAGs aus dem Bau in einer Liste: Zahlen (Überraschungs-Wert, Stückzahl), Legal (Garantie, GWP-Retoure), Fakten (Grundpreise), Studie (Kern-Hook), Assets, Copy.</p>
+      </a>
+    </div>
+
+    <!-- PUBLIC (Shop-Layer) -->
+    <div class="group-head" id="public">
+      <span class="gh-label">🛍️ Public (Shop-Layer)</span>
+      <span class="gh-line"></span>
+      <span class="gh-count">10 Assets</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="homepage.html">
+        <span class="tile-tag">Sale-Layer</span>
+        <div class="tile-media--icon"><span class="ic">🏠</span><span class="ic-note">glow25.de-Klon</span></div>
+        <div class="tile-cap"><span class="tile-title">Homepage</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Der komplette glow25.de-Klon im Valentinstags-Layer: Kampagnen-Hero, Sale-Badges, Streichpreise, Bundle „Für sie" featuren.</p>
+      </a>
+      <a class="tile" href="plp.html">
+        <span class="tile-tag">Collection</span>
+        <div class="tile-media--icon"><span class="ic">🗂️</span><span class="ic-note">Sale-Collection</span></div>
+        <div class="tile-cap"><span class="tile-title">Sale-PLP</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Deadline-Pill, Benefit-Band, Tile-Grid mit Corner-Badges — Bundle „Für sie" oben, dann Intensiv (Hero), Plus, Original, Augenpads, Bundle „Für dich".</p>
+      </a>
+      <a class="tile" href="pdp-intensiv.html">
+        <span class="tile-tag tile-tag--hot">Hero-Produkt</span>
+        <div class="tile-media--icon"><span class="ic">💊</span><span class="ic-note">Kollagen Intensiv</span></div>
+        <div class="tile-cap"><span class="tile-title">PDP · Kollagen Intensiv</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Hero-PDP mit Toggle, Staffel-Grid, `promo-atc` (Code + Mini-Countdown), GWP-Lücken-Rechner, Sale-FAQ.</p>
+      </a>
+      <a class="tile" href="pdp.html">
+        <span class="tile-tag">Master</span>
+        <div class="tile-media--icon"><span class="ic">💊</span><span class="ic-note">Kollagen Plus</span></div>
+        <div class="tile-cap"><span class="tile-title">PDP · Kollagen Plus (Master)</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Master-PDP mit voller Kaufbox-Fidelity.</p>
+      </a>
+      <a class="tile" href="pdp-original.html">
+        <div class="tile-media--icon"><span class="ic">💊</span><span class="ic-note">Kollagen Original</span></div>
+        <div class="tile-cap"><span class="tile-title">PDP · Kollagen Pulver — Das Original</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Klon aus dem Master; 22,49 € statt 29,99 € (Sale).</p>
+      </a>
+      <a class="tile" href="pdp-augenpads.html">
+        <div class="tile-media--icon"><span class="ic">👁️</span><span class="ic-note">Augenpads</span></div>
+        <div class="tile-cap"><span class="tile-title">PDP · Collagen Booster Augenpads</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Stück-Produkt, ohne Grundpreis-Zeile (Playbook 4.2).</p>
+      </a>
+      <a class="tile" href="cart.html">
+        <span class="tile-tag tile-tag--hot">GWP-Tracker</span>
+        <div class="tile-media--icon"><span class="ic">🛒</span><span class="ic-note">Rechnerisches Herz</span></div>
+        <div class="tile-cap"><span class="tile-title">Cart</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Progress-Tracker mit MOV- und GWP-Meilenstein, Konfetti bei Unlock, Code vorausgefüllt, Du-sparst-Pill, Markt-Fußnote.</p>
+      </a>
+      <a class="tile" href="bundles.html">
+        <div class="tile-media--icon"><span class="ic">🎁</span><span class="ic-note">„Für sie" &amp; „Für dich"</span></div>
+        <div class="tile-cap"><span class="tile-title">Bundles</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Zwei Geschenk-Sets, Festpreise, „Schon fertig gerechnet"-Badge, vom Code ausgenommen.</p>
+      </a>
+      <a class="tile" href="spar-abo.html">
+        <div class="tile-media--icon"><span class="ic">🔁</span><span class="ic-note">Dauer-Sale</span></div>
+        <div class="tile-cap"><span class="tile-title">Spar-Abo</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Sale-Ausschluss offensiv umgedeutet: „Dein Abo ist der Dauer-Sale — das ganze Jahr."</p>
+      </a>
+      <a class="tile" href="danke.html">
+        <div class="tile-media--icon"><span class="ic">🙏</span><span class="ic-note">Post-Purchase · OTO</span></div>
+        <div class="tile-cap"><span class="tile-title">Danke-Seite</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">6-Schritt-TSL mit Stock-up-OTO; GWP-Disziplin gilt (P.S. gated).</p>
+      </a>
+    </div>
+
+    <!-- BESTANDSKUNDEN -->
+    <div class="group-head" id="crm">
+      <span class="gh-label">💌 Bestandskunden</span>
+      <span class="gh-line"></span>
+      <span class="gh-count">4 Assets</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="lp1.html">
+        <span class="tile-tag tile-tag--hot">Showpiece</span>
+        <div class="tile-media--icon"><span class="ic">📜</span><span class="ic-note">14 Sektionen</span></div>
+        <div class="tile-cap"><span class="tile-title">Longform-LP (CRM)</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Copy-Showpiece für Bestandskundinnen: `?vn=`-Personalisierung, eigener Cart-Drawer, Bundle „Für sie" führt den Bestseller-Block, Valentins-Überraschung im gegateten Finale.</p>
+      </a>
+      <a class="tile" href="lp2.html">
+        <div class="tile-media--icon"><span class="ic">📄</span><span class="ic-note">Cold Traffic</span></div>
+        <div class="tile-cap"><span class="tile-title">Kurz-LP (Paid)</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Kurz-LP für Neukundinnen: Offer-Fakten-Chips, Trust-Block früh, Bestseller-Grid, verlinkt auf PLP/PDP.</p>
+      </a>
+      <a class="tile" href="listicle.html">
+        <div class="tile-media--icon"><span class="ic">📑</span><span class="ic-note">Advertorial</span></div>
+        <div class="tile-cap"><span class="tile-title">Listicle</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">„5 Gründe, warum Selbstliebe kein Rabatt-Argument braucht" — 1 Proof pro Grund, GENAU EIN CTA → `lp1.html#angebot`.</p>
+      </a>
+      <a class="tile" href="emails.html">
+        <span class="tile-tag">6 Mails</span>
+        <div class="tile-media--icon"><span class="ic">✉️</span><span class="ic-note">T−1 + 5 Sale-Tage</span></div>
+        <div class="tile-cap"><span class="tile-title">E-Mail-Flow</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Tages-Sequenz zur Landingpage: Tease · Launch · Story · Halbzeit · Reveal/Regret · Final Hours. Plus VIP-Mail 1b, Founder-Plain-Text und Post-Purchase-Trigger.</p>
+      </a>
+    </div>
+
+    <!-- CHANNELS -->
+    <div class="group-head" id="channels">
+      <span class="gh-label">📣 Channels</span>
+      <span class="gh-line"></span>
+      <span class="gh-count">4 Assets</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="social.html">
+        <span class="tile-tag">5 Posts</span>
+        <div class="tile-media--icon"><span class="ic">📱</span><span class="ic-note">Organic</span></div>
+        <div class="tile-cap"><span class="tile-title">Social-Plan</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">5 Posts von Tease bis Final Hours — Rosé-Ästhetik mit Sale-Rot-Anker, Story-Countdowns, UGC-Aufruf.</p>
+      </a>
+      <a class="tile" href="ads.html">
+        <span class="tile-tag">Meta + Google</span>
+        <div class="tile-media--icon"><span class="ic">🎯</span><span class="ic-note">3 Angles</span></div>
+        <div class="tile-cap"><span class="tile-title">Paid Ads</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Angle A (Offer), Angle B (Problem-Hook Zeit), Angle C (Finale — erst ab 14.2., 00:01). RSA-Set, UTM/Auto-Code, Testing-Matrix.</p>
+      </a>
+      <a class="tile" href="briefings.html">
+        <span class="tile-tag">DACH</span>
+        <div class="tile-media--icon"><span class="ic">🤝</span><span class="ic-note">Creator-Briefings</span></div>
+        <div class="tile-cap"><span class="tile-title">Influencer-Briefings</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Kampagnen-Story, 30 %-Code-Setup, Do's & Don'ts, Deliverables, Markt-Kapitel DE/AT/CH.</p>
+      </a>
+      <a class="tile" href="influencer-plp.html">
+        <span class="tile-tag tile-tag--hot">−30 %</span>
+        <div class="tile-media--icon"><span class="ic">👛</span><span class="ic-note">Persönlicher Code</span></div>
+        <div class="tile-cap"><span class="tile-title">Influencer-PLP</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Personalisierte Shop-Seite: „<Name>s Auswahl", persönlicher Code, Intro-Testimonial, Favoriten-Grid.</p>
+      </a>
+    </div>
+
+    <!-- CARE + TRUST -->
+    <div class="group-head" id="care">
+      <span class="gh-label">💬 Care & Trust</span>
+      <span class="gh-line"></span>
+      <span class="gh-count">3 Assets</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="macros.html">
+        <span class="tile-tag">12+ Makros</span>
+        <div class="tile-media--icon"><span class="ic">💬</span><span class="ic-note">Customer Care</span></div>
+        <div class="tile-cap"><span class="tile-title">Care-Makros</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Copy-paste-fertige Antworten auf jeden Sale-Fall: Code, MOV, GWP, Bundle-Ausschluss, Abo, Retoure. Mit Ton-Spickzettel und Offer-Fakten-Kasten.</p>
+      </a>
+      <a class="tile" href="wissenschaft.html">
+        <div class="tile-media--icon"><span class="ic">🔬</span><span class="ic-note">Trust · Evergreen + Sale-Layer</span></div>
+        <div class="tile-cap"><span class="tile-title">Wissenschaft</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Evergreen-Content mit Sale-Layer (Announcement-Bar + Footer-Sale-Zeile).</p>
+      </a>
+      <a class="tile" href="ueber-uns.html">
+        <div class="tile-media--icon"><span class="ic">💛</span><span class="ic-note">Trust · Evergreen + Sale-Layer</span></div>
+        <div class="tile-cap"><span class="tile-title">Über uns</span><span class="tile-go">→</span></div>
+        <p class="tile-desc">Evergreen-Content mit Sale-Layer.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FOOTER -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="valentinstags-glow-sale.html">glow<sup>25</sup></a>
+    <p>Interner Hub — Valentinstags Glow Sale · gebaut nach `docs/sale-playbook.md` · Februar 2027</p>
+  </div>
+</footer>
+
+<!-- 7. SCRIPTS -->
+<script>
+/* Countdown — FIXES Sale-Ende 15.02.2027, 23:59:59 (Europe/Berlin Winterzeit). */
+(function(){
+  var DEADLINE = new Date('2027-02-15T23:59:59+01:00').getTime();
+  var elBar = document.getElementById('cdClock');
+  var eD=document.getElementById('tD'), eH=document.getElementById('tH'),
+      eM=document.getElementById('tM'), eS=document.getElementById('tS');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff = DEADLINE - Date.now();
+    if(diff<=0){ if(elBar) elBar.textContent='00:00:00'; if(eD){eD.textContent='0';eH.textContent='00';eM.textContent='00';eS.textContent='00';} return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    if(elBar) elBar.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+    if(eD){eD.textContent=d; eH.textContent=pad(h); eM.textContent=pad(m); eS.textContent=pad(s);}
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+
+</body>
+</html>

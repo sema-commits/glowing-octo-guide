@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care-Makros — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar (Countdown) ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{text-decoration:none; font-size:1.1rem; position:relative; color:var(--brand)}
+.cart-count{position:absolute; top:-8px; right:-12px; background:var(--sale); color:#fff; font-size:.62rem;
+  font-weight:700; border-radius:100px; padding:1px 6px; line-height:1.3}
+@media(max-width:760px){.nav .nav-sec{display:none}}
+@media(max-width:520px){.nav{gap:14px} .nav a{font-size:.85rem}}
+
+/* ===== Sale-Badge ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+
+/* ===== Ton-Spickzettel & Fakten-Panels ===== */
+.panel{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-8)}
+.panel h3{display:flex; align-items:center; gap:10px}
+.panel-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6); align-items:stretch}
+@media(max-width:820px){.panel-grid{grid-template-columns:1fr}}
+.tone-list{list-style:none; margin:0}
+.tone-list li{padding:7px 0 7px 30px; position:relative; font-size:.98rem}
+.tone-list li::before{content:"✓"; position:absolute; left:0; top:7px; color:var(--success); font-weight:700}
+.tone-list.no li::before{content:"✕"; color:var(--sale)}
+.facts-table{width:100%; border-collapse:collapse; font-size:.95rem; margin-top:var(--sp-4)}
+.facts-table th,.facts-table td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--cream-4)}
+.facts-table th{font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+.facts-table td b{font-weight:700}
+.facts-table .th-sale{color:var(--sale)}
+
+/* ===== Eskalations-Box ===== */
+.esc-box{background:var(--sale-tint); border:1px solid var(--sale); border-radius:14px; padding:var(--sp-8)}
+.esc-box h3{color:var(--sale)}
+.esc-box ul{list-style:none; margin:0}
+.esc-box li{padding:7px 0 7px 30px; position:relative; font-size:.98rem}
+.esc-box li::before{content:"→"; position:absolute; left:0; top:7px; color:var(--sale); font-weight:700}
+
+/* ===== Makro-Karten ===== */
+.macro-toc{display:flex; flex-wrap:wrap; gap:10px; margin-top:var(--sp-4)}
+.macro-toc a{display:inline-block; background:var(--paper); border:1px solid var(--cream-4); color:var(--brand);
+  text-decoration:none; font-weight:600; font-size:.85rem; padding:7px 14px; border-radius:100px;
+  transition:border-color .15s ease, color .15s ease}
+.macro-toc a:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+.macro-group{margin-top:var(--sp-12)}
+.macro-group>h2{margin-bottom:var(--sp-6)}
+.macro-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px;
+  padding:var(--sp-8); margin-bottom:var(--sp-6)}
+.macro-head{display:flex; align-items:flex-start; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; margin-bottom:var(--sp-4)}
+.macro-head h3{margin-bottom:0}
+.macro-num{display:inline-block; font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em;
+  background:var(--orange-tint); color:var(--orange-dark); border:1px solid var(--orange-light);
+  padding:4px 12px; border-radius:100px; margin-bottom:8px}
+.macro-trigger{background:var(--cream-3); border-radius:var(--r); padding:12px 16px; font-size:.95rem;
+  color:var(--coffee-400); margin-bottom:var(--sp-4)}
+.macro-trigger b{color:var(--brand)}
+.copy-btn{flex:none; display:inline-flex; align-items:center; gap:8px; background:var(--brand); color:var(--cream);
+  border:none; border-radius:var(--r); font-family:var(--font-body); font-weight:600; font-size:.85rem;
+  letter-spacing:.04em; padding:10px 18px; cursor:pointer; transition:background .15s ease}
+.copy-btn:hover{background:var(--brand-hover)}
+.copy-btn.copied{background:var(--success)}
+.macro-body{background:var(--cream-2); border-left:3px solid var(--gold); border-radius:0 var(--r) var(--r) 0;
+  padding:var(--sp-6)}
+.macro-body p{margin-bottom:.9rem; font-size:1rem}
+.macro-body p:last-child{margin-bottom:0}
+.macro-body ul,.macro-body ol{margin:0 0 .9rem 22px; font-size:1rem}
+.macro-body li{margin-bottom:4px}
+.macro-body table{width:100%; border-collapse:collapse; font-size:.95rem; margin:0 0 .9rem}
+.macro-body th,.macro-body td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--cream-4)}
+.macro-note{font-size:.85rem; color:var(--muted); margin-top:var(--sp-4)}
+.macro-note b{color:var(--sale)}
+
+/* ===== Footer ===== */
+.footer{background:var(--brand); color:var(--cream); padding:var(--sp-12) 0; font-size:.9rem}
+.footer a{color:var(--gold-light)}
+.footer .wrap{display:flex; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+  .macro-card,.panel,.esc-box{padding:var(--sp-6)}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten, Deadline fix: 22.07.2026, 23:59 MESZ) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="plp.html">Unsere Produkte</a>
+      <a href="plp.html" class="nav-sale">Valentinstags Glow −25%</a>
+      <a href="#" class="nav-sec">Spar-Abo</a>
+      <a href="#" class="nav-sec">Wissenschaft</a>
+      <a href="#" class="nav-sec">Über uns</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="cart-link" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. INTRO -->
+<section class="bg-love-hero">
+  <div class="col center">
+    <span class="kicker">🎧 Internes Asset · Customer Care · 11.–15. Februar</span>
+    <h1>Care-Makros: Valentinstags Glow</h1>
+    <p class="lead" style="margin-top:var(--sp-4)">14 fertige Antworten für die häufigsten Sale-Fälle — im glow25-Ton: erst verstehen, dann lösen. Jede Karte hat einen Kopier-Button. Platzhalter wie <strong>[Vorname]</strong> vor dem Senden ersetzen.</p>
+    <div class="macro-toc" style="justify-content:center">
+      <a href="#spickzettel">Ton-Spickzettel</a>
+      <a href="#fakten">Offer-Fakten</a>
+      <a href="#eskalation">Eskalation</a>
+      <a href="#g-code">Code &amp; Rabatt</a>
+      <a href="#g-bag">Valentins-Überraschung</a>
+      <a href="#g-bestellung">Bestellung &amp; Versand</a>
+      <a href="#g-sortiment">Sortiment &amp; Sale-Ende</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TON-SPICKZETTEL + OFFER-FAKTEN -->
+<section class="bg-cream2" id="spickzettel" style="padding-top:var(--sp-16)">
+  <div class="wrap">
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>💝 Ton-Spickzettel: So klingt glow25</h3>
+        <ul class="tone-list">
+          <li><strong>Immer „du"</strong> — wie eine kompetente Freundin, nie „Sie", nie „man".</li>
+          <li><strong>Empathie zuerst, Lösung danach:</strong> erst das Gefühl benennen („Das ist ärgerlich, verstehe ich total"), dann der konkrete nächste Schritt.</li>
+          <li><strong>Konkret statt vage:</strong> Zahlen, Schwellen, Daten nennen — „noch 4 € bis 60 €" schlägt „fast geschafft".</li>
+          <li><strong>Ehrlich bei Limits:</strong> Sale endet wirklich am 15.2., die Valentins-Überraschung ist wirklich limitiert. Kein Vertrösten, kein Fake.</li>
+          <li>Ein 💝 oder 🎁 pro Antwort ist genug. Ruhige Autorität statt Ausrufezeichen-Gewitter.</li>
+        </ul>
+        <ul class="tone-list no" style="margin-top:var(--sp-4)">
+          <li>Kein „Leider"-Stapeln — jede Absage kommt mit einer Alternative.</li>
+          <li>Keine Versprechen ohne Freigabe (Kulanz, Nachversand, Ausnahmen) — erst intern klären, dann zusagen.</li>
+          <li>Nie den Rabatt „verhandeln" — die Regeln gelten für alle, das ist Fairness, kein Bürokratie-Akt.</li>
+        </ul>
+      </div>
+      <div class="panel" id="fakten">
+        <h3>📌 Offer-Fakten (nie aus dem Kopf zitieren — hier nachschauen)</h3>
+        <table class="facts-table">
+          <tr><th>Fakt</th><th>Wert</th></tr>
+          <tr><td>Rabatt</td><td><b>25% auf alles</b>, Code <b>LOVE25</b>, 16.–15.2.</td></tr>
+          <tr><td>MOV</td><td><b>60 €</b> Mindestbestellwert</td></tr>
+          <tr><td>Ausgenommen</td><td><b>Abos</b> &amp; <b>Geschenk-Set „Für sie"</b> (bereits −29,99 € eingepreist)</td></tr>
+          <tr><td>Stacking</td><td><b>Nein</b> — LOVE25 nicht mit anderen Codes kombinierbar</td></tr>
+          <tr><td class="th-sale">Valentins-Überraschung</td><td><b>20.–15.2.</b>, Wert <b><!-- FLAG:ZAHL Rafael --></b>, automatisch im Warenkorb, solange der Vorrat reicht</td></tr>
+          <tr><td class="th-sale">GWP-Schwellen<br><span class="muted" style="font-size:.82rem">(Warenkorbwert NACH Rabatt)</span></td><td><b>DE 69 €</b> · <b>FR 69 €</b> · <b>NL 64 €</b> · <b>IT 59 €</b></td></tr>
+          <tr><td>Influencer</td><td><b>30%</b> mit persönlichem Code (auto-applied), nicht kombinierbar</td></tr>
+          <tr><td>Garantie</td><td>60 Tage Geld-zurück <!-- FLAG: [ZAHL PRÜFEN] Garantie-Konditionen (Dauer/Bedingungen) vor Live-Gang mit Legal/Shop bestätigen --></td></tr>
+          <tr><td>Gratis Versand</td><td>ab 29 € (DE/AT), ab 50 CHF (CH)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ESKALATIONS-HINWEISE -->
+    <div class="esc-box" id="eskalation" style="margin-top:var(--sp-8)">
+      <h3>🚨 Eskalations-Hinweise — wann du NICHT selbst entscheidest</h3>
+      <ul>
+        <li><strong>Code technisch defekt</strong> (Checkliste aus Makro 1 komplett durch, Fehler bleibt): Screenshot + Warenkorb-Inhalt + Markt an 2nd Level / Tech. Der Kundin einen konkreten Rückmelde-Zeitraum nennen (z.&nbsp;B. „innerhalb von 24 Stunden").</li>
+        <li><strong>Valentins-Überraschung berechtigt, aber nicht im Paket:</strong> Fall an Teamlead — Kulanz-Weg (Nachversand vs. Gutschein <!-- FLAG:ZAHL Rafael --> €) ist zentral geregelt. <!-- FLAG: [INTERN KLÄREN] Kulanz-Prozess bei fehlender Valentins-Überraschung: Nachversand oder Gutschein <!-- FLAG:ZAHL Rafael --> €? --> Nichts einzeln zusagen.</li>
+        <li><strong>Nachträglicher Rabatt / Bestellung vor Sale:</strong> nur nach der zentralen Kulanz-Linie aus Makro 7 &amp; 8 — keine Einzelfall-Ausnahmen erfinden.</li>
+        <li><strong>Widerruf, Rechtliches, Presse, Influencer-Anfragen:</strong> immer weiterleiten (Legal / PR / Partnerships), nie inhaltlich beantworten.</li>
+        <li><strong>Verärgerte Stammkundin (Abo-Thema, Ton kippt):</strong> Makro 5 als Basis, bei Kündigungsandrohung → Retention-Team.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MAKROS -->
+<section class="bg-cream" style="padding-top:var(--sp-16)">
+  <div class="wrap">
+
+    <!-- ============ GRUPPE: CODE & RABATT ============ -->
+    <div class="macro-group" id="g-code" style="margin-top:0">
+      <h2>Code &amp; Rabatt</h2>
+
+      <!-- MAKRO 1 -->
+      <article class="macro-card" id="m1">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 1 · Code &amp; Rabatt</span>
+            <h3>„Der Code LOVE25 funktioniert nicht"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m1-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin meldet Fehlermeldung oder fehlenden Abzug im Checkout — Ursache unklar (Tippfehler, Stacking, MOV, Ausschluss).</div>
+        <div class="macro-body" id="m1-body">
+          <p>Hallo [Vorname],</p>
+          <p>danke, dass du dich meldest — das klären wir sofort, dein Rabatt soll dir natürlich nicht durch die Lappen gehen. 💝</p>
+          <p>Magst du kurz diese fünf Punkte mit mir durchgehen? In 9 von 10 Fällen steckt einer davon dahinter:</p>
+          <ol>
+            <li><strong>Schreibweise:</strong> Der Code lautet genau LOVE25 — ohne Leerzeichen, Ziffer „25" am Ende.</li>
+            <li><strong>Bestellwert:</strong> Liegt dein Warenkorb bei mindestens 60 €? Darunter greift der Code nicht.</li>
+            <li><strong>Abo im Warenkorb:</strong> Spar-Abos sind vom Aktionsrabatt ausgenommen (sie sind dauerhaft vergünstigt). Auf Einmalkäufe im selben Warenkorb wirkt der Code aber ganz normal.</li>
+            <li><strong>Geschenk-Set „Für sie":</strong> Das Bundle ist bereits um 29,99 € reduziert — der Code gilt dort nicht zusätzlich.</li>
+            <li><strong>Anderer Code aktiv:</strong> LOVE25 lässt sich nicht mit anderen Codes kombinieren. Entferne ggf. den anderen Code und gib LOVE25 manuell ein.</li>
+          </ol>
+          <p>Wenn danach immer noch kein Abzug erscheint: Schick mir bitte einen Screenshot deines Warenkorbs mit der Fehlermeldung — dann gebe ich es direkt an unsere Technik und melde mich innerhalb von 24 Stunden mit einer Lösung bei dir.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 2 -->
+      <article class="macro-card" id="m2">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 2 · Code &amp; Rabatt</span>
+            <h3>Mindestbestellwert 30 € nicht erreicht</h3>
+          </div>
+          <button class="copy-btn" data-copy="m2-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Warenkorb liegt unter 60 €, Code wird deshalb nicht akzeptiert. Kundin versteht nicht, warum.</div>
+        <div class="macro-body" id="m2-body">
+          <p>Hallo [Vorname],</p>
+          <p>gut, dass du fragst — daran liegt's: Der Code LOVE25 gilt ab einem Bestellwert von <strong>60 €</strong>, und dein Warenkorb liegt aktuell knapp darunter.</p>
+          <p>Die gute Nachricht: Du bist nur [X] € entfernt — und alles, was du dazulegst, bekommst du ebenfalls mit 25% Rabatt. Ein kleiner Tipp aus dem Team: Unsere Kollagen Kapseln oder das Original-Pulver bringen dich direkt über die Schwelle, und du hast gleich Nachschub für deine Routine.</p>
+          <p>Sobald du über 60 € liegst, zieht der Code automatisch die vollen 25% ab. Wenn etwas hakt, melde dich einfach — ich bin da.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 3 -->
+      <article class="macro-card" id="m3">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 3 · Code &amp; Rabatt</span>
+            <h3>„Ich habe einen Influencer-Code — kann ich LOVE25 dazunehmen?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m3-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin will 30%-Influencer-Code mit LOVE25 kombinieren oder fragt, welcher Code „besser" ist.</div>
+        <div class="macro-body" id="m3-body">
+          <p>Hallo [Vorname],</p>
+          <p>kombinieren geht nicht — aber ich habe eine bessere Nachricht für dich: Du musst gar nicht kombinieren. 😊</p>
+          <p>Der persönliche Code von [Influencer-Name] gibt dir <strong>30% auf alles</strong> — das ist mehr als die 25% aus unserem Summer-Glow-Sale. Nimm also einfach nur den Influencer-Code, damit fährst du am besten.</p>
+          <p>Grundsätzlich gilt: Pro Bestellung ist immer genau ein Code aktiv, ein Stapeln von Rabatten ist nicht möglich. Wenn du über den Link von [Influencer-Name] kommst, wird ihr Code sogar automatisch angewendet — du musst nichts eintippen.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ GRUPPE: BEAUTY BAG ============ -->
+    <div class="macro-group" id="g-bag">
+      <h2>Valentins-Überraschung (GWP-Finale, 20.–15.2.)</h2>
+
+      <!-- MAKRO 4 -->
+      <article class="macro-card" id="m4">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 4 · Valentins-Überraschung</span>
+            <h3>„Die Valentins-Überraschung fehlt in meinem Warenkorb"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m4-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin erwartet die gratis Valentins-Überraschung, sie erscheint aber nicht im Warenkorb. Häufigste Ursache: Schwelle gilt NACH Rabatt.</div>
+        <div class="macro-body" id="m4-body">
+          <p>Hallo [Vorname],</p>
+          <p>verstehe ich sofort — du freust dich auf die Valentins-Überraschung, und sie taucht nicht auf. Lass uns das gemeinsam anschauen, meistens ist es eine dieser zwei Sachen:</p>
+          <p><strong>1. Der Zeitraum:</strong> Die gratis Valentins-Überraschung gibt es in den letzten drei Sale-Tagen, vom 20. bis 15. Februar.</p>
+          <p><strong>2. Die Schwelle — und hier steckt der häufigste Denkfehler:</strong> Sie zählt auf den Warenkorbwert <strong>nach Abzug der 25%</strong>. Ein Beispiel: 100 € im Warenkorb minus 25% = 75 € — das liegt in Deutschland knapp unter der Schwelle. Die Grenzen je Shop:</p>
+          <table>
+            <tr><th>Shop</th><th>Schwelle (nach Rabatt)</th></tr>
+            <tr><td>Deutschland</td><td><strong>69 €</strong></td></tr>
+            <tr><td>Frankreich</td><td><strong>69 €</strong></td></tr>
+            <tr><td>Niederlande</td><td><strong>64 €</strong></td></tr>
+            <tr><td>Italien</td><td><strong>59 €</strong></td></tr>
+          </table>
+          <p>Sobald du die Schwelle erreichst, legt sich die Überraschung (Wert · FLAG:ZAHL €) <strong>automatisch</strong> in deinen Warenkorb — du musst nichts tun. Kleiner Hinweis: Sie ist real limitiert und nur verfügbar, solange der Vorrat reicht.</p>
+          <p>Wenn beides passt und die Überraschung trotzdem fehlt, sag mir kurz Bescheid — dann kümmere ich mich persönlich darum.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+        <p class="macro-note"><b>Intern:</b> Wenn Bestellung berechtigt war und die Überraschung im Paket fehlte → nicht selbst zusagen, an Teamlead (Kulanz-Weg zentral geregelt). <!-- FLAG: [INTERN KLÄREN] Kulanz-Prozess bei fehlender Valentins-Überraschung — Nachversand oder Gutschein <!-- FLAG:ZAHL Rafael --> €? --></p>
+      </article>
+
+      <!-- MAKRO 5 -->
+      <article class="macro-card" id="m5">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 5 · Valentins-Überraschung</span>
+            <h3>Valentins-Überraschung ausverkauft</h3>
+          </div>
+          <button class="copy-btn" data-copy="m5-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Vorrat erschöpft — Kundin hat die Schwelle erreicht, bekommt aber keine Überraschung mehr.</div>
+        <div class="macro-body" id="m5-body">
+          <p>Hallo [Vorname],</p>
+          <p>ich muss ehrlich mit dir sein — und das fällt mir hier wirklich nicht leicht: Die Valentins-Überraschung ist <strong>ausverkauft</strong>. Sie war von Anfang an real limitiert, und die Nachfrage war riesig. Wir legen bewusst nichts nach — wenn wir „limitiert" sagen, meinen wir das auch so. Das ist genau die Ehrlichkeit, die du von uns erwarten darfst, auch wenn sie in diesem Moment ärgerlich ist.</p>
+          <p>Was dir sicher bleibt: Deine <strong>25% mit LOVE25</strong> gelten unverändert bis zum 15. Februar, 23:59 Uhr — auf alles, so oft du magst.</p>
+          <p>Es tut mir leid, dass du sie verpasst hast. Wenn ich dir bei irgendetwas anderem helfen kann, bin ich sofort da.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 6 -->
+      <article class="macro-card" id="m6">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 6 · Valentins-Überraschung</span>
+            <h3>„Was ist in der Valentins-Überraschung drin und was ist sie wert?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m6-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin fragt nach Wert und Inhalt der Valentins-Überraschung, bevor sie über die Schwelle kauft.</div>
+        <div class="macro-body" id="m6-body">
+          <p>Hallo [Vorname],</p>
+          <p>schön, dass du fragst — die Überraschung ist unser kleines Valentinstag-Highlight. 💝</p>
+          <p>Die glow25 Valentins-Überraschung hat einen <strong>Wert von <!-- FLAG:ZAHL Rafael --> €</strong> und ist die perfekte Begleiterin für Strandtasche, Handgepäck und Kosmetikschrank — ganz nach unserem Valentinstag-Motto: „Wohin dich die Liebe auch bringt, dein Glow reist mit." <!-- FLAG: [INTERN KLÄREN] finaler Überraschungs-Inhalt (Produkt-Samples? nur Tasche?) — vor Versand dieser Antwort Inhaltsliste vom Kampagnen-Team einsetzen --></p>
+          <p>So bekommst du sie: Zwischen dem <strong>20. und 15. Februar</strong> legen wir sie dir <strong>gratis und automatisch</strong> in den Warenkorb, sobald dein Bestellwert nach Rabatt über [Schwelle je Markt: DE 69 € / FR 69 € / NL 64 € / IT 59 €] liegt. Sie ist real limitiert — wer sie will, sollte nicht bis zur letzten Stunde warten.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ GRUPPE: BESTELLUNG & VERSAND ============ -->
+    <div class="macro-group" id="g-bestellung">
+      <h2>Bestellung &amp; Versand</h2>
+
+      <!-- MAKRO 7 -->
+      <article class="macro-card" id="m7">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 7 · Bestellung</span>
+            <h3>„Ich habe gestern bestellt — und heute startet der Sale"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m7-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Bestellung ging kurz VOR Sale-Start (11.2.) raus, Kundin fühlt sich benachteiligt und will die 25% nachträglich.</div>
+        <div class="macro-body" id="m7-body">
+          <p>Hallo [Vorname],</p>
+          <p>autsch — das ist wirklich Pech mit dem Timing, und deinen Ärger kann ich komplett nachvollziehen. Niemand bestellt gern einen Tag zu früh.</p>
+          <p>Ganz ehrlich zu dir: Der Summer-Glow-Rabatt gilt für Bestellungen <strong>im Aktionszeitraum vom 11. bis 15. Februar</strong> — auf Bestellungen davor können wir ihn nicht nachträglich anwenden. Das hat einen einfachen Grund: Diese Regel gilt für alle gleich, und genau das macht sie fair.</p>
+          <p>Was ich dir aber sagen kann: Der Sale läuft noch bis zum 15. Februar — 25% auf <strong>alles</strong>, ab 30 € Bestellwert. Wenn du deine Routine ohnehin weiterführst (und das lohnt sich ja gerade im Alltag), ist jetzt der beste Moment, dir deinen Vorrat zum Aktionspreis zu sichern. Und ab dem 14. Februar legen wir dir ab [Schwelle] € sogar die gratis Valentins-Überraschung (Wert · FLAG:ZAHL €) dazu.</p>
+          <p><!-- FLAG: [INTERN KLÄREN] Gibt es ein offizielles Kulanzfenster (z. B. 48h vor Sale-Start)? Falls ja, diesen Absatz durch die Kulanz-Zusage ersetzen. -->Ich hoffe, du verstehst unsere Linie — und wenn ich dir bei der neuen Bestellung helfen kann, bin ich da.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 8 -->
+      <article class="macro-card" id="m8">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 8 · Bestellung</span>
+            <h3>„Ich habe vergessen, den Code einzugeben — geht das nachträglich?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m8-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Bestellung IM Aktionszeitraum, aber ohne Code abgeschlossen. Kundin bittet um nachträglichen Rabatt.</div>
+        <div class="macro-body" id="m8-body">
+          <p>Hallo [Vorname],</p>
+          <p>das kennen wir alle — im Bestell-Flow einmal zu schnell geklickt, und der Code bleibt liegen. Kein Stress, das schauen wir uns an. 😊</p>
+          <p>Da deine Bestellung <strong>im Aktionszeitraum</strong> (11.–15. Februar) eingegangen ist und die Bedingungen erfüllt (mind. 60 € Bestellwert, kein Abo, kein Geschenk-Set „Für sie"), prüfe ich das gern für dich. <!-- FLAG: [INTERN KLÄREN] Offizielle Kulanz-Linie bei vergessenem Code im Aktionszeitraum: Differenz-Erstattung erlaubt? Bis dahin nichts fest zusagen — Formulierung unten bewusst als Prüfung formuliert. --></p>
+          <p>Ich melde mich <strong>innerhalb von 24 Stunden</strong> mit dem Ergebnis bei dir. Schick mir dafür bitte kurz deine Bestellnummer, falls du sie nicht schon dabei hattest.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+        <p class="macro-note"><b>Intern:</b> Erstattungs-Zusage erst nach Freigabe der Kulanz-Linie durch Teamlead — Makro verspricht bewusst nur die Prüfung.</p>
+      </article>
+
+      <!-- MAKRO 9 -->
+      <article class="macro-card" id="m9">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 9 · Bestellung</span>
+            <h3>Rückgabe &amp; Garantie während des Sales</h3>
+          </div>
+          <button class="copy-btn" data-copy="m9-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin fragt, ob Rückgabe/Geld-zurück-Garantie auch für Sale-Bestellungen gilt — oder will eine Sale-Bestellung zurückgeben.</div>
+        <div class="macro-body" id="m9-body">
+          <p>Hallo [Vorname],</p>
+          <p>da kann ich dich sofort beruhigen: <strong>Für Sale-Bestellungen gilt exakt dasselbe wie immer.</strong> Unsere 60 Tage Geld-zurück-Garantie — ohne Wenn und Aber — macht beim Rabatt keine Ausnahme. <!-- FLAG: [ZAHL PRÜFEN] 60-Tage-Garantie: aktuelle Konditionen (Dauer, Bedingungen, Erstattungsweg) vor Versand bestätigen --></p>
+          <p>Nur zwei Dinge zur Transparenz:</p>
+          <ul>
+            <li>Die Erstattung erfolgt auf den <strong>tatsächlich gezahlten Preis</strong> — also den Betrag nach Rabatt, den du wirklich bezahlt hast.</li>
+            <li>Die Rücksendung ist für dich <strong>kostenlos</strong>.</li>
+          </ul>
+          <p>Zur gratis Valentins-Überraschung bei einer Rückgabe melde ich mich mit einer klaren Auskunft. <!-- FLAG:LEGAL — [INTERN KLÄREN] Muss die GWP bei Voll-Retoure zurückgesendet werden? „Die Überraschung behältst du in jedem Fall" erst nach Legal-Freigabe verwenden. --></p>
+          <p>Du kannst also völlig entspannt bestellen — das Risiko liegt bei uns, nicht bei dir.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 10 -->
+      <article class="macro-card" id="m10">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 10 · Versand</span>
+            <h3>„Wie lange dauert die Lieferung während des Sales?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m10-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin fragt nach Lieferzeit oder wartet länger als gewohnt auf ihr Sale-Paket.</div>
+        <div class="macro-body" id="m10-body">
+          <p>Hallo [Vorname],</p>
+          <p>gute Frage — und hier die ehrliche Antwort: Während der Valentinstag Days bestellen gerade sehr, sehr viele Glowies. Unser Lager gibt alles, trotzdem kann der Versand aktuell <strong>1–2 Tage länger</strong> dauern als gewohnt. <!-- FLAG: [ZAHL PRÜFEN] tatsächliche Lieferzeit-Prognose im Sale mit Logistik abstimmen --></p>
+          <p>Was sich nicht ändert: Ab 29 € liefern wir <strong>versandkostenfrei</strong> zu dir (DE/AT), und sobald dein Paket unterwegs ist, bekommst du deine Tracking-Nummer per E-Mail.</p>
+          <p>[Bei konkreter Bestellung: Ich habe direkt nachgeschaut — deine Bestellung [Bestellnummer] ist aktuell im Status „[Status]" und voraussichtlich am [Datum] bei dir.]</p>
+          <p>Danke für deine Geduld — dein Glow ist es wert. 💝</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ GRUPPE: SORTIMENT & SALE-ENDE ============ -->
+    <div class="macro-group" id="g-sortiment">
+      <h2>Sortiment &amp; Sale-Ende</h2>
+
+      <!-- MAKRO 11 -->
+      <article class="macro-card" id="m11">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 11 · Sortiment</span>
+            <h3>„Warum bekommt mein Abo keine 25%?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m11-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Abo-Kundin ist verärgert, dass der Sale-Code nicht auf ihr Spar-Abo wirkt — fühlt sich als treue Kundin benachteiligt.</div>
+        <div class="macro-body" id="m11-body">
+          <p>Hallo [Vorname],</p>
+          <p>erst einmal: Danke, dass du mit deinem Abo zu unseren treuesten Glowies gehörst — genau deshalb möchte ich dir das ehrlich und ohne Ausflüchte erklären.</p>
+          <p>Dein Spar-Abo ist vom Aktionscode ausgenommen, weil es <strong>dauerhaft vergünstigt</strong> ist: Im Quartals-Abo sparst du das ganze Jahr über 25% — nicht nur sieben Tage lang. Du hast also im Grunde jeden Monat das, wofür andere gerade auf den Sale warten. Dazu kommen Gratis-Versand, flexibles Pausieren und deine Wunsch-Produkte, ohne je ans Nachbestellen denken zu müssen.</p>
+          <p>Und wenn du den Sale trotzdem nutzen möchtest — sehr gern: Auf <strong>Einmalkäufe</strong> gilt LOVE25 auch für dich. Viele Abo-Kundinnen legen sich gerade jetzt einen Vorrat neben dem Abo an oder probieren mit 25% ein neues Produkt aus (die Flavours sind im Alltag ein Traum in kaltem Wasser).</p>
+          <p>Wenn du magst, schaue ich mit dir gemeinsam, was sich für dich am meisten lohnt.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 12 -->
+      <article class="macro-card" id="m12">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 12 · Sortiment</span>
+            <h3>„Warum gilt der Code nicht auf das Geschenk-Set „Für sie"?"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m12-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin versucht LOVE25 auf das Geschenk-Set „Für sie" anzuwenden und bekommt keinen Abzug.</div>
+        <div class="macro-body" id="m12-body">
+          <p>Hallo [Vorname],</p>
+          <p>das klärt sich schnell — und es ist sogar eine gute Nachricht: <strong>Beim Geschenk-Set „Für sie" ist der Rabatt schon fertig gerechnet.</strong></p>
+          <p>Statt 119,97 € (Einzelpreise von Kollagen Plus Original, Kollagen Plus Strawberry und Kollagen Plus Lemon zusammen) zahlst du <strong>89,98 €</strong> — du sparst also schon <strong>29,99 €</strong>, ganz ohne Code. Deshalb lässt sich LOVE25 dort nicht zusätzlich anwenden; ein doppelter Rabatt ist bei keinem unserer Angebote möglich.</p>
+          <p>Du verpasst also nichts — das Bundle ist bereits das rechnerisch stärkste Paket im ganzen Sale. Und auf alles andere in deinem Warenkorb wirkt der Code natürlich ganz normal.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 13 -->
+      <article class="macro-card" id="m13">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 13 · Sortiment</span>
+            <h3>„Wo bekomme ich Kollagen Plus Lemon?" (Anfrage aus DACH)</h3>
+          </div>
+          <button class="copy-btn" data-copy="m13-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Kundin aus DE/AT/CH will das neue Kollagen Plus Lemon bestellen — der Soft Launch läuft aber nur in NL/FR/IT.</div>
+        <div class="macro-body" id="m13-body">
+          <p>Hallo [Vorname],</p>
+          <p>wie schön, dass Lemon dich schon neugierig gemacht hat — der Geschmack ist wirklich etwas Besonderes: Kollagen mit frischer Zitrusnote, ideal in kaltem Wasser. 🍋</p>
+          <p>Jetzt die ehrliche Auskunft: <strong>Kollagen Plus Lemon startet zuerst in unseren Shops in den Niederlanden, Frankreich und Italien</strong> — als Soft Launch während der Valentinstag Days. In Deutschland, Österreich und der Schweiz ist es aktuell noch nicht bestellbar. Sobald es bei uns startet, erfährst du es als Newsletter-Abonnentin zuerst. <!-- FLAG: [INTERN KLÄREN] DACH-Launch-Datum für Kollagen Plus Lemon — sobald bestätigt, hier konkret nennen -->
+          </p>
+          <p>Bis dahin zwei liebeliche Alternativen, auf die deine 25% mit LOVE25 sofort gelten: <strong>Kollagen Plus Strawberry</strong> (fruchtig, unser Valentinstag-Liebling) und <strong>K+ Cheesecake</strong> (cremig-süß). Beide für je 29,99 € statt 39,99 € — nur bis 15. Februar.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+
+      <!-- MAKRO 14 -->
+      <article class="macro-card" id="m14">
+        <div class="macro-head">
+          <div>
+            <span class="macro-num">Makro 14 · Sale-Ende</span>
+            <h3>„Könnt ihr den Sale verlängern? Ich habe es nicht geschafft"</h3>
+          </div>
+          <button class="copy-btn" data-copy="m14-body">📋 Makro kopieren</button>
+        </div>
+        <div class="macro-trigger"><b>Anlass/Trigger:</b> Anfrage nach Sale-Ende (oder kurz davor): Kundin bittet um Verlängerung oder nachträglichen Zugang zum Rabatt. <b>Guardrail: Die Antwort ist Nein — glow25 ist eine Trust-Marke, ein Ende ist ein Ende.</b></div>
+        <div class="macro-body" id="m14-body">
+          <p>Hallo [Vorname],</p>
+          <p>das tut mir wirklich leid — ich weiß, wie ärgerlich es ist, so einen Moment knapp zu verpassen.</p>
+          <p>Und trotzdem muss meine Antwort ehrlich sein: <strong>Nein, wir verlängern den Sale nicht</strong> — auch nicht um einen Tag, auch nicht im Einzelfall. Als wir gesagt haben „bis 15. Februar, 23:59 Uhr", haben wir das ernst gemeint. Das mag im ersten Moment hart klingen, aber genau darum geht es: Wenn unsere Deadlines nichts bedeuten würden, würde auch unser Wort nichts bedeuten. Und darauf sollen sich alle Glowies verlassen können — du eingeschlossen.</p>
+          <p>Was ich dir stattdessen anbieten kann: Unser <strong>Spar-Abo</strong> gibt dir dauerhaft bis zu 25% Rabatt plus Gratis-Versand — jeden Monat, ganz ohne auf den nächsten Sale zu warten. Wenn du magst, richte ich dir das gemeinsam mit dir ein. Und für alles Weitere: Trag dich in den Newsletter ein, dann erfährst du von der nächsten Aktion garantiert als Erste.</p>
+          <p>Sonnige Grüße<br>[Agent], dein glow25-Team</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- 6. FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2020–2026 www.glow25.de · Internes Care-Asset — nicht für Kundinnen bestimmt</span>
+    <span>Valentinstags Glow · 11.–15. Februar 2027 · Code <strong style="color:var(--gold-light)">LOVE25</strong></span>
+  </div>
+</footer>
+
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ (kein Evergreen-Fake) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Topbar exakt unter die Countdown-Bar setzen (Bar-Höhe variiert responsive) */
+(function(){
+  var bar=document.querySelector('.countdown-bar'), tb=document.querySelector('.topbar');
+  if(!bar||!tb)return;
+  function fit(){ tb.style.top=bar.offsetHeight+'px'; }
+  fit(); window.addEventListener('resize',fit);
+})();
+
+/* Copy-to-Clipboard je Makro (Vanilla JS, mit Fallback für ältere Browser) */
+(function(){
+  function getText(id){
+    var node=document.getElementById(id);
+    if(!node)return '';
+    /* innerText liefert die sichtbaren Zeilenumbrüche der <p>/<li>-Struktur */
+    return node.innerText.replace(/\n{3,}/g,'\n\n').trim();
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function feedback(btn,ok){
+    var orig=btn.dataset.label||btn.textContent;
+    btn.dataset.label=orig;
+    btn.textContent=ok?'✓ Kopiert!':'✕ Fehler — manuell markieren';
+    btn.classList.toggle('copied',ok);
+    setTimeout(function(){ btn.textContent=orig; btn.classList.remove('copied'); },2000);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=getText(btn.getAttribute('data-copy'));
+      if(!text){ feedback(btn,false); return; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(
+          function(){ feedback(btn,true); },
+          function(){ feedback(btn,fallbackCopy(text)); }
+        );
+      }else{
+        feedback(btn,fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

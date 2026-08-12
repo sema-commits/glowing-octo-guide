@@ -1,0 +1,129 @@
+{
+  "sale": {
+    "typ": "flash",
+    "name": "Valentinstags Glow Sale",
+    "motto": "Liebe geht durch die Haut",
+    "big_idea": "Selbstliebe schenken — dir oder ihr: der eine Anlass, an dem Verschenken und Sich-selbst-Beschenken dieselbe schöne Geste sind. Rosen welken, Glow bleibt.",
+    "copy_lead": "Die längste Beziehung deines Lebens führst du mit deiner Haut. Zeit, sie zu feiern.",
+    "code": "LOVE25",
+    "start": "2027-02-11",
+    "ende": "2027-02-15",
+    "finale_tage": 2,
+    "theme": {
+      "stimmung": "Rosé & tiefes Rot in Glow-Ästhetik: Seidenbänder, Rosenblätter, Kerzenlicht, Liebesbriefe — verliebt, warm, kein Kitsch",
+      "akzent_farbe": "#b04658",
+      "tint_farbe": "#fbebed",
+      "emoji": "💝",
+      "bildwelt": "Rosenblätter auf Creme, Seidenband in Rosé, handgeschriebene Liebesbriefe mit Wachssiegel, Kerzenlicht, Packshots auf Rosé- und tiefroten Soft-Flächen"
+    }
+  },
+  "offer": {
+    "modus": "sitewide",
+    "rabatt_prozent": 25,
+    "staffeln": [
+      { "menge": 1, "rabatt": 25 },
+      { "menge": 3, "rabatt": 30 },
+      { "menge": 6, "rabatt": 35 }
+    ],
+    "mov_eur": 30,
+    "ausschluesse": ["Spar-Abos", "Bundles"]
+  },
+  "produkte": [
+    {
+      "name": "Kollagen Plus",
+      "hero_angebot": false,
+      "zusatzstoffe": ["Vitamin C", "Zink", "Biotin"],
+      "monatsbedarf_packungen": 1,
+      "groessen": [
+        { "fuellmenge": "450 g", "normalpreis_eur": 39.99, "im_sale": true },
+        { "fuellmenge": "225 g", "normalpreis_eur": 0,     "im_sale": false }
+      ],
+      "packshot": "assets/kollagen-plus-freigestellt.png",
+      "varianten": []
+    },
+    {
+      "name": "Kollagen Pulver — Das Original",
+      "hero_angebot": false,
+      "zusatzstoffe": ["Vitamin C"],
+      "monatsbedarf_packungen": 1,
+      "groessen": [
+        { "fuellmenge": "450 g", "normalpreis_eur": 29.99, "im_sale": true },
+        { "fuellmenge": "225 g", "normalpreis_eur": 0,     "im_sale": false }
+      ],
+      "packshot": "assets/kollagen-original-freigestellt.png",
+      "varianten": []
+    },
+    {
+      "name": "Kollagen Intensiv",
+      "hero_angebot": true,
+      "zusatzstoffe": ["Vitamin C", "Biotin", "Hyaluron"],
+      "monatsbedarf_packungen": 1,
+      "groessen": [
+        { "fuellmenge": "75 g (30×2,5 g)", "normalpreis_eur": 49.99, "im_sale": true }
+      ],
+      "packshot": "assets/kollagen-intensiv-packshot.jpg",
+      "varianten": []
+    },
+    {
+      "name": "Collagen Booster Augenpads",
+      "hero_angebot": false,
+      "zusatzstoffe": [],
+      "monatsbedarf_packungen": 1,
+      "groessen": [
+        { "fuellmenge": "", "normalpreis_eur": 34.99, "im_sale": true }
+      ],
+      "packshot": "assets/collagen-augenpads.jpg",
+      "varianten": []
+    }
+  ],
+  "bundles": [
+    {
+      "name": "Geschenk-Set „Für sie\"",
+      "inhalt": ["Kollagen Plus", "Collagen Booster Augenpads"],
+      "normalpreis_eur": 74.98,
+      "salepreis_eur": 56.24,
+      "hero_feature": true
+    },
+    {
+      "name": "Geschenk-Set „Für dich\"",
+      "inhalt": ["Kollagen Pulver — Das Original", "Collagen Booster Augenpads"],
+      "normalpreis_eur": 64.98,
+      "salepreis_eur": 48.74,
+      "hero_feature": false
+    }
+  ],
+  "goodies": {
+    "liste": [
+      {
+        "name": "Valentins-Überraschung",
+        "wert_eur": 0,
+        "schwellen_eur": { "DE": 69 },
+        "zeitfenster": "finale",
+        "ueberraschung": true,
+        "inhalt": "",
+        "stueckzahl": null
+      }
+    ]
+  },
+  "maerkte": {
+    "laender": ["DE", "AT", "CH"],
+    "sprachen": ["de"]
+  },
+  "influencer": {
+    "aktiv": true,
+    "rabatt_prozent": 30
+  },
+  "kanaele": {
+    "landingpage_long": true,
+    "email_pro_tag": true,
+    "social_posts": 5,
+    "paid_ads": true,
+    "care_makros": true,
+    "influencer_briefings": true,
+    "shop_sale_layer": true
+  },
+  "ziele": {
+    "umsatz_eur": 0,
+    "aov_eur": 0
+  }
+}

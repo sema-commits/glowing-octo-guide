@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Über uns — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.btn-ghost{background:transparent; color:var(--orange-dark); border:2px solid var(--orange-dark); box-shadow:none}
+.btn-ghost:hover{background:var(--orange-tint); color:var(--orange-darker)}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar (Countdown) ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{position:relative; display:inline-flex; align-items:center; color:var(--brand); text-decoration:none; font-size:1.35rem; line-height:1}
+.cart-link .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+@media(max-width:860px){.nav .nav-sec{display:none}}
+@media(max-width:540px){.nav{gap:14px} .nav a{font-size:.85rem}}
+
+/* ===== Hero (Image-Banner) ===== */
+.brand-hero{position:relative; padding:0; overflow:hidden}
+.brand-hero img{display:block; width:100%; height:min(72vh,620px); object-fit:cover; object-position:center}
+.brand-hero .hero-overlay{position:absolute; inset:0; display:flex; align-items:center;
+  background:linear-gradient(90deg, rgba(253,251,247,.88) 0%, rgba(253,251,247,.55) 44%, rgba(253,251,247,0) 72%)}
+.brand-hero .hero-inner{max-width:var(--wide); margin:0 auto; padding:var(--sp-16) 28px; width:100%}
+.brand-hero .hero-inner h1{max-width:560px}
+.brand-hero .hero-inner p{max-width:460px}
+@media(max-width:700px){
+  .brand-hero img{height:auto; min-height:380px}
+  .brand-hero .hero-overlay{background:linear-gradient(180deg, rgba(253,251,247,.9), rgba(253,251,247,.62))}
+}
+
+/* ===== Liebesbriefe & Wachssiegel (Summer-Adaptionen) ===== */
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-l{transform:rotate(-2deg)}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+
+.stamp{--stamp-bg:#fff; position:relative; display:inline-block; background:var(--stamp-bg);
+  padding:10px; border:1px solid var(--cream-4); border-radius:4px;
+  box-shadow:0 6px 16px rgba(75,51,52,.16)}
+.stamp img{display:block; width:100%; object-fit:contain}
+.stamp .stamp-inner{border:1px dashed var(--cream-4); padding:10px; text-align:center}
+.stamp--dashed{border:2px dashed var(--sale); border-radius:4px; padding:10px 16px; background:#fff}
+
+/* ===== 25%-Badge (Kampagnen-Signet) ===== */
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+
+/* ===== Sale-Badge ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+
+/* ===== Timeline (Liebesbriefe-/Wachssiegel-Stil) ===== */
+.timeline{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-top:var(--sp-8); align-items:start}
+.tl-card{position:relative; background:#fff; padding:12px 12px 24px; border-radius:4px; text-align:center;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1)}
+.tl-card.pc-l{transform:rotate(-2deg)} .tl-card.pc-r{transform:rotate(2deg)}
+.tl-card .tl-stamp{--stamp-bg:var(--orange-tint); width:118px; margin:0 auto var(--sp-4)}
+.tl-card .tl-stamp .stamp-inner{padding:12px 8px}
+.tl-card .tl-year{font-family:var(--font-head); font-weight:700; font-size:1.9rem; line-height:1; color:var(--orange-dark); display:block}
+.tl-card .tl-post{font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); display:block; margin-top:4px}
+.tl-card p{font-size:.98rem; color:var(--coffee-400); margin:0; padding:0 var(--sp-4)}
+.tl-card p strong{display:block; font-family:var(--font-head); font-size:1.12rem; margin-bottom:4px}
+.tl-arrow{display:none}
+@media(max-width:860px){.timeline{grid-template-columns:1fr; max-width:380px; margin-left:auto; margin-right:auto}}
+
+/* ===== Zickzack Bild+Text ===== */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-16); align-items:center}
+.split .media{text-align:center}
+.split .media .postcard{width:min(420px,100%)}
+@media(max-width:860px){
+  .split{grid-template-columns:1fr; gap:var(--sp-8)}
+  .split .media{order:-1}
+}
+
+/* ===== Foto-Platzhalter (fehlende Bilder, mit GPT-Image-2-Prompt) ===== */
+.photo-tile{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:var(--phue, var(--cream-2)); border:1.5px dashed var(--gold); border-radius:10px;
+  padding:var(--sp-6) var(--sp-4); text-align:center; margin:0 0 16px; min-height:280px}
+.photo-tile .pt-icon{font-size:2rem; line-height:1}
+.photo-tile .pt-label{font-family:var(--font-body); font-weight:700; font-size:.74rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--brand)}
+.photo-tile .pt-prompt{font-size:.82rem; color:var(--muted); line-height:1.45; margin:0; max-width:100%;
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; hyphens:none}
+.split .media .photo-tile{width:min(420px,100%); margin:0 auto}
+
+/* ===== Expertenbeirat ===== */
+.beirat-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:var(--sp-12); align-items:center; margin-top:var(--sp-8); text-align:left}
+@media(max-width:860px){.beirat-grid{grid-template-columns:1fr}}
+
+/* ===== Stats-Kacheln (Stiftung) ===== */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:var(--sp-8)}
+.stat{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-8) var(--sp-4); text-align:center}
+.stat .num{font-family:var(--font-head); font-weight:700; font-size:clamp(2.2rem,3.4vw,3rem); line-height:1; color:var(--orange-dark); display:block}
+.stat .lbl{font-size:.95rem; color:var(--coffee-400); display:block; margin-top:var(--sp-2)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+
+/* ===== Presse & Retail Logo-Reihen ===== */
+.logo-row{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:var(--sp-8) var(--sp-12); margin-top:var(--sp-8)}
+.logo-row .press{font-family:var(--font-head); font-weight:600; text-transform:uppercase; letter-spacing:.22em;
+  font-size:1.15rem; color:var(--muted); opacity:.85}
+.logo-row .press--more{font-size:.8rem; letter-spacing:.14em; font-weight:700}
+
+/* ===== Text-Ticker (Logo-Laufband) ===== */
+.ticker{overflow:hidden; border-top:1px solid var(--cream-4); border-bottom:1px solid var(--cream-4); padding:var(--sp-4) 0}
+.ticker-track{display:flex; gap:var(--sp-16); width:max-content; animation:ticker 28s linear infinite; will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker .press{white-space:nowrap; font-family:var(--font-head); font-weight:600; text-transform:uppercase; letter-spacing:.22em; font-size:1.05rem; color:var(--muted); opacity:.85}
+@keyframes ticker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none; flex-wrap:wrap; width:auto; justify-content:center}}
+
+/* ===== Händler-Karte (Store-Locator-Platzhalter) ===== */
+.locator{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-8); margin-top:var(--sp-8); text-align:center}
+.locator .loc-map{background:var(--cream-3); border:1.5px dashed var(--gold); border-radius:10px; padding:var(--sp-12) var(--sp-4); color:var(--muted); font-size:.9rem; margin-bottom:var(--sp-6)}
+
+/* ===== Podcast-Kachel ===== */
+.podcast-tile{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream); border-radius:14px;
+  padding:var(--sp-12) var(--sp-8); text-align:center; box-shadow:0 14px 40px rgba(75,51,52,.22)}
+.podcast-tile .ico{font-size:3rem; display:block; margin-bottom:var(--sp-4)}
+.podcast-tile b{font-family:var(--font-head); font-weight:700; font-size:1.4rem; display:block}
+.podcast-tile span{color:var(--gold-light); font-size:.9rem; letter-spacing:.08em; text-transform:uppercase}
+
+/* ===== Sale-Brücke ===== */
+.bridge-cards{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:var(--sp-8); text-align:left}
+.bridge-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-8); display:flex; flex-direction:column}
+.bridge-card h3{margin-bottom:var(--sp-2)}
+.bridge-card p{font-size:.98rem; color:var(--coffee-400)}
+.bridge-card .btn{margin-top:auto; align-self:flex-start}
+@media(max-width:700px){.bridge-cards{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-ok{display:none; color:var(--gold-light); font-weight:600; margin-top:var(--sp-4)}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+}
+/* ============================================================
+   KANON: Topbar-Nav (Megamenü) + Footer — Valentinstags Glow Sale
+   Quelle: docs/nav-footer-kanon.md — UNVERÄNDERT übernehmen!
+   ============================================================ */
+
+/* --- Topnav-Basis --- */
+.topnav{display:flex; align-items:center; gap:26px}
+.topnav>a, .topnav .nav-link{font-family:var(--font-body); font-size:.95rem; font-weight:600;
+  color:var(--brand); text-decoration:none; letter-spacing:.02em; text-transform:none}
+.topnav>a:hover, .topnav .nav-link:hover{color:var(--orange-dark)}
+.topnav .cart{position:relative; display:inline-flex; align-items:center; font-size:1.35rem; line-height:1}
+.topnav .cart .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+
+/* --- Megamenü „Unsere Produkte" (reines CSS: :hover + :focus-within, kein JS) --- */
+.nav-item--mega{display:flex; align-items:center; height:56px}
+.nav-caret{font-size:.7em; margin-left:4px; color:var(--muted)}
+.mega{position:absolute; left:0; right:0; top:calc(100% - 1px); z-index:55; background:var(--paper);
+  border-bottom:1px solid var(--cream-4); box-shadow:0 26px 50px rgba(75,51,52,.16);
+  opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s}
+.nav-item--mega:hover .mega, .nav-item--mega:focus-within .mega{
+  opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s}
+.mega-inner{max-width:var(--wide); margin:0 auto; padding:var(--sp-6) 28px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4)}
+.mega-card{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:4px; background:var(--cream-2); border:1px solid var(--cream-4); border-radius:var(--r);
+  padding:var(--sp-4); text-decoration:none;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+.mega-card:hover{transform:translateY(-2px); border-color:var(--orange-light); box-shadow:0 10px 26px rgba(75,51,52,.12)}
+.mega-card img{width:128px; height:128px; object-fit:contain; margin-bottom:6px}
+.mega-name{font-family:var(--font-head); font-weight:600; font-size:.98rem; line-height:1.25; color:var(--brand)}
+.mega-price{font-size:.92rem}
+.mega-price s{color:var(--muted); font-weight:500; margin-right:6px}
+.mega-price b{color:var(--sale); font-weight:700}
+.mega-badge{position:absolute; top:10px; right:10px; background:var(--sale); color:#fff;
+  font-size:.66rem; font-weight:700; letter-spacing:.05em; padding:3px 9px; border-radius:100px}
+.mega-all{grid-column:1/-1; justify-self:center; font-family:var(--font-body); font-weight:700;
+  font-size:.95rem; letter-spacing:.02em; color:var(--orange-dark); text-decoration:none; padding:6px 4px}
+.mega-all:hover{color:var(--orange-darker); text-decoration:underline}
+@media(max-width:900px){ /* mobil: kein Panel — „Unsere Produkte" verlinkt direkt auf plp.html */
+  .mega{display:none}
+  .nav-caret{display:none}
+  .nav-item--mega{height:auto}
+}
+@media(max-width:860px){.topnav .nav-sec{display:none}}
+@media(max-width:540px){.topnav{gap:14px} .topnav>a,.topnav .nav-link{font-size:.85rem}}
+
+/* --- Footer (kanonisch) --- */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-demo{font-size:.8rem; color:var(--gold-light); opacity:.75; margin:var(--sp-4) 0 0}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-legal span{display:block}
+.foot-sale{font-size:.8rem; opacity:.85; margin-top:4px}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+/* Interner Zeitsteuerungs-Balken (Demo): markiert zeitgesteuertes GWP-UI */
+.gwp-timebar{display:flex;align-items:center;gap:10px;background:repeating-linear-gradient(-45deg,var(--cream-3),var(--cream-3) 12px,var(--cream-2) 12px,var(--cream-2) 24px);border:1.5px dashed var(--gold);border-radius:var(--r);padding:9px 14px;margin:0 0 14px;font-size:.8rem;font-weight:600;color:var(--brand);text-align:left}
+.gwp-timebar span:first-child{flex:none}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten, Deadline fix: 22.07.2026, 23:59 MESZ) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (kanonische Topbar — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="topnav" aria-label="Hauptnavigation">
+      <div class="nav-item--mega">
+        <a class="nav-link" href="plp.html">Unsere Produkte<span class="nav-caret" aria-hidden="true"> ▾</span></a>
+        <div class="mega" aria-label="Unsere Produkte — Auswahl">
+          <div class="mega-inner">
+            <a class="mega-card" href="pdp-lemon.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-lemon.jpg" alt="Kollagen Plus Lemon">
+              <span class="mega-name">Kollagen Plus Lemon</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-original.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver – Unser Original">
+              <span class="mega-name">Kollagen Pulver – Unser Original</span>
+              <span class="mega-price"><s>29,99 €</s><b>22,49 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus">
+              <span class="mega-name">Kollagen Plus</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-intensiv.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-intensiv-packshot.jpg" alt="Kollagen Intensiv">
+              <span class="mega-name">Kollagen Intensiv</span>
+              <span class="mega-price"><s>49,99 €</s><b>37,49 €</b></span>
+            </a>
+            <a class="mega-all" href="plp.html">Alle anzeigen →</a>
+          </div>
+        </div>
+      </div>
+      <a href="bundles.html">Spar-Pakete</a>
+      <a class="nav-sec" href="spar-abo.html">Spar-Abo</a>
+      <a class="nav-sec" href="wissenschaft.html">Wissenschaft</a>
+      <a class="nav-sec" href="ueber-uns.html">Über uns</a>
+      <a class="cart" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== SEKTION 1: HERO — „Welcome to Pro-Aging" (echte Sektion, assets/ueber-uns-hero.jpg) ===== -->
+<section class="brand-hero">
+  <img src="assets/ueber-uns-hero.jpg" alt="Welcome to Pro-Aging — Glow25 Markenwelt">
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <h1>Welcome to Pro-Aging</h1>
+      <p class="lead">Glow25 bestärkt dich dabei, selbstbewusst und nach deinen eigenen Vorstellungen zu altern — nicht gegen, sondern mit der Zeit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 2: TIMELINE — Unsere Erfolgsgeschichte (Liebesbriefe-/Wachssiegel-Stil) ===== -->
+<section class="bg-love-hero">
+  <div class="wrap center">
+    <h2>Unsere Erfolgsgeschichte</h2>
+    <p class="lead col" style="padding:0">Drei Poststempel, eine Reise — von der Gründung bis ins Tripeptid-Zeitalter.</p>
+    <div class="timeline">
+      <div class="tl-card pc-l">
+        <div class="stamp tl-stamp"><div class="stamp-inner"><span class="tl-year">2019</span><span class="tl-post">Berlin · Poststempel</span></div></div>
+        <p><strong>Die Gründung</strong>Gründung von Glow25 als Kollagen Company.</p>
+      </div>
+      <div class="tl-card pc-r">
+        <div class="stamp tl-stamp"><div class="stamp-inner"><span class="tl-year">2024</span><span class="tl-post">Glow Community</span></div></div>
+        <p><strong>1 Million Kundinnen</strong>Nur 5 Jahre später: 1 Million Kundinnen.</p>
+        <!-- FLAG:ZAHL — „1 Million Kundinnen (2024)": Original-Copy der Live-Seite; aktuell halten (Homepage spricht bereits von über 2,5 Mio.) -->
+      </div>
+      <div class="tl-card pc-l">
+        <div class="stamp tl-stamp"><div class="stamp-inner"><span class="tl-year">2025</span><span class="tl-post">Innovation</span></div></div>
+        <p><strong>Das Tripeptid-Zeitalter</strong>Beginn des Tripeptid-Zeitalters mit Kollagen Intensiv.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 3: UNSERE MISSION (Bild LINKS — Zickzack-Start, assets/ueber-uns-mission.png) ===== -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div class="media">
+      <div class="postcard pc-l">
+        <img src="assets/ueber-uns-mission.png" alt="Unsere Mission — Pro-Aging mit Glow25">
+        <div class="pc-cap">Eine neue Geschichte des Alterns</div>
+      </div>
+    </div>
+    <div>
+      <h2>Unsere Mission</h2>
+      <p>Mit innovativen Kollagen-Produkten und einer starken Community schreiben wir <strong>eine neue Geschichte des Alterns</strong> — für diese und kommende Generationen.</p>
+      <p style="margin-bottom:0">Wir verabschieden uns von überholten Anti-Aging-Narrativen und feiern <strong>Pro-Aging</strong> als zeitgemäßen Weg durch alle Lebensphasen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 4: UNSERE VISION (Bild RECHTS — Zickzack; kein Asset → Foto-Platzhalter) ===== -->
+<section class="bg-cream2">
+  <div class="wrap split">
+    <div>
+      <h2>Unsere Vision</h2>
+      <p>Die Vision von Glow25 ist eine Welt, in der Altern <strong>nicht mehr Angst macht</strong>, sondern als Reise zu mehr Schönheit und Selbstvertrauen wertgeschätzt wird.</p>
+      <p style="margin-bottom:0">Eine Welt ohne Druck und Kontrollwahn, sondern mit <strong>Ritualen, die Raum für dich schaffen</strong> — und für deinen glow®.</p>
+    </div>
+    <div class="media">
+      <div class="photo-tile ph-neutral" role="img" aria-label="Foto-Platzhalter: Visions-Motiv — Frauen verschiedener Generationen im goldenen Kerzenlicht" data-prompt="Photorealistic lifestyle photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: three women of different generations (40s, 50s, 60s) laughing together on a sunlit terrace at golden hour, natural linen clothing, relaxed confident expressions, soft backlight glow in their hair, airy cream-colored architecture in the background, shallow depth of field, no text, no logos.">
+        <span class="pt-icon">🖼️</span>
+        <span class="pt-label">Foto-Platzhalter · Vision</span>
+        <p class="pt-prompt">GPT-Image-2-Prompt: Photorealistic lifestyle photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: three women of different generations laughing together on a sunlit terrace at golden hour, natural linen clothing, soft backlight glow, no text, no logos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 5: UNSER EXPERTENBEIRAT (Multi-Column, assets/expertenbeirat-muellner.png) ===== -->
+<section class="bg-cream3">
+  <div class="wrap center">
+    <h2>Unser Expertenbeirat</h2>
+    <div class="beirat-grid">
+      <div>
+        <p>Der Glow25 Expertenbeirat vereint <strong>führende Spezialisten in den Bereichen Haut, Haare und Ernährung.</strong></p>
+        <p>Sie arbeiten eng mit unserem Team zusammen, damit alle Glow25 Produkte dem neuesten Stand der Forschung entsprechen und gezielt auf deine Bedürfnisse abgestimmt sind.</p>
+        <p>Sie hören zu und geben Antworten, um mit der glow® Community Wissen zu teilen und gemeinsam Erfolgsgeschichten zu schreiben.</p>
+        <a class="btn btn-ghost" href="wissenschaft.html">Beirat kennenlernen</a>
+      </div>
+      <div class="center">
+        <div class="postcard pc-r" style="width:min(460px,100%)">
+          <img src="assets/expertenbeirat-muellner.png" alt="Dr. med. univ. Elena Müllner — Glow25 Expertenbeirat">
+          <div class="pc-cap">Dr. med. univ. Elena Müllner — Expertin für holistische Medizin &amp; Female Health</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 6: UNSER QUALITÄTSANSPRUCH (Bild LINKS — Zickzack; kein Asset → Foto-Platzhalter) ===== -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div class="media">
+      <div class="photo-tile ph-neutral" role="img" aria-label="Foto-Platzhalter: Qualitäts-Motiv — sorgfältige Produktion und Laborprüfung" data-prompt="Photorealistic editorial photo, warm cream and gold tones, premium beauty editorial photography: pristine bright quality-control laboratory scene, gloved hands carefully inspecting an unbranded cream-colored supplement jar with the label turned away, soft natural daylight through large windows, clean minimal surfaces in warm off-white, subtle golden light accents, sense of care and precision, no text, no logos.">
+        <span class="pt-icon">🖼️</span>
+        <span class="pt-label">Foto-Platzhalter · Qualität</span>
+        <p class="pt-prompt">GPT-Image-2-Prompt: Photorealistic editorial photo, warm cream and gold tones, premium beauty editorial photography: pristine quality-control laboratory, gloved hands inspecting an unbranded cream supplement jar (label turned away), soft daylight, clean warm off-white surfaces, no text, no logos.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Unser Qualitätsanspruch</h2>
+      <p>Bei Glow25 stehen <strong>Zufriedenheit, Sicherheit und Vertrauen</strong> im Mittelpunkt unseres Handelns.</p>
+      <p style="margin-bottom:0">Wir produzieren mit größter Sorgfalt — unter Einhaltung aller rechtlichen Vorgaben — und setzen auf Prozesse, bei denen <strong>Qualität das Ergebnis engagierter Teamarbeit</strong> ist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 7: SJP-KOOPERATION (Bild RECHTS — Zickzack, assets/sjp-routine-bundle.jpg) ===== -->
+<section class="bg-love-sunset">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Sarah Jessica Parker x Glow25</span>
+      <h2>Gemeinsam leben wir Pro-Aging</h2>
+      <p>Sarah Jessica Parker und Glow25 teilen dieselben Werte. <strong>Sie hat die Zeit nie versteckt. Wir auch nicht.</strong></p>
+      <p>Als unsere kreative Leitung steht sie für das, wofür Glow25 seit Tag eins steht: Pro-Aging. Die Überzeugung, dass Schönheit nicht vom Alter abhängt — sondern von der Freiheit, es selbstbewusst zu leben.</p>
+      <p style="margin-bottom:0"><a class="btn btn-ghost" href="pdp-sjp.html">Mehr erfahren</a></p>
+    </div>
+    <div class="media">
+      <div class="postcard pc-r">
+        <img src="assets/sjp-routine-bundle.jpg" alt="Sarah Jessica Parker's Pro-Aging Routine" style="object-fit:contain;background:var(--cream-2)">
+        <div class="pc-cap">Ihre Routine: Balance, Kollagen Intensiv &amp; Kollagen Plus Strawberry — auch darauf gelten diese Woche 25 %</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 8: GLOW25 ALS ARBEITGEBER (Bild LINKS — Zickzack; kein Asset → Foto-Platzhalter) ===== -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div class="media">
+      <div class="photo-tile ph-collagen" role="img" aria-label="Foto-Platzhalter: Team-Motiv — Glow25 als Arbeitgeber in Berlin" data-prompt="Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: diverse cheerful team of colleagues collaborating in a bright modern Berlin loft office, warm sunlight streaming through tall industrial windows, plants and cream-toned interior, genuine laughter around a wooden table, candid documentary style, no text, no logos.">
+        <span class="pt-icon">🖼️</span>
+        <span class="pt-label">Foto-Platzhalter · Team Berlin</span>
+        <p class="pt-prompt">GPT-Image-2-Prompt: Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood: diverse cheerful team collaborating in a bright Berlin loft office, warm sunlight through tall windows, cream-toned interior, candid documentary style, no text, no logos.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Glow25 als Arbeitgeber</h2>
+      <p>Glow25 gehört zu den <strong>Top 3 Best Employers in Berlin</strong> — und das aus gutem Grund!</p>
+      <!-- FLAG:FAKTEN — „Top 3 Best Employers in Berlin": Original-Claim der Live-Seite; Quelle/Award-Jahr bestätigen und aktuell halten -->
+      <p>Wir sind ein schnell wachsendes Unternehmen, das großen Wert auf Zusammenhalt legt und seine Kultur aktiv pflegt — auch über Distanzen hinweg.</p>
+      <p style="margin-bottom:0"><a class="btn btn-ghost" href="#" title="Außerhalb des Demo-Scopes">Zur Karriere-Seite</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 9: DIE GLOW25 STIFTUNG (Bild RECHTS — Zickzack; kein Asset → Foto-Platzhalter) ===== -->
+<section class="bg-cream2">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Die Glow25 Stiftung</span>
+      <h2>glow® Foundation</h2>
+      <p>Unsere Idee von <strong>langfristiger, positiver Veränderung durch unternehmerische Verantwortung.</strong></p>
+      <p style="margin-bottom:0"><a class="btn btn-ghost" href="#" title="Außerhalb des Demo-Scopes">Mehr erfahren</a></p>
+    </div>
+    <div class="media">
+      <div class="photo-tile ph-neutral" role="img" aria-label="Foto-Platzhalter: Stiftungs-Motiv — gemeinnützige Projekte" data-prompt="Photorealistic documentary-style photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium editorial photography: hands of different ages gently planting a young tree together in warm golden afternoon light, community garden setting, soft-focus background of people working together, hopeful uplifting atmosphere, natural earthy palette with golden highlights, no text, no logos.">
+        <span class="pt-icon">🖼️</span>
+        <span class="pt-label">Foto-Platzhalter · Stiftung</span>
+        <p class="pt-prompt">GPT-Image-2-Prompt: Photorealistic documentary-style photo, warm cream and gold tones, nostalgic candlelit love-letter mood: hands of different ages planting a young tree together in golden afternoon light, community setting, hopeful atmosphere, no text, no logos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 10 + 11: BEITRÄGE SEIT 2022 + STATS (Stat-Kacheln) ===== -->
+<section class="bg-cream3">
+  <div class="wrap center">
+    <span class="kicker">Unsere Beiträge seit 2022</span>
+    <h2>Was die glow® Foundation bewegt hat</h2>
+    <!-- FLAG:ZAHL — Stiftungs-Stats (2300 Projekte / 4 Länder / 182.500 €): Stand der Live-Seite, vor Veröffentlichung aktuell halten -->
+    <div class="stats">
+      <div class="stat"><span class="num">2300</span><span class="lbl">Unterstützte Projekte</span></div>
+      <div class="stat"><span class="num">4</span><span class="lbl">Länder</span></div>
+      <div class="stat"><span class="num">182.500&nbsp;€</span><span class="lbl">Spendengeld</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 12 + 13: PRESSE + TEXT-TICKER (Logo-Laufband) ===== -->
+<section class="bg-cream">
+  <div class="wrap center">
+    <span class="kicker">Presse</span>
+    <h2>Glow25 Kollagenpulver ist in aller Munde</h2>
+    <div class="logo-row" aria-label="Presse">
+      <span class="press">Vogue</span>
+      <span class="press">Glamour</span>
+      <span class="press">Elle</span>
+      <span class="press">Gala</span>
+      <span class="press">Stern</span>
+      <span class="press">RTL</span>
+      <span class="press">GQ</span>
+      <span class="press">Women's Health</span>
+      <span class="press press--more">+ viele mehr</span>
+    </div>
+  </div>
+  <div class="ticker" style="margin-top:var(--sp-12)" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="press">Vogue</span><span class="press">·</span>
+      <span class="press">Glamour</span><span class="press">·</span>
+      <span class="press">Elle</span><span class="press">·</span>
+      <span class="press">Gala</span><span class="press">·</span>
+      <span class="press">Stern</span><span class="press">·</span>
+      <span class="press">RTL</span><span class="press">·</span>
+      <span class="press">GQ</span><span class="press">·</span>
+      <span class="press">Women's Health</span><span class="press">·</span>
+      <span class="press">Vogue</span><span class="press">·</span>
+      <span class="press">Glamour</span><span class="press">·</span>
+      <span class="press">Elle</span><span class="press">·</span>
+      <span class="press">Gala</span><span class="press">·</span>
+      <span class="press">Stern</span><span class="press">·</span>
+      <span class="press">RTL</span><span class="press">·</span>
+      <span class="press">GQ</span><span class="press">·</span>
+      <span class="press">Women's Health</span><span class="press">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 14 + 15: GLOW25 IN DEINER NÄHE + STORE-LOCATOR-PLATZHALTER ===== -->
+<section class="bg-cream2">
+  <div class="wrap center">
+    <span class="kicker">Retail</span>
+    <h2>Glow25 in deiner Nähe</h2>
+    <p class="lead col" style="padding:0">Du findest uns auch im Handel — bei ausgewählten Partnern in deiner Nähe.</p>
+    <div class="locator col" style="padding:var(--sp-8)">
+      <div class="loc-map">🗺️ Store-Locator (Demo-Platzhalter) — im Live-Shop: interaktive Händlersuche (stockist.co)</div>
+      <div class="logo-row" style="margin-top:0" aria-label="Händler">
+        <span class="press">dm</span>
+        <span class="press press--more">+ weitere Händler</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEKTION 16: ABSCHLUSS-CTA (echte Sektion) ===== -->
+<section class="bg-cream">
+  <div class="col center">
+    <h2>Bereit für dein erstes Glow Kompliment?</h2>
+    <p class="lead">Dann entdecke unser Sortiment und finde die passenden Produkte für deine glow® Routine!</p>
+    <a class="btn btn-lg" href="plp.html">Zum Shop</a>
+  </div>
+</section>
+
+<!-- ===== SEKTION 17: PODCAST (echte Sektion; kein Foto-Asset → gestaltete Kachel wie Homepage) ===== -->
+<section class="bg-cream3">
+  <div class="wrap split">
+    <div>
+      <h2>Entdecke „glow® Up Your Life" mit Katja Burkard</h2>
+      <p style="margin-bottom:0">Der Podcast für Frauen, die das Beste aus jedem Lebensjahr machen: <strong>Jeden Montag</strong> mit inspirierenden Gästen und echtem Pro-Aging-Wissen!</p>
+    </div>
+    <div class="media">
+      <div class="podcast-tile">
+        <span class="ico">🎙️</span>
+        <b>glow® Up Your Life</b>
+        <span>mit Katja Burkard · jeden Montag</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SALE-BRÜCKE: „Und gerade diese Woche…" (Kampagnen-Layer, dezent) ===== -->
+<section class="bg-love-sunset" id="angebot">
+  <div class="wrap center">
+    <div class="badge-25" style="margin:0 auto var(--sp-6)"><b>−25%</b><span>auf alles</span></div>
+    <h2>Und gerade diese Woche…</h2>
+    <div class="gwp-timebar gwp-gated"><span>🔒</span><span>Interne Notiz: Dieses UI ist zeitgesteuert — es wird live erst am 20.–15. Februar (GWP-Finale) gepusht.</span></div>
+    <p class="lead col" style="padding:0">…ist der schönste Moment, Teil dieser Geschichte zu werden: Bis zum <strong>15. Februar</strong> feiern wir die <strong>Valentinstag Days</strong> — mit <strong>25 % auf alles</strong> und Code <strong>LOVE25</strong>.<span class="gwp-gated"> Und in den letzten 3 Tagen (20.–15.2.) legen wir dir ab 69 € Bestellwert automatisch unsere <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €)</strong> gratis in den Warenkorb — solange der Vorrat reicht.</span></p>
+    <div class="bridge-cards">
+      <div class="bridge-card">
+        <h3>Neu bei Glow25?</h3>
+        <p>Dann war dein Einstieg nie günstiger: Erfahre in 60 Sekunden, warum Millionen Glowies auf Kollagen setzen — und starte risikofrei mit 25 %.</p>
+        <a class="btn" href="lp2.html">Jetzt kennenlernen −25%</a>
+      </div>
+      <div class="bridge-card">
+        <h3>Du kennst uns schon?</h3>
+        <p>Dann weißt du, was du liebst. Mix &amp; Match: Wähl deine Lieblinge aus dem ganzen Sortiment — der Alltagpreis liegt automatisch drauf.</p>
+        <a class="btn" href="plp.html">Lieblinge wählen −25%</a>
+      </div>
+    </div>
+    <p class="cta-sub">Code <strong>LOVE25</strong> · 25 % auf alles* · Mindestbestellwert 30 € · nur bis 15. Februar<br>
+    <span class="muted">*ausgenommen Spar-Abos &amp; das bereits reduzierte Geschenk-Set „Für sie"</span></p>
+  </div>
+</section>
+
+<!-- FOOTER (kanonisch — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<footer>
+  <div class="nl-block">
+    <h2>Werde Teil der Glow Community!</h2>
+    <p>Melde dich jetzt für unseren Newsletter an und wir schenken dir einen Rabatt auf deine erste Bestellung.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn" type="button">Anmelden</button>
+    </div>
+    <p class="nl-demo">Demo — die Newsletter-Anmeldung ist in dieser Vorschau ohne Funktion.</p>
+  </div>
+  <div class="wrap">
+    <!-- Abweichung vom Live-Shop: Spalten-Überschriften nur im Demo (Original ohne Überschriften) -->
+    <div class="foot-cols">
+      <div>
+        <b>Shop &amp; Marke</b>
+        <a href="plp.html">Unsere Produkte</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Original Stores</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Magazin</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Stiftung</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Karriere</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Mein Konto</a>
+      </div>
+      <div>
+        <b>Service</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Häufige Fragen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">60 Tage Garantie</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Versandarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Zahlungsarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Kontakt</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Für Geschäftskunden</a>
+        <a href="wissenschaft.html">Wissenschaft</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Händlersuche</a>
+        <a href="influencer-plp.html">Influencer &amp; Kooperationen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Presse</a>
+      </div>
+      <div>
+        <b>Rechtliches</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Datenschutz</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Widerrufsrecht</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">AGB</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Abo-AGBs</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Impressum</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag hier kündigen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag widerrufen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <span>© 2020 – 2026 www.glow25.de</span>
+        <span class="foot-sale">💝 Valentinstag Days: 25 % auf alles mit Code LOVE25 · 11.–15. Februar 2027 — Demo der Summer-Glow-Kampagne</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" title="Außerhalb des Demo-Scopes">Facebook</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Instagram</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- HUB-CHIP -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- STICKY-MOBILE-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Jetzt sichern</a>
+</div>
+
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ (kein Evergreen-Fake) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Sticky-Mobile-CTA — erscheint, sobald die Sale-Brücke im Viewport war */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+
+/* Topbar exakt unter die Countdown-Bar setzen (Bar-Höhe variiert responsive) */
+(function(){
+  var bar=document.querySelector('.countdown-bar'), tb=document.querySelector('.topbar');
+  if(!bar||!tb)return;
+  function fit(){ tb.style.top=bar.offsetHeight+'px'; }
+  fit(); window.addEventListener('resize',fit);
+})();
+
+/* GWP-Zeitsteuerung — Valentins-Überraschung-Erwähnungen (.gwp-gated) sind live erst im Finale (20.–15.2.) relevant.
+   GWP_DEMO=true: Demo-Modus — alles sichtbar. Live auf false setzen (Muster wie pdp/lp1/emails). */
+(function(){
+  var GWP_DEMO = true;
+  var gated = document.querySelectorAll('.gwp-gated');
+  function imFinale(){
+    var n = new Date();
+    return n >= new Date('2027-02-14T00:00:00+01:00') && n <= new Date('2027-02-15T23:59:59+01:00');
+  }
+  if (!GWP_DEMO) {
+    document.querySelectorAll('.gwp-timebar').forEach(function(el){ el.remove(); }); /* interne Balken nie live zeigen */
+    if (!imFinale()) {
+      gated.forEach(function(el){ el.remove(); });
+    }
+  }
+})();
+
+</script>
+
+</body>
+</html>

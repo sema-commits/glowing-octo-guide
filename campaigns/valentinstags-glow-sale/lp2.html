@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25% auf alles — dein Einstieg — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.topnav{display:flex; gap:26px; align-items:center}
+.topnav a{font-size:.95rem; font-weight:500; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.topnav a:hover{color:var(--orange-dark)}
+.topnav a.cart{font-weight:700}
+@media(max-width:720px){.topnav a:not(.cart){display:none}}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Summer-Verläufe ===== */
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Postkarte ===== */
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-l{transform:rotate(-2deg)}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+
+/* ===== Wachssiegel-Kante ===== */
+.stamp{--stamp-bg:#fff; position:relative; display:inline-block; background:var(--stamp-bg);
+  padding:10px; border:1px solid var(--cream-4); border-radius:4px;
+  box-shadow:0 6px 16px rgba(75,51,52,.16)}
+.stamp img{display:block; width:100%; object-fit:contain}
+.stamp .stamp-inner{border:1px dashed var(--cream-4); padding:10px; text-align:center}
+
+/* ===== 25%-Badge ===== */
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+.badge-25--sm{width:64px; height:64px} .badge-25--sm b{font-size:1.15rem} .badge-25--sm span{font-size:.5rem}
+
+/* ===== Sale-Badge & Preise ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+.sale-badge--corner{position:absolute; top:14px; right:14px; z-index:2}
+.price-row{display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1.05rem; font-weight:500}
+.price-sale{font-family:var(--font-head); font-weight:700; font-size:2.2rem; color:var(--sale); line-height:1}
+.price-save{font-size:.85rem; font-weight:700; background:var(--sale-tint); color:var(--sale); padding:4px 12px; border-radius:100px}
+
+/* ===== HERO ===== */
+.hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:var(--sp-12); align-items:center}
+.hero-visual{position:relative; text-align:center}
+.hero-visual .badge-25{position:absolute; top:-28px; right:8px; z-index:3}
+.hero-deadline{display:inline-block; background:var(--sale-tint); color:var(--sale); font-weight:700;
+  font-size:.9rem; padding:8px 18px; border-radius:100px; margin-top:var(--sp-4)}
+.hero .btn-lg{margin-top:var(--sp-6)}
+.offer-facts{display:flex; gap:var(--sp-4); flex-wrap:wrap; margin-top:var(--sp-6)}
+.offer-facts span{background:var(--paper); border:1px solid var(--cream-4); border-radius:100px;
+  font-size:.86rem; font-weight:600; padding:7px 16px; color:var(--coffee-400)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr} .hero-visual{order:-1} .hero-visual .badge-25{top:-18px; right:0}}
+
+/* ===== Trust-Block ===== */
+.trust-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:var(--sp-8)}
+.trust-card{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-6); text-align:center}
+.trust-card .big{font-family:var(--font-head); font-weight:700; font-size:2.2rem; line-height:1.1; color:var(--brand)}
+.trust-card p{margin:var(--sp-2) 0 0; font-size:.95rem; color:var(--coffee-400)}
+.press-row{display:flex; gap:var(--sp-6); flex-wrap:wrap; justify-content:center; align-items:baseline; margin-top:var(--sp-8)}
+.press-row span{font-family:var(--font-head); font-weight:700; text-transform:uppercase; letter-spacing:.14em;
+  font-size:.95rem; color:var(--muted); opacity:.75}
+@media(max-width:900px){.trust-grid{grid-template-columns:1fr}}
+
+/* ===== Split-Sektionen (Zickzack) ===== */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-12); align-items:center}
+.split .media{text-align:center}
+.product-soft{background:var(--phue, var(--cream-2)); border-radius:14px; padding:24px}
+.product-soft img{object-fit:contain; width:100%; height:100%; max-height:420px}
+.ph-collagen{--phue:var(--orange-tint)}
+.ph-lemon{--phue:#faf5e0}
+.ph-berry{--phue:#f9edf0}
+.ph-neutral{--phue:var(--cream-3)}
+.checks{list-style:none; margin:var(--sp-4) 0 0}
+.checks li{padding:6px 0 6px 30px; position:relative}
+.checks li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700}
+@media(max-width:900px){.split{grid-template-columns:1fr} .split .media{order:-1}}
+
+/* ===== Bestseller-Grid ===== */
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.tile{position:relative; display:flex; flex-direction:column; background:var(--paper);
+  border:1px solid var(--cream-4); border-radius:14px; overflow:hidden; text-decoration:none;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+a.tile:hover{transform:translateY(-4px); box-shadow:0 18px 44px rgba(75,51,52,.14); border-color:var(--orange-light)}
+.tile-media{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--cream-2); border-top:1px solid var(--cream-4)}
+.tile-media img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
+.tile-media img.is-product{object-fit:contain; padding:18px; background:var(--phue, var(--cream-2))}
+.tile-body{padding:20px 24px 24px; display:flex; flex-direction:column; gap:var(--sp-2); flex:1}
+.tile-title{font-family:var(--font-head); font-weight:700; font-size:1.35rem; line-height:1.15; letter-spacing:-.01em; color:var(--brand)}
+.tile-sub{font-size:.9rem; color:var(--muted); margin:0}
+.tile .price-row{justify-content:flex-start; margin-top:auto}
+.tile .price-sale{font-size:1.7rem}
+.tile-cta{font-size:.88rem; font-weight:700; color:var(--orange-dark); text-transform:uppercase; letter-spacing:.08em}
+.tile-badge{position:absolute; top:14px; left:14px; z-index:2; background:var(--paper); color:var(--brand);
+  border:1px solid var(--cream-4); font-size:.74rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; padding:4px 12px; border-radius:100px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+/* ===== GWP-Sektion ===== */
+.gwp-facts{list-style:none; margin:var(--sp-4) 0 0}
+.gwp-facts li{padding:6px 0 6px 30px; position:relative}
+.gwp-facts li::before{content:"🎁"; position:absolute; left:0; font-size:.9rem}
+.gwp-stamp-label{font-family:var(--font-head); font-weight:700; font-size:1rem; color:var(--sale);
+  text-transform:uppercase; letter-spacing:.08em; margin-top:10px}
+
+/* ===== Testimonials ===== */
+.tgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.tcard{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r); padding:26px; position:relative}
+.tcard .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px}
+.tcard .who{margin-top:14px; font-weight:600}
+.tcard .tag{display:block; font-size:.76rem; color:var(--muted); font-weight:600; margin-top:3px}
+.tcard h3{font-size:1.12rem; margin-bottom:10px}
+.tcard p{margin-bottom:0}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+
+/* ===== Garantie ===== */
+.guarantee{max-width:820px; margin:0 auto; background:var(--paper); border:2px solid var(--success-border);
+  border-radius:14px; padding:var(--sp-8); display:grid; grid-template-columns:auto 1fr; gap:var(--sp-6); align-items:center}
+.guarantee .seal{width:96px; height:96px; border-radius:50%; background:var(--success-tint); border:2px dashed var(--success);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-head);
+  font-weight:700; color:var(--success); line-height:1.1; text-align:center; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em}
+.guarantee .seal b{font-size:1.5rem}
+.guarantee p:last-child{margin-bottom:0}
+@media(max-width:640px){.guarantee{grid-template-columns:1fr; text-align:center; justify-items:center}}
+
+/* ===== FAQ ===== */
+.faq{max-width:720px; margin:0 auto}
+.faq details{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r); margin-bottom:12px; overflow:hidden}
+.faq summary{padding:18px 22px; font-weight:600; cursor:pointer; list-style:none;
+  display:flex; justify-content:space-between; align-items:center; gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; color:var(--orange-dark); font-size:1.5rem; font-weight:400; flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq .ans{padding:0 22px 20px; color:var(--coffee-400)}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Footer ===== */
+footer{background:var(--cream-3); border-top:1px solid var(--cream-4); padding:var(--sp-12) 0}
+footer .wrap{display:flex; flex-direction:column; align-items:center; gap:var(--sp-4); text-align:center}
+footer .fnav{display:flex; gap:22px; flex-wrap:wrap; justify-content:center}
+footer .fnav a{font-size:.9rem; color:var(--coffee-400); text-decoration:none}
+footer .fnav a:hover{color:var(--orange-dark)}
+footer .colo{font-size:.8rem; color:var(--muted)}
+
+/* ===== Hub-Chip ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+}
+/* Interne Demo-Notiz: zeitgesteuerte GWP-Inhalte */
+.demo-note{background:repeating-linear-gradient(-45deg,var(--cream-3),var(--cream-3) 12px,var(--cream-2) 12px,var(--cream-2) 24px);border:1.5px dashed var(--gold);border-radius:var(--r-form);padding:14px 18px;margin:0 auto;max-width:var(--maxw);font-size:14.5px;line-height:1.55;color:var(--brand)}
+.demo-note button{display:inline-block;margin-top:10px;border:1.5px solid var(--brand);background:var(--paper);color:var(--brand);border-radius:999px;padding:7px 16px;font:600 13px var(--font-body);cursor:pointer;transition:all .15s}
+.demo-note button:hover{background:var(--brand);color:var(--cream)}
+.gwp-phase1-hidden{display:none!important}
+/* ============================================================
+   KANON: Topbar-Nav (Megamenü) + Footer — Valentinstags Glow Sale
+   Quelle: docs/nav-footer-kanon.md — UNVERÄNDERT übernehmen!
+   ============================================================ */
+
+/* --- Topnav-Basis --- */
+.topnav{display:flex; align-items:center; gap:26px}
+.topnav>a, .topnav .nav-link{font-family:var(--font-body); font-size:.95rem; font-weight:600;
+  color:var(--brand); text-decoration:none; letter-spacing:.02em; text-transform:none}
+.topnav>a:hover, .topnav .nav-link:hover{color:var(--orange-dark)}
+.topnav .cart{position:relative; display:inline-flex; align-items:center; font-size:1.35rem; line-height:1}
+.topnav .cart .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+
+/* --- Megamenü „Unsere Produkte" (reines CSS: :hover + :focus-within, kein JS) --- */
+.nav-item--mega{display:flex; align-items:center; height:56px}
+.nav-caret{font-size:.7em; margin-left:4px; color:var(--muted)}
+.mega{position:absolute; left:0; right:0; top:calc(100% - 1px); z-index:55; background:var(--paper);
+  border-bottom:1px solid var(--cream-4); box-shadow:0 26px 50px rgba(75,51,52,.16);
+  opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s}
+.nav-item--mega:hover .mega, .nav-item--mega:focus-within .mega{
+  opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s}
+.mega-inner{max-width:var(--wide); margin:0 auto; padding:var(--sp-6) 28px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4)}
+.mega-card{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:4px; background:var(--cream-2); border:1px solid var(--cream-4); border-radius:var(--r);
+  padding:var(--sp-4); text-decoration:none;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+.mega-card:hover{transform:translateY(-2px); border-color:var(--orange-light); box-shadow:0 10px 26px rgba(75,51,52,.12)}
+.mega-card img{width:128px; height:128px; object-fit:contain; margin-bottom:6px}
+.mega-name{font-family:var(--font-head); font-weight:600; font-size:.98rem; line-height:1.25; color:var(--brand)}
+.mega-price{font-size:.92rem}
+.mega-price s{color:var(--muted); font-weight:500; margin-right:6px}
+.mega-price b{color:var(--sale); font-weight:700}
+.mega-badge{position:absolute; top:10px; right:10px; background:var(--sale); color:#fff;
+  font-size:.66rem; font-weight:700; letter-spacing:.05em; padding:3px 9px; border-radius:100px}
+.mega-all{grid-column:1/-1; justify-self:center; font-family:var(--font-body); font-weight:700;
+  font-size:.95rem; letter-spacing:.02em; color:var(--orange-dark); text-decoration:none; padding:6px 4px}
+.mega-all:hover{color:var(--orange-darker); text-decoration:underline}
+@media(max-width:900px){ /* mobil: kein Panel — „Unsere Produkte" verlinkt direkt auf plp.html */
+  .mega{display:none}
+  .nav-caret{display:none}
+  .nav-item--mega{height:auto}
+}
+@media(max-width:860px){.topnav .nav-sec{display:none}}
+@media(max-width:540px){.topnav{gap:14px} .topnav>a,.topnav .nav-link{font-size:.85rem}}
+
+/* --- Footer (kanonisch) --- */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-demo{font-size:.8rem; color:var(--gold-light); opacity:.75; margin:var(--sp-4) 0 0}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-legal span{display:block}
+.foot-sale{font-size:.8rem; opacity:.85; margin-top:4px}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (kanonische Topbar — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="topnav" aria-label="Hauptnavigation">
+      <div class="nav-item--mega">
+        <a class="nav-link" href="plp.html">Unsere Produkte<span class="nav-caret" aria-hidden="true"> ▾</span></a>
+        <div class="mega" aria-label="Unsere Produkte — Auswahl">
+          <div class="mega-inner">
+            <a class="mega-card" href="pdp-lemon.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-lemon.jpg" alt="Kollagen Plus Lemon">
+              <span class="mega-name">Kollagen Plus Lemon</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-original.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver – Unser Original">
+              <span class="mega-name">Kollagen Pulver – Unser Original</span>
+              <span class="mega-price"><s>29,99 €</s><b>22,49 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus">
+              <span class="mega-name">Kollagen Plus</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-intensiv.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-intensiv-packshot.jpg" alt="Kollagen Intensiv">
+              <span class="mega-name">Kollagen Intensiv</span>
+              <span class="mega-price"><s>49,99 €</s><b>37,49 €</b></span>
+            </a>
+            <a class="mega-all" href="plp.html">Alle anzeigen →</a>
+          </div>
+        </div>
+      </div>
+      <a href="bundles.html">Spar-Pakete</a>
+      <a class="nav-sec" href="spar-abo.html">Spar-Abo</a>
+      <a class="nav-sec" href="wissenschaft.html">Wissenschaft</a>
+      <a class="nav-sec" href="ueber-uns.html">Über uns</a>
+      <a class="cart" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- 3. HERO — Offer-Klarheit für Neukundinnen (Bild rechts) -->
+<section class="hero bg-love-hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kicker">💝 Valentinstag Days · nur 11.–15. Februar</span>
+      <h1>Der beste Moment, glow25 zu testen: 25% auf alles</h1>
+      <!-- FLAG: [ZAHL PRÜFEN] Kundenzahl "über 2,5 Mio." — aktuellen Stand vor Launch bestätigen. -->
+      <!-- FLAG: [RECHTLICH PRÜFEN] "Keine Bedingungen, kein Kleingedrucktes" vs. tatsächliche Konditionen (MOV 30 €, Abos & Geschenk-Set „Für sie" ausgenommen, kein Code-Stacking) — Formulierung bewusst stark, Entscheidung bei Rafael. -->
+      <p class="lead">Über <strong>2,5 Millionen Kundinnen</strong> vertrauen bereits auf glow25 — und genau eine Woche lang bekommst du deinen Einstieg zum besten Preis: <strong>25% auf alles</strong> mit Code <strong>LOVE25</strong>. Keine Bedingungen, kein Kleingedrucktes — du wählst, der Code macht den Rest.</p>
+      <div class="offer-facts">
+        <span>✓ Code: <strong>LOVE25</strong></span>
+        <span>✓ 25% auf das gesamte Sortiment</span>
+        <span>✓ Mindestbestellwert nur 60 €</span>
+        <span>✓ 60 Tage Geld-zurück-Garantie</span>
+      </div>
+      <br>
+      <div class="hero-deadline">⏳ Endet am <b>15. Februar, 23:59 Uhr</b> — der Countdown oben läuft</div>
+      <br>
+      <a class="btn btn-lg" href="#angebot">Bestseller mit 25% entdecken</a>
+      <p class="cta-sub">Gratis Versand ab 29 € · Gratis Rücksendung · Abos ausgenommen</p>
+    </div>
+    <div class="hero-visual">
+      <div class="badge-25"><b>−25%</b><span>auf alles</span></div>
+      <div class="postcard pc-r">
+        <img src="assets/hero-kollagen-desktop.jpg" alt="glow25 Kollagen — Valentinstags Glow Kampagnenmotiv">
+        <div class="pc-cap">Valentinstag Days: Liebe geht durch die Haut. 💝</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. VERTRAUENS-BLOCK — Borrowed Authority früh -->
+<section class="bg-cream2">
+  <div class="wrap center">
+    <span class="kicker">Du kennst uns noch nicht? Kurz vorgestellt.</span>
+    <h2>Deutschlands Nr. 1 — dem 2,5 Millionen Frauen vertrauen</h2>
+    <!-- FLAG: [ZAHL PRÜFEN] "Deutschlands Nr. 1" / "Deutschlands meistverkauftes Kollagenpulver mit Vitamin C" + "Europas beliebteste Kollagen-Marke" — aktuelle Markt-Belege bestätigen. -->
+    <p class="lead" style="max-width:760px;margin-left:auto;margin-right:auto">glow25 ist keine Neuheit, die du auf gut Glück testest — es ist <strong>Deutschlands meistverkauftes Kollagenpulver mit Vitamin C</strong>, mehrfacher Vergleichssieger, laborgeprüft und entwickelt für die tägliche Anwendung.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <!-- FLAG: [ZAHL PRÜFEN] Kundenzahl "über 2,5 Mio." -->
+        <div class="big">2,5 Mio.+</div>
+        <p>Kundinnen vertrauen glow25 — täglich, nicht nur im Sale.</p>
+      </div>
+      <div class="trust-card">
+        <div class="big">Nr. 1</div>
+        <p>Deutschlands meistverkauftes Kollagenpulver mit Vitamin C — mehrfacher Vergleichssieger.</p>
+      </div>
+      <div class="trust-card">
+        <div class="big">60 Tage</div>
+        <p>Geld-zurück-Garantie — ohne Wenn und Aber. Du testest risikofrei.</p>
+      </div>
+    </div>
+    <div class="press-row" aria-label="Bekannt aus der Presse">
+      <span>Vogue</span><span>Glamour</span><span>Elle</span><span>Gala</span><span>Stern</span><span>RTL</span><span>Women's Health</span><span class="muted">+ viele mehr</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WARUM KOLLAGEN IM VALENTINSTAG — Zeit-Hook kompakt (Bild links → Zickzack nach Hero rechts) -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div class="media">
+      <div class="product-soft ph-collagen">
+        <img src="assets/kollagen-original-freigestellt.png" alt="glow25 Kollagen Pulver — Deutschlands Nr. 1 mit Vitamin C">
+      </div>
+    </div>
+    <div>
+      <span class="kicker">Warum ausgerechnet jetzt?</span>
+      <h2>Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort</h2>
+      <!-- FLAG:STUDIE — Zeit/Kollagen-Abbau-Aussage ist der Kern-Hook der Kampagne: Studie beschaffen + Claim-konforme Formulierung freigeben (NEM-Compliance). -->
+      <p>Zeit. Stress. Alltag. <strong>Dein Valentinstag liebt dich — deine Haut zahlt den Preis.</strong> Genau die Jahreszeit, die dir den schönsten Glow schenkt, verlangt deinem Kollagen am meisten ab: trockene Haut nach zwei Wochen Strand, das Haar nach dem dritten Poolbad.</p>
+      <p>Deshalb ist der Alltag nicht der Moment zum Aussetzen, sondern <strong>der ehrlichste Grund, jetzt anzufangen</strong> — und genau deshalb machen wir dir den Einstieg 5 Tage lang so leicht wie nie.</p>
+      <ul class="checks">
+        <li><strong>Kollagenhydrolysat</strong> für deinen natürlichen Glow — von innen</li>
+        <li><strong>Laborgeprüft</strong> und für die tägliche Anwendung entwickelt</li>
+        <li>Einfach in <strong>Kaffee, Tee oder Smoothie</strong> einrühren — geschmacksneutral oder als Valentinstag-Flavour</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BESTSELLER-GRID — 6 Produkte mit Streichpreisen -->
+<section id="angebot" class="bg-love-sale">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Mix &amp; Match — wähl deine Lieblinge</span>
+      <h2>Die Bestseller — alle mit 25%</h2>
+      <p class="lead" style="max-width:720px;margin:0 auto var(--sp-8)">Kein vorgegebenes Bundle, kein Funnel: <strong>25% auf alles</strong> heißt, du startest genau mit dem, was zu dir passt. Das hier sind die Produkte, mit denen die meisten Glowies anfangen.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="pdp-original.html">
+        <span class="tile-badge">Bestseller</span>
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-collagen" src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver — Das Original mit Vitamin C"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Pulver — Das Original</span>
+          <p class="tile-sub">Deutschlands Nr. 1 mit Vitamin C. Geschmacksneutral, leicht löslich, laborgeprüft.</p>
+          <div class="price-row"><span class="price-old">29,99 €</span><span class="price-sale">22,49 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+      <a class="tile" href="pdp.html">
+        <span class="tile-badge">Bestseller</span>
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-collagen" src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Plus</span>
+          <p class="tile-sub">Das Plus für dein tägliches Wohlgefühl: mit Kollagen, Biotin, Zink &amp; Vitamin C.</p>
+          <div class="price-row"><span class="price-old">39,99 €</span><span class="price-sale">29,99 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+      <a class="tile" href="pdp-lemon.html">
+        <span class="tile-badge">Innovation</span>
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-lemon" src="assets/kollagen-plus-lemon.jpg" alt="Kollagen Plus Typ Lemon"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Plus Typ Lemon</span>
+          <p class="tile-sub">Die Valentinstag-Erfrischung: Kollagen mit Zitronengeschmack, ideal in kaltem Wasser.</p>
+          <div class="price-row"><span class="price-old">39,99 €</span><span class="price-sale">29,99 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+      <a class="tile" href="pdp-strawberry.html">
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-berry" src="assets/kollagen-plus-strawberry.jpg" alt="Kollagen Plus Typ Strawberry"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Plus Typ Strawberry</span>
+          <p class="tile-sub">Fruchtig-leicht — dein Kollagen als liebeliches Ritual.</p>
+          <div class="price-row"><span class="price-old">39,99 €</span><span class="price-sale">29,99 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+      <a class="tile" href="pdp-intensiv.html">
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-neutral" src="assets/kollagen-intensiv-packshot.jpg" alt="Kollagen Intensiv"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Intensiv</span>
+          <p class="tile-sub">Die Intensiv-Formel — praktisch portioniert, perfekt für Reise &amp; Rosenblätter.</p>
+          <div class="price-row"><span class="price-old">49,99 €</span><span class="price-sale">37,49 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+      <a class="tile" href="pdp-kapseln.html">
+        <span class="sale-badge sale-badge--corner">−25%</span>
+        <div class="tile-media"><img class="is-product ph-neutral" src="assets/kollagen-kapseln.jpg" alt="Kollagen Kapseln"></div>
+        <div class="tile-body">
+          <span class="tile-title">Kollagen Kapseln</span>
+          <p class="tile-sub">Kollagen zum Schlucken — die unkomplizierteste Art zu starten.</p>
+          <div class="price-row"><span class="price-old">29,99 €</span><span class="price-sale">22,49 €</span><span class="price-save">−25%</span></div>
+          <span class="tile-cta">Zum Produkt →</span>
+        </div>
+      </a>
+    </div>
+    <p class="center" style="margin-top:var(--sp-8)"><a class="btn" href="plp.html">Das ganze Sortiment mit 25% ansehen</a></p>
+  </div>
+</section>
+
+<!-- 7. GWP-SEKTION — Valentins-Überraschung ab 14.2. (Bild rechts → Zickzack nach Zeit-Sektion links) -->
+<!-- ZEITSTEUERUNG: Alle Überraschungs-Inhalte (class="gwp-gated") werden live erst am 20.–15.2. ausgespielt.
+     Vorher weiß niemand von der Überraschung — der Überraschungs-Moment ist Teil der Mechanik.
+     DEMO-Modus (JS unten): Inhalte sichtbar + interne Notiz mit Vorher/Nachher-Vorschau. -->
+<div style="padding:var(--sp-8) 20px 0">
+  <div class="demo-note" id="gwpDemoNote">
+    <strong>🔒 Interne Notiz — zeitgesteuerte Inhalte:</strong> Alles zur <strong>gratis Valentins-Überraschung</strong> erscheint live erst im <strong>GWP-Finale (20.–15. Februar)</strong>. Bis dahin bleibt sie bewusst geheim — die Überraschung gehört zur Mechanik (Deck: „collectible, shareable, urgent&quot;).<br>
+    <button type="button" id="gwpPreviewBtn">Vorschau: So sieht die Seite vor dem 14.2. aus</button>
+  </div>
+</div>
+<section class="bg-love-sunset gwp-gated">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">🎁 Das Finale: 20.–15. Februar</span>
+      <h2>Neu: Jetzt GRATIS Valentins-Überraschung sichern (Wert · FLAG:ZAHL €)</h2>
+      <p>Wohin dich die Liebe auch bringt — <strong>dein Glow reist mit.</strong> In den letzten 3 Tagen der Valentinstag Days legen wir dir die glow25 <strong>Valentins-Überraschung im Wert von <!-- FLAG:ZAHL Rafael --> €</strong> gratis dazu: <strong>automatisch</strong>, ab 69 € Warenkorbwert (nach Rabatt).</p>
+      <ul class="gwp-facts">
+        <li><strong>Automatisch im Warenkorb</strong> — kein zweiter Code, kein Extra-Schritt</li>
+        <li><strong>Wert · FLAG:ZAHL €</strong> — zusätzlich zu deinen 25%</li>
+        <li><strong>Real limitiert</strong> — nur solange der Vorrat reicht, danach ist sie weg</li>
+      </ul>
+      <p style="margin-top:var(--sp-4)">Rechne kurz mit: deine Auswahl mit <strong>25% Rabatt</strong> plus ein Geschenk im Wert von <strong><!-- FLAG:ZAHL Rafael --></strong> — einen stärkeren Doppel-Grund, genau diese Woche zu starten, wird es dieses Jahr nicht geben.</p>
+      <!-- FLAG: [ZAHL PRÜFEN] "wird es dieses Jahr nicht geben" — gegen BFCM-Planung abgleichen ("bester Preis des Jahres"-Logik). -->
+    </div>
+    <div class="media">
+      <div class="stamp">
+        <div class="stamp-inner">
+          <img src="assets/valentins-ueberraschung.png" alt="glow25 Valentins-Überraschung — gratis ab 14. Februar ab 69 € Bestellwert" style="max-height:320px">
+          <div class="gwp-stamp-label">Gratis · Wert · FLAG:ZAHL €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TESTIMONIALS — Einwand als Headline, (Beispiel) -->
+<section class="bg-cream">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Was Glowies sagen</span>
+      <h2>Skeptisch? Waren sie auch.</h2>
+    </div>
+    <!-- FLAG: [ECHTE, VERIFIZIERTE STIMMEN NÖTIG] — alle drei Testimonials sind als (Beispiel) gekennzeichnet; vor Launch durch verifizierte Kundinnen-Stimmen ersetzen. -->
+    <div class="tgrid" style="margin-top:var(--sp-8)">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <h3>„Ich kannte glow25 gar nicht — wieso sollte ich einer Marke aus dem Internet vertrauen?"</h3>
+        <p>„Dann habe ich gesehen, dass <strong>Millionen Frauen das Original täglich nehmen</strong> — und mit den 25% und der <strong>60-Tage-Garantie</strong> war das Risiko einfach null. Nach vier Wochen wusste ich, warum alle davon reden."</p>
+        <div class="who">Claudia R., 47 <span class="tag">Verifizierte Kundin · (Beispiel)</span></div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <h3>„Ich dachte, im Alltag brauche ich das nicht."</h3>
+        <p>„Genau das Gegenteil. Nach zwei Wochen Meer war mein Haar <strong>zum ersten Mal nicht strohig</strong> — und meine Haut hat den Strandurlaub weggesteckt wie nichts. Valentinstag ohne mein Kollagen? Nie wieder."</p>
+        <div class="who">Sabine K., 52 <span class="tag">Verifizierte Kundin · (Beispiel)</span></div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <h3>„Ich wollte auf den Black Friday warten."</h3>
+        <p>„Bin ich froh, dass ich es nicht getan habe. <strong>25% auf ALLES<span class="gwp-gated"> plus die gratis Valentins-Überraschung</span></strong> gab es nur in dieser einen Woche — und meinen Glow hatte ich schon den ganzen Herbst, statt erst ab Dezember."</p>
+        <div class="who">Martina L., 44 <span class="tag">Verifizierte Kundin · (Beispiel)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. GARANTIE KOMPAKT — Risk Reversal -->
+<section class="bg-cream2">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="seal"><b>60</b>Tage<br>Garantie</div>
+      <div>
+        <h3>Entweder du spürst deinen Glow — oder du bekommst dein Geld zurück.</h3>
+        <!-- FLAG: [ZAHL PRÜFEN] Garantie-Konditionen (60 Tage, "ohne Wenn und Aber", Rückgabe-Details) — aktuelle glow25-Bedingungen final bestätigen. -->
+        <p><strong>60 Tage Geld-zurück-Garantie, ohne Wenn und Aber</strong> — dazu gratis Rücksendung. Du testest glow25 mit 25% Rabatt und trägst dabei <strong>exakt null Risiko</strong>. Genau deshalb ist diese Woche der klügste Moment für deinen ersten Versuch: besserer Preis, gleiches Versprechen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. KURZ-FAQ — 5 Fragen -->
+<section class="bg-cream">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Kurz beantwortet</span>
+      <h2>Deine Fragen zum Valentinstags Glow Sale</h2>
+    </div>
+    <div class="faq" style="margin-top:var(--sp-8)">
+      <details>
+        <summary>Gilt der Code LOVE25 wirklich auf alles?</summary>
+        <div class="ans">Ja — <strong>25% auf das gesamte Sortiment</strong>, vom 11. bis 15. Februar. Zwei ehrliche Ausnahmen: <strong>Spar-Abos</strong> (die sind dauerhaft vergünstigt) und das <strong>Geschenk-Set „Für sie"</strong> (dort sind die 25 % schon fertig gerechnet: 89,98 € statt 119,97 €). Der Code ist nicht mit anderen Codes kombinierbar.</div>
+      </details>
+      <details>
+        <summary>Gibt es einen Mindestbestellwert?</summary>
+        <div class="ans">Ja, aber einen niedrigen: <strong>30 €</strong>. Schon das Original-Kollagenpulver (22,49 € statt 29,99 €) plus ein zweites Produkt bringt dich locker darüber — und ab 29 € ist der Versand ohnehin gratis.</div>
+      </details>
+      <details class="gwp-gated">
+        <summary>Wie bekomme ich die gratis Valentins-Überraschung?</summary>
+        <div class="ans">Vom <strong>20. bis 15. Februar</strong> legen wir dir die Valentins-Überraschung (Wert · FLAG:ZAHL €) <strong>automatisch</strong> in den Warenkorb, sobald dein Bestellwert nach Rabatt <strong>69 €</strong> erreicht. Kein zweiter Code nötig — aber sie ist real limitiert: nur solange der Vorrat reicht.</div>
+      </details>
+      <details>
+        <summary>Was, wenn glow25 nichts für mich ist?</summary>
+        <!-- FLAG: [ZAHL PRÜFEN] Garantie-Konditionen — 60 Tage / gratis Rücksendung final bestätigen. -->
+        <div class="ans">Dann bekommst du dein Geld zurück — <strong>60 Tage Geld-zurück-Garantie, ohne Wenn und Aber</strong>, inklusive gratis Rücksendung. Erstattet wird der tatsächlich gezahlte (rabattierte) Preis. Du gehst mit dem Sale-Preis rein und trägst null Risiko.</div>
+      </details>
+      <details>
+        <summary>Warum sollte ich nicht auf einen späteren Sale warten?</summary>
+        <div class="ans">Ehrliche Antwort: <strong>25% auf alles<span class="gwp-gated"> plus gratis Valentins-Überraschung</span> gibt es nur in dieser einen Woche.</strong> Der Sale endet am 15. Februar um 23:59 Uhr — echtes Ende, kein Reset. Und der Alltag, der dein Kollagen gerade am meisten fordert, wartet sowieso nicht.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FINALER CTA → plp.html -->
+<section class="bg-dark center">
+  <div class="col">
+    <div class="badge-25 badge-25--sm" style="margin:0 auto var(--sp-4)"><b>−25%</b><span>auf alles</span></div>
+    <h2>Du hast zwei Möglichkeiten.</h2>
+    <p class="lead" style="color:var(--gold-light)">Option 1: Du wartest — der Alltag zieht an deiner Haut vorbei und am 15. Februar ist der Deal weg. Option 2: Du testest glow25 <strong>jetzt</strong> — mit 25% auf alles,<span class="gwp-gated"> gratis Valentins-Überraschung ab 14.2.</span> und 60 Tagen Geld-zurück-Garantie.</p>
+    <a class="btn btn-lg" href="plp.html">Ja, ich will meinen Valentinstags Glow sichern</a>
+    <p class="cta-sub" style="color:var(--gold-light);opacity:.85">Code LOVE25 · Mindestbestellwert 30 € · endet 15. Februar, 23:59 Uhr</p>
+  </div>
+</section>
+
+<!-- FOOTER (kanonisch — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<footer>
+  <div class="nl-block">
+    <h2>Werde Teil der Glow Community!</h2>
+    <p>Melde dich jetzt für unseren Newsletter an und wir schenken dir einen Rabatt auf deine erste Bestellung.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn" type="button">Anmelden</button>
+    </div>
+    <p class="nl-demo">Demo — die Newsletter-Anmeldung ist in dieser Vorschau ohne Funktion.</p>
+  </div>
+  <div class="wrap">
+    <!-- Abweichung vom Live-Shop: Spalten-Überschriften nur im Demo (Original ohne Überschriften) -->
+    <div class="foot-cols">
+      <div>
+        <b>Shop &amp; Marke</b>
+        <a href="plp.html">Unsere Produkte</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Original Stores</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Magazin</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Stiftung</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Karriere</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Mein Konto</a>
+      </div>
+      <div>
+        <b>Service</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Häufige Fragen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">60 Tage Garantie</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Versandarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Zahlungsarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Kontakt</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Für Geschäftskunden</a>
+        <a href="wissenschaft.html">Wissenschaft</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Händlersuche</a>
+        <a href="influencer-plp.html">Influencer &amp; Kooperationen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Presse</a>
+      </div>
+      <div>
+        <b>Rechtliches</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Datenschutz</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Widerrufsrecht</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">AGB</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Abo-AGBs</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Impressum</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag hier kündigen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag widerrufen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <span>© 2020 – 2026 www.glow25.de</span>
+        <span class="foot-sale">💝 Valentinstag Days: 25 % auf alles mit Code LOVE25 · 11.–15. Februar 2027 — Demo der Summer-Glow-Kampagne</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" title="Außerhalb des Demo-Scopes">Facebook</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Instagram</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Hub-Chip (fix unten links) -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- Sticky-Mobile-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Jetzt sichern</a>
+</div>
+
+<!-- Scripts -->
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 (MESZ) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Sticky-CTA: erscheint, sobald das Bestseller-Grid einmal im Viewport war */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+</script>
+
+<!--
+  WAS DU NOCH BRAUCHST (gesammelte Flags):
+  - FLAG:STUDIE — "Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort" (Sektion 5): Studie beschaffen + Claim-konforme Formulierung freigeben (NEM-Compliance, Kern-Hook der Kampagne).
+  - [ZAHL PRÜFEN] — Kundenzahl "über 2,5 Mio." (Hero + Trust-Block): aktuellen Stand bestätigen.
+  - [ZAHL PRÜFEN] — "Deutschlands Nr. 1 / meistverkauftes Kollagenpulver mit Vitamin C" (Trust-Block): Markt-Beleg bestätigen.
+  - [ZAHL PRÜFEN] — Garantie-Konditionen "60 Tage, ohne Wenn und Aber, gratis Rücksendung" (Garantie-Sektion + FAQ): final bestätigen.
+  - [ZAHL PRÜFEN] — "einen stärkeren Doppel-Grund … wird es dieses Jahr nicht geben" (GWP-Sektion): gegen BFCM-Planung abgleichen.
+  - [ECHTE, VERIFIZIERTE STIMMEN NÖTIG] — alle 3 Testimonials sind als (Beispiel) gekennzeichnet; vor Launch ersetzen.
+  - [RECHTLICH PRÜFEN] — Hero-Claim "Keine Bedingungen, kein Kleingedrucktes" vs. tatsächliche Konditionen (MOV 30 €, Abos & Geschenk-Set „Für sie" ausgenommen, kein Stacking): Rafael entscheidet.
+-->
+
+<script>
+/* GWP-Zeitsteuerung — Überraschungs-Inhalte (.gwp-gated) erscheinen live erst im Finale (20.–15.2.).
+   GWP_DEMO=true: Demo-Modus — alles sichtbar + interne Notiz mit Vorher-Vorschau. Live auf false setzen. */
+(function(){
+  var GWP_DEMO = true;
+  var gated = document.querySelectorAll('.gwp-gated');
+  var note = document.getElementById('gwpDemoNote');
+  var btn = document.getElementById('gwpPreviewBtn');
+  function imFinale(){
+    var n = new Date();
+    return n >= new Date('2027-02-14T00:00:00+01:00') && n <= new Date('2027-02-15T23:59:59+01:00');
+  }
+  if (!GWP_DEMO) {
+    if (note && note.parentElement) note.parentElement.remove();
+    if (!imFinale()) gated.forEach(function(el){ el.remove(); });
+    return;
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var hide = !document.body.classList.contains('gwp-preview-phase1');
+    document.body.classList.toggle('gwp-preview-phase1', hide);
+    gated.forEach(function(el){ el.classList.toggle('gwp-phase1-hidden', hide); });
+    btn.textContent = hide
+      ? 'Finale-Ansicht wiederherstellen (mit Valentins-Überraschung)'
+      : 'Vorschau: So sieht die Seite vor dem 14.2. aus';
+  });
+})();
+</script>
+</body>
+</html>

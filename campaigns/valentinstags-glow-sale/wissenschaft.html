@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wissenschaft — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.btn-ghost{background:transparent; color:var(--orange-dark); border:2px solid var(--orange-dark); box-shadow:none}
+.btn-ghost:hover{background:var(--orange-tint); color:var(--orange-darker)}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar (Countdown) ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{position:relative; display:inline-flex; align-items:center; color:var(--brand); text-decoration:none; font-size:1.35rem; line-height:1}
+.cart-link .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+@media(max-width:860px){.nav .nav-sec{display:none}}
+@media(max-width:540px){.nav{gap:14px} .nav a{font-size:.85rem}}
+
+/* ===== Liebesbriefe (Summer-Adaption, dezent für Bilder) ===== */
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-l{transform:rotate(-2deg)}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+
+/* ===== Sale-Badge & Preise ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+
+/* ===== Zickzack Bild+Text (Media-Text-Sektionen) ===== */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-16); align-items:center}
+.split .media{text-align:center}
+.split .media .postcard{width:min(440px,100%)}
+.split .media .photo-tile{width:min(440px,100%); margin:0 auto}
+@media(max-width:860px){
+  .split{grid-template-columns:1fr; gap:var(--sp-8)}
+  .split .media{order:-1}
+}
+
+/* ===== Experten-Porträts (Eyebrow + Name + Zitat + Bio) ===== */
+.exp-eyebrow{display:block; font-weight:700; text-transform:uppercase; letter-spacing:.14em;
+  font-size:.78rem; color:var(--orange-dark); margin-bottom:var(--sp-4)}
+.exp-quote{font-family:var(--font-head); font-weight:600; font-size:1.18rem; line-height:1.4;
+  color:var(--coffee-400); border-left:3px solid var(--gold); padding-left:18px; margin:var(--sp-4) 0 var(--sp-6)}
+.exp-bio p{font-size:.98rem}
+
+/* ===== Produktfarben-Hues (für Foto-Platzhalter-Flächen) ===== */
+.ph-collagen{--phue:var(--orange-tint)}
+.ph-lemon{--phue:#faf5e0}
+.ph-berry{--phue:#f9edf0}
+.ph-neutral{--phue:var(--cream-3)}
+
+/* ===== FOTO-PLATZHALTER-Kachel (Pattern für fehlende Fotos, mit GPT-Image-2-Prompt) ===== */
+.photo-tile{background:var(--phue, var(--orange-tint)); border:1.5px dashed var(--gold); border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  gap:var(--sp-2); padding:var(--sp-6)}
+.photo-tile .pt-icon{font-size:2.4rem; line-height:1}
+.photo-tile .pt-label{font-weight:700; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--brand)}
+.photo-tile .pt-prompt{font-size:.82rem; color:var(--muted); line-height:1.45; max-width:56ch; margin:0; hyphens:none}
+.photo-tile--portrait{aspect-ratio:3/4}
+.photo-tile--banner{aspect-ratio:auto; min-height:260px}
+.photo-tile--sm{padding:var(--sp-4)}
+.photo-tile--sm .pt-icon{font-size:1.7rem}
+.photo-tile--sm .pt-prompt{font-size:.74rem}
+
+/* ===== Fachbereiche (4 Spalten) ===== */
+.fields{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:var(--sp-8)}
+.field{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; overflow:hidden;
+  display:flex; flex-direction:column; text-align:center}
+.field .photo-tile{border-radius:0; border-width:0 0 1.5px; aspect-ratio:4/3}
+.field-body{padding:20px 22px 24px}
+.field-body b{font-family:var(--font-head); font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+  font-size:.85rem; display:block; margin-bottom:6px}
+.field-body span{font-size:.9rem; color:var(--coffee-400)}
+@media(max-width:900px){.fields{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+
+/* ===== 3-Spalten (Gemeinsam unterstützen sie uns) ===== */
+.cols3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-top:var(--sp-8)}
+.cols3 h3{font-size:1.15rem}
+.cols3 p{font-size:.95rem; color:var(--coffee-400); margin-bottom:0}
+@media(max-width:860px){.cols3{grid-template-columns:1fr}}
+
+/* ===== EFSA-Claims-Box (Stil aus lp1.html, auf dunkler Fläche) ===== */
+.claims-box{max-width:620px; margin:var(--sp-8) auto 0; text-align:left;
+  background:rgba(255,255,255,.06); border:1px solid rgba(235,216,178,.4); border-radius:14px; padding:var(--sp-6) var(--sp-8)}
+.claims-box .claims-title{font-family:var(--font-head); font-weight:600; font-size:1.02rem; color:var(--paper); margin-bottom:10px}
+.claims-box ul{list-style:none; margin:0}
+.claims-box li{padding:7px 0 7px 26px; position:relative; font-size:.92rem; color:var(--gold-light)}
+.claims-box li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700}
+.claims-box li strong{color:var(--paper)}
+.claims-box .claims-note{font-size:.76rem; color:var(--gold-light); opacity:.75; margin:12px 0 0}
+
+/* ===== Verbrauchertest-Banner ===== */
+.vt-banner{position:relative; border-radius:14px; overflow:hidden; box-shadow:0 14px 40px rgba(75,51,52,.22)}
+.vt-banner img{display:block; width:100%; height:100%; object-fit:cover; min-height:420px}
+.vt-overlay{position:absolute; inset:0; background:linear-gradient(90deg, rgba(24,0,1,.62) 0%, rgba(24,0,1,.28) 55%, rgba(24,0,1,0) 100%);
+  display:flex; align-items:center}
+.vt-copy{max-width:520px; padding:var(--sp-12) var(--sp-8); color:var(--cream)}
+.vt-copy .exp-eyebrow{color:var(--gold-light)}
+.vt-copy h2{color:var(--paper)}
+.vt-copy p{color:var(--cream)}
+@media(max-width:700px){
+  .vt-overlay{position:static; background:var(--brand)}
+  .vt-banner img{min-height:220px}
+}
+
+/* ===== Podcast-Kachel (kein Foto-Asset → gestaltete Kachel wie Homepage) ===== */
+.podcast-tile{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream); border-radius:14px;
+  padding:var(--sp-12) var(--sp-8); text-align:center; box-shadow:0 14px 40px rgba(75,51,52,.22)}
+.podcast-tile .ico{font-size:3rem; display:block; margin-bottom:var(--sp-4)}
+.podcast-tile b{font-family:var(--font-head); font-weight:700; font-size:1.4rem; display:block}
+.podcast-tile span{color:var(--gold-light); font-size:.9rem; letter-spacing:.08em; text-transform:uppercase}
+
+/* ===== Footer ===== */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-ok{display:none; color:var(--gold-light); font-weight:600; margin-top:var(--sp-4)}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+}
+/* ============================================================
+   KANON: Topbar-Nav (Megamenü) + Footer — Valentinstags Glow Sale
+   Quelle: docs/nav-footer-kanon.md — UNVERÄNDERT übernehmen!
+   ============================================================ */
+
+/* --- Topnav-Basis --- */
+.topnav{display:flex; align-items:center; gap:26px}
+.topnav>a, .topnav .nav-link{font-family:var(--font-body); font-size:.95rem; font-weight:600;
+  color:var(--brand); text-decoration:none; letter-spacing:.02em; text-transform:none}
+.topnav>a:hover, .topnav .nav-link:hover{color:var(--orange-dark)}
+.topnav .cart{position:relative; display:inline-flex; align-items:center; font-size:1.35rem; line-height:1}
+.topnav .cart .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+
+/* --- Megamenü „Unsere Produkte" (reines CSS: :hover + :focus-within, kein JS) --- */
+.nav-item--mega{display:flex; align-items:center; height:56px}
+.nav-caret{font-size:.7em; margin-left:4px; color:var(--muted)}
+.mega{position:absolute; left:0; right:0; top:calc(100% - 1px); z-index:55; background:var(--paper);
+  border-bottom:1px solid var(--cream-4); box-shadow:0 26px 50px rgba(75,51,52,.16);
+  opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s}
+.nav-item--mega:hover .mega, .nav-item--mega:focus-within .mega{
+  opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s}
+.mega-inner{max-width:var(--wide); margin:0 auto; padding:var(--sp-6) 28px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4)}
+.mega-card{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:4px; background:var(--cream-2); border:1px solid var(--cream-4); border-radius:var(--r);
+  padding:var(--sp-4); text-decoration:none;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+.mega-card:hover{transform:translateY(-2px); border-color:var(--orange-light); box-shadow:0 10px 26px rgba(75,51,52,.12)}
+.mega-card img{width:128px; height:128px; object-fit:contain; margin-bottom:6px}
+.mega-name{font-family:var(--font-head); font-weight:600; font-size:.98rem; line-height:1.25; color:var(--brand)}
+.mega-price{font-size:.92rem}
+.mega-price s{color:var(--muted); font-weight:500; margin-right:6px}
+.mega-price b{color:var(--sale); font-weight:700}
+.mega-badge{position:absolute; top:10px; right:10px; background:var(--sale); color:#fff;
+  font-size:.66rem; font-weight:700; letter-spacing:.05em; padding:3px 9px; border-radius:100px}
+.mega-all{grid-column:1/-1; justify-self:center; font-family:var(--font-body); font-weight:700;
+  font-size:.95rem; letter-spacing:.02em; color:var(--orange-dark); text-decoration:none; padding:6px 4px}
+.mega-all:hover{color:var(--orange-darker); text-decoration:underline}
+@media(max-width:900px){ /* mobil: kein Panel — „Unsere Produkte" verlinkt direkt auf plp.html */
+  .mega{display:none}
+  .nav-caret{display:none}
+  .nav-item--mega{height:auto}
+}
+@media(max-width:860px){.topnav .nav-sec{display:none}}
+@media(max-width:540px){.topnav{gap:14px} .topnav>a,.topnav .nav-link{font-size:.85rem}}
+
+/* --- Footer (kanonisch) --- */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-demo{font-size:.8rem; color:var(--gold-light); opacity:.75; margin:var(--sp-4) 0 0}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-legal span{display:block}
+.foot-sale{font-size:.8rem; opacity:.85; margin-top:4px}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten, Deadline fix: 22.07.2026, 23:59 MESZ) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (kanonische Topbar — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="topnav" aria-label="Hauptnavigation">
+      <div class="nav-item--mega">
+        <a class="nav-link" href="plp.html">Unsere Produkte<span class="nav-caret" aria-hidden="true"> ▾</span></a>
+        <div class="mega" aria-label="Unsere Produkte — Auswahl">
+          <div class="mega-inner">
+            <a class="mega-card" href="pdp-lemon.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-lemon.jpg" alt="Kollagen Plus Lemon">
+              <span class="mega-name">Kollagen Plus Lemon</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-original.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver – Unser Original">
+              <span class="mega-name">Kollagen Pulver – Unser Original</span>
+              <span class="mega-price"><s>29,99 €</s><b>22,49 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus">
+              <span class="mega-name">Kollagen Plus</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-intensiv.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-intensiv-packshot.jpg" alt="Kollagen Intensiv">
+              <span class="mega-name">Kollagen Intensiv</span>
+              <span class="mega-price"><s>49,99 €</s><b>37,49 €</b></span>
+            </a>
+            <a class="mega-all" href="plp.html">Alle anzeigen →</a>
+          </div>
+        </div>
+      </div>
+      <a href="bundles.html">Spar-Pakete</a>
+      <a class="nav-sec" href="spar-abo.html">Spar-Abo</a>
+      <a class="nav-sec" href="wissenschaft.html">Wissenschaft</a>
+      <a class="nav-sec" href="ueber-uns.html">Über uns</a>
+      <a class="cart" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+  WISSENSCHAFT / EXPERTENBEIRAT — detailgetreuer Nachbau von
+  glow25.de/de-de/pages/wissenschaft (site-structure.md §5, 17 Sektionen)
+  + Summer-Glow-Layer (Announcement-Bar, 1 CTA-Sektion)
+  + NEUE Sektion „Was offiziell bestätigt ist" (EFSA-Claims, claims-box-Stil aus lp1.html)
+  Claims-Handling wie Original: keine harten Wirkversprechen im Fließtext —
+  Wirkung läuft über (a) unabhängige Expert:innen, (b) „Glowies berichten",
+  (c) Verbrauchertest. Verstärkt durch wörtliche EFSA-Claims.
+============================================================ -->
+
+<!-- 3. SEKTION 1: HERO (Media-Text, Bild RECHTS — Zickzack-Start) -->
+<section class="bg-love-hero">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Der Glow25 Expertenbeirat</span>
+      <h1>Willkommen beim Glow25 Expertenbeirat</h1>
+      <p class="lead">Unser Fachgremium vereint führende Expert:innen der Gesundheits- und Lebenswissenschaften. Gemeinsam treiben wir Innovationen mit wissenschaftlichem Fortschritt voran.</p>
+    </div>
+    <div class="media">
+      <div class="postcard pc-r">
+        <img src="assets/wissenschaft-beirat-hero.jpg" alt="Der Glow25 Expertenbeirat">
+        <div class="pc-cap">Unser wissenschaftlicher Beirat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SEKTION 2: INSPIRATION TRIFFT INNOVATION (Media-Text, Bild LINKS — Zickzack) -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div class="media">
+      <!-- Original-Bild Glow25-SAB-10.webp nicht geladen → Foto-Platzhalter mit GPT-Image-2-Prompt -->
+      <div class="photo-tile ph-neutral photo-tile--portrait" role="img" aria-label="Foto-Platzhalter: Beirat im Austausch" data-prompt="Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: small group of scientists and physicians in elegant neutral-toned clothing in friendly conversation around a bright table with notebooks and a glass of water, soft golden window light, warm cream interior, no logos, no visible text.">
+        <span class="pt-icon">📸</span>
+        <span class="pt-label">Foto-Platzhalter</span>
+        <p class="pt-prompt">Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: small group of scientists and physicians in elegant neutral-toned clothing in friendly conversation around a bright table with notebooks and a glass of water, soft golden window light, warm cream interior, no logos, no visible text.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Inspiration trifft Innovation</h2>
+      <p>Jeden Tag teilen unsere Glowies beeindruckende Geschichten von ihrer Schönheitsreise mit Glow25. Diese Erfahrungen sind das Herz unserer Community — und der Grund, warum wir jeden Morgen weitermachen.</p>
+      <p style="margin-bottom:0">Die Reise zu mehr Schönheit und Selbstbewusstsein dank der Wirkung von Kollagen ist unser Antrieb für die stetige Weiterentwicklung unserer Produkte. Dafür haben wir einige der klügsten Köpfe aus Medizin und Wissenschaft vereint — in unserem eigenen Expertenbeirat.</p>
+      <!-- FLAG:FAKTEN — Original-Absätze auf glow25.de sind im Scout nur angerissen („…"); Übergänge hier sinngemäß ergänzt, gegen Live-Text abgleichen -->
+    </div>
+  </div>
+</section>
+
+<!-- 5. SEKTION 3: WOZU DIENT EIN EXPERTENGREMIUM? (Media-Text, Bild RECHTS — Zickzack) -->
+<section class="bg-cream2">
+  <div class="wrap split">
+    <div>
+      <h2>Wozu dient ein Expertengremium?</h2>
+      <p>In unserer Community kommen regelmäßig Fragen zu Themen wie Alterungsprozess/Aging, Hautgesundheit und allgemeinem Wohlbefinden auf. Unsere Glowies möchten nicht nur die Wissenschaft hinter unseren Produkten verstehen, sondern auch Einblicke aus der Expertperspektive bekommen.</p>
+      <p style="margin-bottom:0">Wir nehmen diese Bedürfnisse ernst — und beantworten sie nicht mit Marketing, sondern mit Fachwissen: Unser Beirat prüft, ordnet ein und bringt die Fragen unserer Community direkt in die Weiterentwicklung unserer Produkte ein.</p>
+      <!-- FLAG:FAKTEN — zweiter Original-Absatz im Scout nur angerissen („Wir nehmen diese Bedürfnisse ernst …"); Fortsetzung sinngemäß ergänzt, gegen Live-Text abgleichen -->
+    </div>
+    <div class="media">
+      <!-- Original-Bild Glow25-SAB-9.webp nicht geladen → Foto-Platzhalter mit GPT-Image-2-Prompt -->
+      <div class="photo-tile ph-neutral photo-tile--portrait" role="img" aria-label="Foto-Platzhalter: Expertin beantwortet Community-Fragen" data-prompt="Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: a scientist in a light blazer taking handwritten notes next to an open laptop, close-up over-the-shoulder view, warm morning sunlight across a cream-colored desk, calm premium atmosphere, no logos, no readable text.">
+        <span class="pt-icon">📸</span>
+        <span class="pt-label">Foto-Platzhalter</span>
+        <p class="pt-prompt">Photorealistic editorial photo, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: a scientist in a light blazer taking handwritten notes next to an open laptop, close-up over-the-shoulder view, warm morning sunlight across a cream-colored desk, calm premium atmosphere, no logos, no readable text.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SEKTION 4 + 5: RICH-TEXT + 4 FACHBEREICHE (Multi-Column) -->
+<section class="bg-cream">
+  <div class="wrap center">
+    <h3 style="font-size:clamp(1.5rem,2.4vw,2rem)">Unser wissenschaftlicher Beirat vereint führende Expert:innen in den Bereichen:</h3>
+    <div class="fields" style="text-align:center">
+      <div class="field">
+        <!-- Original-Fachbereichs-Bilder nicht geladen → kompakte Foto-Platzhalter -->
+        <div class="photo-tile photo-tile--sm ph-neutral" role="img" aria-label="Foto-Platzhalter: Dermatologie" data-prompt="Photorealistic close-up, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: dermatologist's gloved hand examining glowing skin on a woman's cheek with a magnifying dermatoscope, soft golden light, clinical yet warm, no logos.">
+          <span class="pt-icon">📸</span>
+          <span class="pt-label">Foto-Platzhalter</span>
+          <p class="pt-prompt">Photorealistic close-up, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: dermatologist's gloved hand examining glowing skin on a woman's cheek with a magnifying dermatoscope, soft golden light, clinical yet warm, no logos.</p>
+        </div>
+        <div class="field-body"><b>Dermatologie</b><span>Verständnis für den Alterungsprozess der Haut</span></div>
+      </div>
+      <div class="field">
+        <div class="photo-tile photo-tile--sm ph-neutral" role="img" aria-label="Foto-Platzhalter: Kosmetologie" data-prompt="Photorealistic still life, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: elegant unbranded cosmetic jars and a soft brush arranged on cream linen, golden-hour side light, refined aesthetic beauty-care mood, no logos, no text.">
+          <span class="pt-icon">📸</span>
+          <span class="pt-label">Foto-Platzhalter</span>
+          <p class="pt-prompt">Photorealistic still life, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: elegant unbranded cosmetic jars and a soft brush arranged on cream linen, golden-hour side light, refined aesthetic beauty-care mood, no logos, no text.</p>
+        </div>
+        <div class="field-body"><b>Kosmetologie</b><span>Expertise in ästhetischer Schönheitspflege</span></div>
+      </div>
+      <div class="field">
+        <div class="photo-tile photo-tile--sm ph-neutral" role="img" aria-label="Foto-Platzhalter: Trichologie" data-prompt="Photorealistic close-up, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: healthy shiny hair strands of a woman backlit by low golden sunlight, macro detail of hair structure, soft bokeh, premium hair-health mood, no faces, no logos.">
+          <span class="pt-icon">📸</span>
+          <span class="pt-label">Foto-Platzhalter</span>
+          <p class="pt-prompt">Photorealistic close-up, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: healthy shiny hair strands of a woman backlit by low golden sunlight, macro detail of hair structure, soft bokeh, premium hair-health mood, no faces, no logos.</p>
+        </div>
+        <div class="field-body"><b>Trichologie</b><span>Spezialisierte Kenntnisse über die Haargesundheit</span></div>
+      </div>
+      <div class="field">
+        <div class="photo-tile photo-tile--sm ph-neutral" role="img" aria-label="Foto-Platzhalter: Trophologie" data-prompt="Photorealistic flat lay, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: fresh citrus fruit, berries, a small bowl of white powder and a glass of water on cream linen fabric, top-down view, soft directional sunlight, nutrition-science mood, no logos, no text.">
+          <span class="pt-icon">📸</span>
+          <span class="pt-label">Foto-Platzhalter</span>
+          <p class="pt-prompt">Photorealistic flat lay, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: fresh citrus fruit, berries, a small bowl of white powder and a glass of water on cream linen fabric, top-down view, soft directional sunlight, nutrition-science mood, no logos, no text.</p>
+        </div>
+        <div class="field-body"><b>Trophologie</b><span>Wissen über Ernährung und Lebensmittel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SEKTION 6 + 7: GEMEINSAM UNTERSTÜTZEN SIE UNS DABEI (Rich-Text + 3 Spalten) -->
+<section class="bg-cream3">
+  <div class="wrap center">
+    <h2>Gemeinsam unterstützen sie uns dabei</h2>
+    <div class="cols3" style="text-align:left">
+      <div>
+        <h3>unsere Wissensangebote</h3>
+        <p>weiterzuentwickeln, um alle Fragen unserer Glowies zu beantworten.</p>
+      </div>
+      <div>
+        <h3>unsere Forschung</h3>
+        <p>so auszurichten, dass sie den tatsächlichen Bedürfnissen entspricht.</p>
+      </div>
+      <div>
+        <h3>unser Wissen</h3>
+        <p>stets auf dem aktuellsten Stand zu halten und bei der Produktentwicklung innovativ zu bleiben.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. SEKTION 8 + 9: RICH-TEXT + IMAGE-BANNER (science3 — Copy im Original nur im Bild eingebrannt, nicht extrahierbar) -->
+<section class="bg-cream">
+  <div class="wrap center">
+    <h2>So profitierst du ganz direkt von der wissenschaftlichen Expertise</h2>
+    <!-- FLAG:FAKTEN — Original-Banner „image-banner-science3": Copy ist im Bild eingebrannt und war nicht extrahierbar; Banner-Text vor Live-Gang vom Original übernehmen -->
+    <div class="photo-tile ph-collagen photo-tile--banner" role="img" aria-label="Foto-Platzhalter: Wissenschafts-Banner" data-prompt="Photorealistic wide banner, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: laboratory glassware with dissolving white collagen powder next to fresh citrus and a notebook on a bright cream table, low golden light streaming from the side, wide 21:9 composition with calm negative space on the left for text overlay, no logos, no text.">
+      <span class="pt-icon">📸</span>
+      <span class="pt-label">Foto-Platzhalter · Banner</span>
+      <p class="pt-prompt">Photorealistic wide banner, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: laboratory glassware with dissolving white collagen powder next to fresh citrus and a notebook on a bright cream table, low golden light streaming from the side, wide 21:9 composition with calm negative space on the left for text overlay, no logos, no text.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SEKTION 10: LERNE UNSERE EXPERT:INNEN KENNEN (Rich-Text) -->
+<section class="bg-cream2" style="padding-bottom:var(--sp-8)">
+  <div class="col center">
+    <h2>Lerne unsere Expert:innen kennen</h2>
+    <p class="lead" style="margin-bottom:0">Die Mitglieder unseres wissenschaftlichen Beirats sind <strong>unabhängige Expert:innen</strong>, die ihr Fachwissen sowohl in Forschung als auch in Bildungsinitiativen einbringen. Ihr Engagement fokussiert sich auf die Vermittlung von Wissen im Bereich Well-Aging und Gesundheit.</p>
+  </div>
+</section>
+
+<!-- FLAG: Original-Zitate — die 5 Experten-Zitate & Bios stammen von der Live-Seite glow25.de/pages/wissenschaft;
+     Freigabe der Expert:innen für Demo/Sale-Kampagnen-Kontext prüfen, bevor die Seite öffentlich läuft -->
+
+<!-- 10. SEKTION 11: DR. LELA AHLEMANN (Bild LINKS — Zickzack-Start der Porträts) -->
+<section class="bg-cream2" style="padding-top:var(--sp-8)">
+  <div class="wrap split">
+    <div class="media">
+      <div class="postcard pc-l">
+        <img src="assets/expertin-lela-ahlemann.jpg" alt="Dr. Lela Ahlemann — Fachärztin für Dermatologie">
+        <div class="pc-cap">Dr. Lela Ahlemann</div>
+      </div>
+    </div>
+    <div>
+      <span class="exp-eyebrow">Ärztin, Bestseller-Autorin und erfolgreiche Content Creatorin</span>
+      <h2>Dr. Lela Ahlemann</h2>
+      <p class="exp-quote">„Als Proktologin und Dermatologin weiß ich, dass Gesundheit und Schönheit voneinander untrennbar sind. Wahre Schönheit kommt von innen!"</p>
+      <div class="exp-bio">
+        <p>Dr. Lela Ahlemann ist Fachärztin für Dermatologie, Bestseller-Autorin und eine der bekanntesten medizinischen Stimmen im deutschsprachigen Raum rund um Hautgesundheit, Longevity und evidenzbasierte Supplementierung.</p>
+        <p style="margin-bottom:0">Sie verbindet klassische Dermatologie mit präventiv-medizinischen Ansätzen — ihr Fokus: die Haut als Spiegel der inneren Gesundheit, die Rolle des Darms und eine fundierte Mikronährstoffversorgung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. SEKTION 12: DR. MED. UNIV. ELENA MÜLLNER (Bild RECHTS — Zickzack) -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div>
+      <span class="exp-eyebrow">Expertin für holistische Medizin &amp; Female Health</span>
+      <h2>Dr. med. univ. Elena Müllner</h2>
+      <p class="exp-quote">„Ich helfe Frauen, ihre Gesundheit ganzheitlich zu verstehen – wissenschaftlich fundiert, verständlich erklärt und liebevoll begleitet."</p>
+      <div class="exp-bio">
+        <p>Dr. med. univ. Elena Müllner ist Ärztin, Bestsellerautorin und eine führende Stimme für ganzheitliche Frauengesundheit. Ihre Schwerpunkte: Stressmedizin, Hormonbalance und Mikronährstoff-Therapie.</p>
+        <p style="margin-bottom:0">Als Gründerin mehrerer Gesundheitsprojekte — darunter AI-Health-Produkte — bringt sie Wissenschaft dorthin, wo Frauen sie brauchen: in den Alltag.</p>
+      </div>
+    </div>
+    <div class="media">
+      <div class="postcard pc-r">
+        <img src="assets/expertenbeirat-muellner.png" alt="Dr. med. univ. Elena Müllner — Expertin für holistische Medizin und Female Health" style="background:var(--cream-2)">
+        <div class="pc-cap">Dr. med. univ. Elena Müllner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. SEKTION 13: DR. MED. CONSTANTIN WEIL VON DER AHE (Bild LINKS — Zickzack) -->
+<section class="bg-cream2">
+  <div class="wrap split">
+    <div class="media">
+      <!-- Original-Porträt (1_1.jpg) nicht geladen → Foto-Platzhalter, generischer Prompt OHNE echte Person -->
+      <div class="photo-tile ph-neutral photo-tile--portrait" role="img" aria-label="Foto-Platzhalter: Porträt Experte für ästhetische Medizin" data-prompt="Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a male aesthetic medicine physician in his 40s in a crisp white shirt, friendly confident expression, soft golden window light against a warm cream studio background, three-quarter view, no logos, fictional person not resembling any real individual.">
+        <span class="pt-icon">📸</span>
+        <span class="pt-label">Foto-Platzhalter · Porträt</span>
+        <p class="pt-prompt">Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a male aesthetic medicine physician in his 40s in a crisp white shirt, friendly confident expression, soft golden window light against a warm cream studio background, three-quarter view, no logos, fictional person not resembling any real individual.</p>
+      </div>
+    </div>
+    <div>
+      <span class="exp-eyebrow">Experte für ästhetische Medizin</span>
+      <h2>Dr. med. Constantin Weil von der Ahe</h2>
+      <p class="exp-quote">„Natürliche Schönheit braucht einen ganzheitlich-medizinischen Ansatz."</p>
+      <div class="exp-bio">
+        <p>Dr. med. Constantin Weil von der Ahe absolvierte seine Ausbildung in der plastischen Chirurgie am Universitätsspital Zürich und an der Uniklinik Leipzig. Sein Spezialgebiet: minimalinvasive Gesichts- und Haarbehandlungen.</p>
+        <p style="margin-bottom:0">Als Gründer von Kalia Lab steht er für ein neues Verständnis von ästhetischer Medizin — Skin Longevity statt kurzfristiger Korrektur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. SEKTION 14: SHARON LIA DIA (Bild RECHTS — Zickzack) -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div>
+      <span class="exp-eyebrow">Expertin für regenerative Medizin</span>
+      <h2>Sharon Lia Dia</h2>
+      <p class="exp-quote">„Ich ermögliche Ihnen Lichtblicke für eine strahlende Haut."</p>
+      <div class="exp-bio">
+        <p>Sharon Lia Dia ist Gründerin und Geschäftsführerin von HouseofGLO und entwickelte die Konzepte MyLazer, MyZen und MyBrowz.</p>
+        <p style="margin-bottom:0">Als Medical Director und Partnerin bei GLO365 verbindet sie regenerative Medizin mit moderner Schönheitspflege — Praxis-Erfahrung, die direkt in unsere Produktentwicklung einfließt.</p>
+      </div>
+    </div>
+    <div class="media">
+      <!-- Original-Porträt (Image_3_3.jpg) nicht geladen → Foto-Platzhalter, generischer Prompt OHNE echte Person -->
+      <div class="photo-tile ph-neutral photo-tile--portrait" role="img" aria-label="Foto-Platzhalter: Porträt Expertin für regenerative Medizin" data-prompt="Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a female regenerative medicine specialist in her 30s with radiant skin, elegant neutral blazer, warm confident smile, soft golden light on a cream studio background, three-quarter view, no logos, fictional person not resembling any real individual.">
+        <span class="pt-icon">📸</span>
+        <span class="pt-label">Foto-Platzhalter · Porträt</span>
+        <p class="pt-prompt">Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a female regenerative medicine specialist in her 30s with radiant skin, elegant neutral blazer, warm confident smile, soft golden light on a cream studio background, three-quarter view, no logos, fictional person not resembling any real individual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. SEKTION 15: DR. SARAH NEIDLER (Bild LINKS — Zickzack) -->
+<section class="bg-cream2">
+  <div class="wrap split">
+    <div class="media">
+      <!-- Original-Porträt (Image_3_2.jpg) nicht geladen → Foto-Platzhalter, generischer Prompt OHNE echte Person -->
+      <div class="photo-tile ph-neutral photo-tile--portrait" role="img" aria-label="Foto-Platzhalter: Porträt Biologin" data-prompt="Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a female biologist and science journalist in her 30s in a light knit sweater, thoughtful friendly expression, holding a notebook, soft golden window light against a warm cream background, three-quarter view, no logos, fictional person not resembling any real individual.">
+        <span class="pt-icon">📸</span>
+        <span class="pt-label">Foto-Platzhalter · Porträt</span>
+        <p class="pt-prompt">Photorealistic editorial portrait, warm cream and gold tones, nostalgic candlelit love-letter mood, premium beauty editorial photography: generic portrait of a female biologist and science journalist in her 30s in a light knit sweater, thoughtful friendly expression, holding a notebook, soft golden window light against a warm cream background, three-quarter view, no logos, fictional person not resembling any real individual.</p>
+      </div>
+    </div>
+    <div>
+      <span class="exp-eyebrow">Biologin</span>
+      <h2>Dr. Sarah Neidler</h2>
+      <p class="exp-quote">„Ich zeige Ihnen, wie Sie mit einem gesunden Lebensstil Ihr Wohlbefinden selbst in die Hand nehmen."</p>
+      <div class="exp-bio">
+        <p>Dr. Sarah Neidler ist promovierte Biologin aus der Krebsforschung und arbeitet als Wissenschaftsjournalistin für Medizin und Ernährung.</p>
+        <p style="margin-bottom:0">Ihr Lieblingsthema: Intervallfasten — auf ihrer Webseite „Clever essen" übersetzt sie Forschung in alltagstaugliches Wissen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. NEUE SEKTION (EFSA-Verstärkung): WAS OFFIZIELL BESTÄTIGT IST — claims-box-Stil aus lp1.html -->
+<section class="bg-dark">
+  <div class="wrap center">
+    <span class="kicker">Schwarz auf weiß</span>
+    <h2>Was offiziell bestätigt ist</h2>
+    <p class="lead" style="color:var(--gold-light); max-width:620px; margin-left:auto; margin-right:auto">Unsere Glowies berichten von ihren Erfahrungen, unsere Expert:innen ordnen die Wissenschaft ein — und manches ist darüber hinaus <strong>offiziell als Health Claim zugelassen</strong>. Wörtlich, ohne Interpretation:</p>
+    <div class="claims-box">
+      <p class="claims-title">Zugelassene EU-Health-Claims — wörtlich zitiert:</p>
+      <ul>
+        <li><strong>Vitamin C trägt zu einer normalen Kollagenbildung für eine normale Funktion der Haut bei</strong> — Vitamin C steckt u.&nbsp;a. in unserem Kollagen Original und in Kollagen Plus.</li>
+        <li><strong>Zink trägt zur Erhaltung normaler Haut, Haare und Nägel bei</strong> — Zink ist Teil der Kollagen-Plus-Rezeptur.</li>
+        <li><strong>Biotin trägt zur Erhaltung normaler Haut und normaler Haare bei</strong> — Biotin ist Teil der Kollagen-Plus-Rezeptur.</li>
+      </ul>
+      <p class="claims-note">Zugelassene Health Claims gemäß EU-Verordnung (EG) Nr. 1924/2006. Kollagen selbst ist kein Träger zugelassener Health Claims — deshalb sprechen hier unsere Expert:innen, unsere Glowies und der Verbrauchertest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16. „GLOWIES BERICHTEN" — Community-Framing wie das Original (kein Wirkversprechen, Erfahrungs-Ebene) -->
+<section class="bg-cream">
+  <div class="col center">
+    <span class="kicker">Aus der Community</span>
+    <h2>Unsere Glowies berichten</h2>
+    <p class="lead" style="margin-bottom:0">Tausende Glowies teilen jeden Tag ihre Schönheitsreise mit uns — von sichtbar gepflegter Haut über volleres Haargefühl bis zu mehr Wohlbefinden im Alltag. Diese Berichte sind unser Antrieb — und genau die Fragen, die daraus entstehen, beantwortet unser Expertenbeirat.</p>
+    <!-- FLAG:FAKTEN — „Tausende Glowies berichten": Formulierung folgt dem Original-Framing der Live-Seite; konkrete Anzahl/Belegbarkeit vor Live-Gang bestätigen -->
+  </div>
+</section>
+
+<!-- 17. SEKTION 16: VERBRAUCHERTEST-BANNER (echte Sektion) -->
+<section class="bg-cream2">
+  <div class="wrap">
+    <div class="vt-banner">
+      <img src="assets/wissenschaft-anwendungstest.jpg" alt="Verbrauchertest: Kollagen Intensiv im Anwendungstest">
+      <div class="vt-overlay">
+        <div class="vt-copy">
+          <span class="exp-eyebrow">Verbrauchertest bestätigt die Wirkung</span>
+          <h2>Kollagen Intensiv überzeugt im Anwendungstest</h2>
+          <p><strong>40 Teilnehmerinnen</strong> berichten von positiven Veränderungen in <strong>8 Wochen</strong>!</p>
+          <!-- FLAG:ZAHL — Verbrauchertest-Daten (40 Teilnehmerinnen / 8 Wochen, Testdesign & Ergebnisse) vor Live-Gang gegen die Original-Panelseite (/pages/about-panel) prüfen -->
+          <a class="btn" href="#" title="Außerhalb des Demo-Scopes">Verbrauchertest 2025</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18. SALE-LAYER: „WISSEN GUT, TIMING BESSER" — CTA zu lp1.html / plp.html -->
+<section class="bg-love-sunset" id="angebot">
+  <div class="col center">
+    <div class="badge-25" style="margin:0 auto var(--sp-6)"><b>−25%</b><span>auf alles</span></div>
+    <h2>Wissen gut, Timing besser.</h2>
+    <p class="lead">Jetzt kennst du die Köpfe hinter unseren Produkten. Und zufällig ist gerade die eine Woche im Jahr, in der du <strong>alles mit 25&nbsp;% Rabatt</strong> bekommst — noch bis zum 15. Februar, mit Code <strong>LOVE25</strong>.</p>
+    <p><a class="btn btn-lg" href="plp.html">Jetzt Lieblinge wählen −25%</a></p>
+    <p style="margin-bottom:0"><a class="btn btn-ghost" href="lp1.html">Warum genau jetzt? Die ganze Selbstliebe-Story</a></p>
+    <p class="cta-sub">Code <strong>LOVE25</strong> · Mindestbestellwert 30 € · ausgenommen Spar-Abos &amp; das bereits reduzierte Geschenk-Set „Für sie"</p>
+  </div>
+</section>
+
+<!-- 19. SEKTION 17: PODCAST (echte Sektion, Kachel RECHTS — kein Podcast-Foto-Asset → gestaltete Kachel wie Homepage) -->
+<section class="bg-cream">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Noch mehr glow® für deinen Alltag?</span>
+      <h2>Entdecke unseren Podcast mit Katja Burkard</h2>
+      <p>Dein Ritual für unterwegs: <strong>„glow® Up Your Life"</strong> — jeden Montag!</p>
+      <p style="margin-bottom:0"><a class="btn btn-ghost" href="#" title="Außerhalb des Demo-Scopes">Mehr erfahren</a></p>
+    </div>
+    <div class="media">
+      <div class="podcast-tile">
+        <span class="ico">🎙️</span>
+        <b>glow® Up Your Life</b>
+        <span>mit Katja Burkard · jeden Montag</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (kanonisch — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<footer>
+  <div class="nl-block">
+    <h2>Werde Teil der Glow Community!</h2>
+    <p>Melde dich jetzt für unseren Newsletter an und wir schenken dir einen Rabatt auf deine erste Bestellung.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn" type="button">Anmelden</button>
+    </div>
+    <p class="nl-demo">Demo — die Newsletter-Anmeldung ist in dieser Vorschau ohne Funktion.</p>
+  </div>
+  <div class="wrap">
+    <!-- Abweichung vom Live-Shop: Spalten-Überschriften nur im Demo (Original ohne Überschriften) -->
+    <div class="foot-cols">
+      <div>
+        <b>Shop &amp; Marke</b>
+        <a href="plp.html">Unsere Produkte</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Original Stores</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Magazin</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Stiftung</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Karriere</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Mein Konto</a>
+      </div>
+      <div>
+        <b>Service</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Häufige Fragen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">60 Tage Garantie</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Versandarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Zahlungsarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Kontakt</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Für Geschäftskunden</a>
+        <a href="wissenschaft.html">Wissenschaft</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Händlersuche</a>
+        <a href="influencer-plp.html">Influencer &amp; Kooperationen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Presse</a>
+      </div>
+      <div>
+        <b>Rechtliches</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Datenschutz</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Widerrufsrecht</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">AGB</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Abo-AGBs</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Impressum</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag hier kündigen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag widerrufen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <span>© 2020 – 2026 www.glow25.de</span>
+        <span class="foot-sale">💝 Valentinstag Days: 25 % auf alles mit Code LOVE25 · 11.–15. Februar 2027 — Demo der Summer-Glow-Kampagne</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" title="Außerhalb des Demo-Scopes">Facebook</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Instagram</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- HUB-CHIP -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- STICKY-MOBILE-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Jetzt sichern</a>
+</div>
+
+<!-- ============================================================
+  WAS DU NOCH BRAUCHST (gesammelte Flags dieser Seite):
+  1. FLAG: Original-Zitate — Freigabe der 5 Beirats-Expert:innen (Ahlemann, Müllner,
+     Weil von der Ahe, Dia, Neidler) für Demo-/Kampagnen-Nutzung ihrer Zitate & Bios prüfen
+  2. FLAG:ZAHL — Verbrauchertest „40 Teilnehmerinnen / 8 Wochen": Daten & Testdesign
+     gegen die Original-Panelseite (/de-de/pages/about-panel) prüfen
+  3. FLAG:FAKTEN — Sektionen 2/3: Original-Absätze im Scout nur angerissen,
+     Übergänge sinngemäß ergänzt → gegen Live-Text abgleichen
+  4. FLAG:FAKTEN — Banner „science3": Original-Copy im Bild eingebrannt,
+     nicht extrahierbar → Text vom Original übernehmen
+  5. FLAG:FAKTEN — „Tausende Glowies berichten": Anzahl/Belegbarkeit bestätigen
+  6. FOTOS — 8 Foto-Platzhalter mit fertigen GPT-Image-2-Prompts (data-prompt):
+     2 Beirat-Szenen, 4 Fachbereichs-Motive (in einem der 4 Field-Cards + 3 weitere),
+     1 Science-Banner, 3 generische Experten-Porträts (KEINE echten Personen prompten)
+============================================================ -->
+
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ (kein Evergreen-Fake) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Sticky-Mobile-CTA — erscheint, sobald die Sale-CTA-Sektion im Viewport war */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+
+/* Topbar exakt unter die Countdown-Bar setzen (Bar-Höhe variiert responsive) */
+(function(){
+  var bar=document.querySelector('.countdown-bar'), tb=document.querySelector('.topbar');
+  if(!bar||!tb)return;
+  function fit(){ tb.style.top=bar.offsetHeight+'px'; }
+  fit(); window.addEventListener('resize',fit);
+})();
+
+</script>
+
+</body>
+</html>

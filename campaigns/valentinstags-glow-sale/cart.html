@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warenkorb — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.topnav{display:flex; align-items:center; gap:var(--sp-6)}
+.topnav a{font-family:var(--font-body); font-weight:600; font-size:.95rem; color:var(--brand); text-decoration:none}
+.topnav a:hover{color:var(--orange-dark)}
+.cart-link{position:relative; display:inline-flex; align-items:center; gap:6px}
+.cart-count{display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+  background:var(--sale); color:#fff; border-radius:100px; font-size:.75rem; font-weight:700; padding:0 6px}
+@media(max-width:640px){.topnav a.nav-hide{display:none}}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Sale-Badges & Preis-Pattern ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1.05rem; font-weight:500}
+.price-sale{font-family:var(--font-head); font-weight:700; font-size:2.2rem; color:var(--sale); line-height:1}
+.price-save{font-size:.85rem; font-weight:700; background:var(--sale-tint); color:var(--sale); padding:4px 12px; border-radius:100px}
+
+/* ===== Cart-Layout ===== */
+.cart-section{padding-top:var(--sp-12)}
+.cart-head{margin-bottom:var(--sp-8)}
+.cart-head h1{font-size:clamp(2rem,3.6vw,2.9rem)}
+.cart-grid{display:grid; grid-template-columns:1fr; gap:var(--sp-8); align-items:start}
+@media(min-width:960px){.cart-grid{grid-template-columns:1fr 400px}}
+
+/* ===== GWP-Progress-Card ===== */
+.gwp-card{position:relative; background:var(--paper); border:1px solid var(--cream-4); border-radius:14px;
+  padding:var(--sp-6); margin-bottom:var(--sp-8); overflow:hidden}
+.gwp-chips{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-bottom:var(--sp-4)}
+.gwp-chip{display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600;
+  background:var(--cream-2); border:1px solid var(--cream-4); color:var(--coffee-400);
+  padding:6px 14px; border-radius:100px}
+.gwp-chip.is-hit{background:var(--success-tint); border-color:var(--success-border); color:var(--success)}
+.gwp-chip .tick{font-weight:700}
+.gwp-msg{font-family:var(--font-head); font-weight:600; font-size:1.15rem; margin-bottom:var(--sp-4); min-height:1.6em}
+.gwp-msg .sum{color:var(--sale); font-weight:700}
+.gwp-track-wrap{padding-bottom:44px}
+.gwp-track{position:relative; height:14px; background:var(--cream-3); border-radius:100px}
+.gwp-fill{position:absolute; inset:0 auto 0 0; width:0%; border-radius:100px;
+  background:linear-gradient(90deg, var(--orange-light), var(--sale)); transition:width .45s ease}
+.gwp-ms{position:absolute; top:50%; transform:translate(-50%,-50%); z-index:2}
+.gwp-ms .dot{width:28px; height:28px; border-radius:50%; background:var(--paper); border:2px solid var(--cream-4);
+  display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:var(--muted);
+  transition:background .3s ease, border-color .3s ease, color .3s ease}
+.gwp-ms.is-hit .dot{background:var(--success); border-color:var(--success); color:#fff}
+.gwp-ms .lbl{position:absolute; top:34px; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-size:.78rem; font-weight:700; color:var(--coffee-400); text-align:center; line-height:1.3}
+.gwp-ms .lbl small{display:block; font-weight:500; color:var(--muted); font-size:.72rem}
+.gwp-ms--end{left:100% !important}
+.gwp-ms--end .lbl{left:auto; right:-14px; transform:none; text-align:right}
+@media(max-width:640px){.gwp-ms .lbl{font-size:.72rem}}
+.gwp-note{font-size:.8rem; color:var(--muted); margin:var(--sp-4) 0 0}
+
+/* Konfetti */
+.confetti-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:3}
+.confetti{position:absolute; top:-12px; width:9px; height:14px; border-radius:2px; opacity:.95;
+  animation:confetti-fall 1.6s ease-in forwards}
+@keyframes confetti-fall{to{transform:translateY(220px) rotate(560deg); opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+
+/* ===== Cart-Items ===== */
+.cart-items{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; overflow:hidden}
+.citem{display:grid; grid-template-columns:88px 1fr; gap:var(--sp-4); padding:var(--sp-6);
+  border-bottom:1px solid var(--cream-4); align-items:center}
+.citem:last-child{border-bottom:none}
+.citem-media{width:88px; height:88px; background:var(--cream-2); border:1px solid var(--cream-4); border-radius:10px;
+  display:flex; align-items:center; justify-content:center; overflow:hidden}
+.citem-media img{width:100%; height:100%; object-fit:contain; padding:8px}
+.citem-info{min-width:0}
+.citem-title{font-family:var(--font-head); font-weight:700; font-size:1.08rem; line-height:1.25}
+.citem-sub{font-size:.83rem; color:var(--muted); margin:2px 0 8px}
+.citem-priceline{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.citem-priceline .price-old{font-size:.92rem}
+.citem-price{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--sale)}
+.citem-price.is-regular{color:var(--brand)}
+.citem-controls{grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4)}
+@media(min-width:640px){
+  .citem{grid-template-columns:88px 1fr auto}
+  .citem-controls{grid-column:auto; flex-direction:column; align-items:flex-end; gap:var(--sp-2)}
+}
+.qty{display:inline-flex; align-items:center; border:1px solid var(--cream-4); border-radius:var(--r); overflow:hidden; background:var(--cream)}
+.qty button{width:38px; height:38px; border:none; background:transparent; font-size:1.15rem; font-weight:600;
+  color:var(--brand); cursor:pointer; font-family:var(--font-body)}
+.qty button:hover{background:var(--cream-3)}
+.qty .q{min-width:34px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums}
+.citem-remove{background:none; border:none; font-family:var(--font-body); font-size:.82rem; color:var(--muted);
+  text-decoration:underline; cursor:pointer; padding:0}
+.citem-remove:hover{color:var(--sale)}
+.citem-linetotal{font-family:var(--font-head); font-weight:700; font-size:1.1rem; white-space:nowrap}
+
+/* Valentins-Überraschung-Row (GWP) */
+.citem--gwp{background:linear-gradient(90deg, var(--sale-tint), var(--paper) 68%); animation:gwp-pop .5s ease}
+@keyframes gwp-pop{0%{opacity:0; transform:translateY(10px) scale(.98)} 100%{opacity:1; transform:none}}
+@media(prefers-reduced-motion:reduce){.citem--gwp{animation:none}}
+.gift-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 10px; border-radius:100px; margin-bottom:6px}
+.citem--gwp .citem-price{color:var(--success)}
+
+.cart-empty{padding:var(--sp-12) var(--sp-6); text-align:center}
+.cart-empty p{color:var(--coffee-400)}
+
+/* ===== Summary ===== */
+.summary{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-6);
+  position:sticky; top:72px}
+.summary h2{font-size:1.4rem; margin-bottom:var(--sp-4)}
+.sumrow{display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-4); padding:7px 0; font-size:.98rem}
+.sumrow .lab{color:var(--coffee-400)}
+.sumrow .val{font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums}
+.sumrow--discount .val{color:var(--sale); font-weight:700}
+.sumrow--total{border-top:1px solid var(--cream-4); margin-top:var(--sp-2); padding-top:var(--sp-4)}
+.sumrow--total .lab{font-family:var(--font-head); font-weight:700; font-size:1.15rem; color:var(--brand)}
+.sumrow--total .val{font-family:var(--font-head); font-weight:700; font-size:1.5rem; color:var(--brand)}
+.tax-note{font-size:.76rem; color:var(--muted); margin:2px 0 var(--sp-4)}
+.save-line{display:flex; justify-content:center; margin:var(--sp-2) 0 var(--sp-4)}
+.save-line .price-save{font-size:.95rem; padding:7px 18px}
+
+/* Code-Feld */
+.code-row{display:flex; gap:var(--sp-2); margin:var(--sp-4) 0}
+.code-row input{flex:1; min-width:0; height:46px; border:1px solid var(--cream-4); border-radius:var(--r-form);
+  padding:0 14px; font-family:var(--font-body); font-weight:700; font-size:.95rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--brand); background:var(--cream)}
+.code-row input:focus{outline:2px solid var(--orange-light); outline-offset:1px}
+.code-apply{height:46px; padding:0 18px; border-radius:var(--r-form); border:none; cursor:pointer;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase;
+  background:var(--success-tint); color:var(--success); border:1px solid var(--success-border)}
+.code-hint{font-size:.8rem; color:var(--muted); margin-bottom:var(--sp-2)}
+.code-hint.is-ok{color:var(--success); font-weight:600}
+.code-hint.is-warn{color:var(--sale); font-weight:600}
+
+/* Checkout + Tooltip */
+.checkout-wrap{position:relative; margin-top:var(--sp-4)}
+.demo-tip{position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%) translateY(6px);
+  background:var(--brand); color:var(--cream); font-size:.9rem; font-weight:600; white-space:nowrap;
+  padding:10px 18px; border-radius:100px; opacity:0; pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease; box-shadow:0 10px 26px rgba(24,0,1,.25); z-index:5}
+.demo-tip::after{content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:7px solid transparent; border-top-color:var(--brand)}
+.demo-tip.is-show{opacity:1; transform:translateX(-50%) translateY(0)}
+.trust-bullets{list-style:none; margin:var(--sp-4) 0 0; font-size:.86rem; color:var(--coffee-400)}
+.trust-bullets li{padding:3px 0 3px 24px; position:relative}
+.trust-bullets li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700}
+
+/* ===== Empfehlungen ===== */
+.recos{display:grid; grid-template-columns:1fr; gap:var(--sp-4); margin-top:var(--sp-6)}
+@media(min-width:640px){.recos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.recos{grid-template-columns:repeat(4,1fr)}}
+.reco{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:var(--sp-4);
+  display:flex; flex-direction:column; text-align:center; position:relative;
+  transition:transform .18s ease, box-shadow .18s ease}
+.reco:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(75,51,52,.12)}
+.reco .sale-badge{position:absolute; top:12px; right:12px; font-size:.72rem; padding:4px 10px}
+.reco-media{height:150px; display:flex; align-items:center; justify-content:center; margin-bottom:var(--sp-2)}
+.reco-media img{max-height:100%; object-fit:contain}
+.reco h3{font-size:1.05rem; margin-bottom:2px}
+.reco h3 a{color:var(--brand); text-decoration:none}
+.reco h3 a:hover{color:var(--orange-dark)}
+.reco .reco-sub{font-size:.8rem; color:var(--muted); margin-bottom:var(--sp-2); min-height:2.4em}
+.reco-prices{display:flex; justify-content:center; align-items:baseline; gap:8px; margin-bottom:var(--sp-2)}
+.reco-prices .price-old{font-size:.88rem}
+.reco-prices .now{font-family:var(--font-head); font-weight:700; font-size:1.25rem; color:var(--sale)}
+.reco-add{margin-top:auto; height:44px; border-radius:var(--r); border:1px solid var(--orange-dark);
+  background:transparent; color:var(--orange-dark); font-family:var(--font-body); font-weight:700;
+  font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  transition:background .15s ease, color .15s ease}
+.reco-add:hover{background:var(--orange-dark); color:#fff}
+.reco-add.is-added{background:var(--success-tint); border-color:var(--success-border); color:var(--success)}
+
+/* ===== Testimonial ===== */
+.tcard{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r); padding:26px; position:relative; margin-top:var(--sp-6)}
+.tcard .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px}
+.tcard .who{margin-top:14px; font-weight:600}
+.tcard .tag{display:block; font-size:.76rem; color:var(--muted); font-weight:600; margin-top:3px}
+.tcard h3{font-size:1.1rem; margin-bottom:8px}
+
+/* ===== Fußnote / Markt-Tabelle ===== */
+.market-note{max-width:var(--maxw); margin:0 auto}
+.market-table{width:100%; border-collapse:collapse; font-size:.88rem; margin:var(--sp-4) 0; background:var(--paper);
+  border:1px solid var(--cream-4); border-radius:var(--r); overflow:hidden}
+.market-table th,.market-table td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--cream-4)}
+.market-table th{font-weight:700; background:var(--cream-2); font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--coffee-400)}
+.market-table tr:last-child td{border-bottom:none}
+.market-table td b{color:var(--sale)}
+.fine{font-size:.8rem; color:var(--muted); line-height:1.6}
+
+/* ===== Footer ===== */
+footer{background:var(--cream-3); border-top:1px solid var(--cream-4); padding:var(--sp-8) 0}
+footer .wrap{display:flex; flex-wrap:wrap; gap:var(--sp-4); align-items:center; justify-content:space-between}
+footer .flinks{display:flex; flex-wrap:wrap; gap:var(--sp-4); font-size:.85rem}
+footer .flinks a{color:var(--coffee-400); text-decoration:none}
+footer .flinks a:hover{color:var(--orange-dark)}
+footer .colo{font-size:.8rem; color:var(--muted)}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+  .cart-section{padding-top:var(--sp-8)}
+}
+/* ============================================================
+   KANON: Topbar-Nav (Megamenü) + Footer — Valentinstags Glow Sale
+   Quelle: docs/nav-footer-kanon.md — UNVERÄNDERT übernehmen!
+   ============================================================ */
+
+/* --- Topnav-Basis --- */
+.topnav{display:flex; align-items:center; gap:26px}
+.topnav>a, .topnav .nav-link{font-family:var(--font-body); font-size:.95rem; font-weight:600;
+  color:var(--brand); text-decoration:none; letter-spacing:.02em; text-transform:none}
+.topnav>a:hover, .topnav .nav-link:hover{color:var(--orange-dark)}
+.topnav .cart{position:relative; display:inline-flex; align-items:center; font-size:1.35rem; line-height:1}
+.topnav .cart .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+
+/* --- Megamenü „Unsere Produkte" (reines CSS: :hover + :focus-within, kein JS) --- */
+.nav-item--mega{display:flex; align-items:center; height:56px}
+.nav-caret{font-size:.7em; margin-left:4px; color:var(--muted)}
+.mega{position:absolute; left:0; right:0; top:calc(100% - 1px); z-index:55; background:var(--paper);
+  border-bottom:1px solid var(--cream-4); box-shadow:0 26px 50px rgba(75,51,52,.16);
+  opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s}
+.nav-item--mega:hover .mega, .nav-item--mega:focus-within .mega{
+  opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s}
+.mega-inner{max-width:var(--wide); margin:0 auto; padding:var(--sp-6) 28px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4)}
+.mega-card{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:4px; background:var(--cream-2); border:1px solid var(--cream-4); border-radius:var(--r);
+  padding:var(--sp-4); text-decoration:none;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease}
+.mega-card:hover{transform:translateY(-2px); border-color:var(--orange-light); box-shadow:0 10px 26px rgba(75,51,52,.12)}
+.mega-card img{width:128px; height:128px; object-fit:contain; margin-bottom:6px}
+.mega-name{font-family:var(--font-head); font-weight:600; font-size:.98rem; line-height:1.25; color:var(--brand)}
+.mega-price{font-size:.92rem}
+.mega-price s{color:var(--muted); font-weight:500; margin-right:6px}
+.mega-price b{color:var(--sale); font-weight:700}
+.mega-badge{position:absolute; top:10px; right:10px; background:var(--sale); color:#fff;
+  font-size:.66rem; font-weight:700; letter-spacing:.05em; padding:3px 9px; border-radius:100px}
+.mega-all{grid-column:1/-1; justify-self:center; font-family:var(--font-body); font-weight:700;
+  font-size:.95rem; letter-spacing:.02em; color:var(--orange-dark); text-decoration:none; padding:6px 4px}
+.mega-all:hover{color:var(--orange-darker); text-decoration:underline}
+@media(max-width:900px){ /* mobil: kein Panel — „Unsere Produkte" verlinkt direkt auf plp.html */
+  .mega{display:none}
+  .nav-caret{display:none}
+  .nav-item--mega{height:auto}
+}
+@media(max-width:860px){.topnav .nav-sec{display:none}}
+@media(max-width:540px){.topnav{gap:14px} .topnav>a,.topnav .nav-link{font-size:.85rem}}
+
+/* --- Footer (kanonisch) --- */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-demo{font-size:.8rem; color:var(--gold-light); opacity:.75; margin:var(--sp-4) 0 0}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-legal span{display:block}
+.foot-sale{font-size:.8rem; opacity:.85; margin-top:4px}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+/* Interner Zeitsteuerungs-Balken (Demo): markiert zeitgesteuertes GWP-UI */
+.gwp-timebar{display:flex;align-items:center;gap:10px;background:repeating-linear-gradient(-45deg,var(--cream-3),var(--cream-3) 12px,var(--cream-2) 12px,var(--cream-2) 24px);border:1.5px dashed var(--gold);border-radius:var(--r);padding:9px 14px;margin:0 0 14px;font-size:.8rem;font-weight:600;color:var(--brand);text-align:left}
+.gwp-timebar span:first-child{flex:none}
+/* H1: Boni-Spiegel-Zeile (Summary) — neutral formuliert, Wert steigt zeitgesteuert */
+.boni-line{text-align:center; font-size:.82rem; color:var(--coffee-400); margin:0 0 var(--sp-2)}
+.boni-line b{color:var(--success); font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER (kanonische Topbar — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="topnav" aria-label="Hauptnavigation">
+      <div class="nav-item--mega">
+        <a class="nav-link" href="plp.html">Unsere Produkte<span class="nav-caret" aria-hidden="true"> ▾</span></a>
+        <div class="mega" aria-label="Unsere Produkte — Auswahl">
+          <div class="mega-inner">
+            <a class="mega-card" href="pdp-lemon.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-lemon.jpg" alt="Kollagen Plus Lemon">
+              <span class="mega-name">Kollagen Plus Lemon</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-original.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver – Unser Original">
+              <span class="mega-name">Kollagen Pulver – Unser Original</span>
+              <span class="mega-price"><s>29,99 €</s><b>22,49 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus">
+              <span class="mega-name">Kollagen Plus</span>
+              <span class="mega-price"><s>39,99 €</s><b>29,99 €</b></span>
+            </a>
+            <a class="mega-card" href="pdp-intensiv.html">
+              <span class="mega-badge">−25%</span>
+              <img src="assets/kollagen-intensiv-packshot.jpg" alt="Kollagen Intensiv">
+              <span class="mega-name">Kollagen Intensiv</span>
+              <span class="mega-price"><s>49,99 €</s><b>37,49 €</b></span>
+            </a>
+            <a class="mega-all" href="plp.html">Alle anzeigen →</a>
+          </div>
+        </div>
+      </div>
+      <a href="bundles.html">Spar-Pakete</a>
+      <a class="nav-sec" href="spar-abo.html">Spar-Abo</a>
+      <a class="nav-sec" href="wissenschaft.html">Wissenschaft</a>
+      <a class="nav-sec" href="ueber-uns.html">Über uns</a>
+      <a class="cart" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- 3. CART -->
+<section class="cart-section">
+  <div class="wrap">
+    <div class="cart-head">
+      <span class="kicker">💝 Valentinstag Days · 11.–15. Februar</span>
+      <h1>Dein Warenkorb</h1>
+      <p class="lead" style="margin-top:10px">Mix &amp; Match: 25 % auf alles mit Code LOVE25. Je mehr in deinem Warenkorb, desto mehr Geschenke: ab <strong>150 €</strong> das 225 g Strawberry, ab <strong>199 €</strong> das Intensiv Travelpack, ab <strong>299 €</strong> das Kollagen Intensiv — jeweils gratis.<span class="gwp-gated"> Und ab 69 € legen wir dir die <strong>Valentins-Überraschung gratis</strong> dazu.</span></p>
+    </div>
+
+    <!-- GWP-PROGRESS-TRACKER -->
+    <div class="gwp-timebar gwp-gated"><span>🔒</span><span>Interne Notiz: Die Valentins-Überraschung-Stufe dieses Trackers ist zeitgesteuert — sie wird live erst am 20.–15. Februar gepusht.</span></div>
+    <div class="gwp-card" id="gwpCard">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      <div class="gwp-chips">
+        <span class="gwp-chip" id="chip25"><span class="tick">○</span> Ab 30 € → <strong>25 %</strong>&nbsp;mit Code LOVE25</span>
+        <span class="gwp-chip gwp-gated" id="chipGwp"><span class="tick">○</span> Ab 69 € → <strong>GRATIS Valentins-Überraschung</strong>&nbsp;(Wert · FLAG:ZAHL €)</span>
+        <span class="gwp-chip" id="chipG150"><span class="tick">○</span> Ab 150 € → <strong>GRATIS 225 g Strawberry</strong></span>
+        <span class="gwp-chip" id="chipG199"><span class="tick">○</span> Ab 199 € → <strong>GRATIS Intensiv Travelpack</strong></span>
+        <span class="gwp-chip" id="chipG299"><span class="tick">○</span> Ab 299 € → <strong>GRATIS Kollagen Intensiv</strong></span>
+      </div>
+      <div class="gwp-msg" id="gwpMsg" aria-live="polite"></div>
+      <div class="gwp-track-wrap">
+        <div class="gwp-track">
+          <div class="gwp-fill" id="gwpFill"></div>
+          <div class="gwp-ms" id="ms25" style="left:10.03%">
+            <div class="dot">%</div>
+            <div class="lbl">30 €<small>25 % aktiv</small></div>
+          </div>
+          <div class="gwp-ms gwp-gated" id="msGwp" style="left:26.42%">
+            <div class="dot">🎁</div>
+            <div class="lbl">69 €<small>Valentins-Überraschung gratis</small></div>
+          </div>
+          <div class="gwp-ms" id="ms150" style="left:50.17%">
+            <div class="dot">🍓</div>
+            <div class="lbl">150 €<small>225 g Strawberry gratis</small></div>
+          </div>
+          <div class="gwp-ms" id="ms199" style="left:66.56%">
+            <div class="dot">✈️</div>
+            <div class="lbl">199 €<small>Intensiv Travelpack gratis</small></div>
+          </div>
+          <div class="gwp-ms gwp-ms--end" id="ms299" style="left:100%">
+            <div class="dot">🎁</div>
+            <div class="lbl">299 €<small>Kollagen Intensiv gratis</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="gwp-note gwp-gated">Valentins-Überraschung-Finale: <strong>20.–15. Februar</strong> · Schwelle zählt nach Rabatt · nur solange der Vorrat reicht.</p>
+    </div>
+
+    <div class="cart-grid">
+      <div>
+        <!-- ITEMS -->
+        <div class="cart-items" id="cartItems"></div>
+
+        <!-- TESTIMONIAL (Regel: Einwand als Headline, Fließtext löst auf) -->
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <h3>„Ich dachte, im Alltag brauch ich das nicht."</h3>
+          <p>„Genau andersrum: Nach zwei Wochen Meer, Pool und Zeit war mein Haar <strong>zum ersten Mal nicht strohig</strong> — weil ich mein Kollagen einfach <strong>mit in den Rosenblätter</strong> gepackt habe. Diesen Valentinstag bestelle ich direkt den Vorrat, mit 25 % rechnet sich das sofort."</p>
+          <!-- FLAG: [ECHTE, VERIFIZIERTE STIMME NÖTIG] — Beispiel-Testimonial vor Launch durch echte Kundinnen-Stimme ersetzen -->
+          <div class="who">Sabine K., 52 <span class="tag">Verifizierte Kundin · (Beispiel)</span></div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="summary" id="angebot">
+        <h2>Zusammenfassung</h2>
+
+        <div class="code-row">
+          <input type="text" id="codeInput" value="LOVE25" aria-label="Rabattcode">
+          <button class="code-apply" id="codeApply" type="button">Angewendet ✓</button>
+        </div>
+        <div class="code-hint is-ok" id="codeHint">Code LOVE25 ist aktiv — 25 % auf alles.</div>
+
+        <div class="sumrow"><span class="lab">Zwischensumme</span><span class="val" id="sumSub">0,00 €</span></div>
+        <div class="sumrow sumrow--discount"><span class="lab">Rabatt LOVE25 (−25 %)</span><span class="val" id="sumDiscount">−0,00 €</span></div>
+        <div class="sumrow gwp-gated" id="rowGwp" style="display:none"><span class="lab">Valentins-Überraschung (Geschenk 🎁)</span><span class="val" style="color:var(--success)">GRATIS</span></div>
+        <div id="rowGifts"></div>
+        <div class="sumrow"><span class="lab">Versand</span><span class="val" id="sumShip">Gratis</span></div>
+        <div class="sumrow sumrow--total"><span class="lab">Gesamt</span><span class="val" id="sumTotal">0,00 €</span></div>
+        <p class="tax-note">inkl. 7 % MwSt. · Gratis Versand ab 29 €</p>
+
+        <div class="save-line"><span class="price-save" id="saveLine">Du sparst 0,00 €</span></div>
+        <!-- H1: Boni-Spiegel-Zeile — nennt die Überraschung nicht (Überraschungs-Disziplin); Wert-Logik siehe render() -->
+        <p class="boni-line" id="boniLine" hidden>inkl. Boni im Wert von <b id="boniVal">0,00 €</b></p>
+
+        <div class="checkout-wrap">
+          <div class="demo-tip" id="demoTip" role="status">Demo endet hier 😉</div>
+          <button class="btn btn-lg btn-block" id="checkoutBtn" type="button">Zur Kasse</button>
+        </div>
+        <p class="cta-sub center">Nur bis 15. Februar, 23:59 Uhr — dann ist der Deal vorbei.</p>
+
+        <ul class="trust-bullets">
+          <li><strong>60 Tage Geld-zurück-Garantie</strong> — entweder du spürst deinen Glow, oder du bekommst dein Geld zurück.</li>
+          <li class="gwp-gated">Die Valentins-Überraschung behältst du in jedem Fall.
+          <!-- FLAG:LEGAL — prüfen, ob die GWP bei Retoure einbehalten werden darf; Aussage nur nach Freigabe live nehmen --></li>
+          <li>Gratis Rücksendung · schneller Kundenservice</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- EMPFEHLUNGEN -->
+    <div style="margin-top:var(--sp-12)">
+      <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">Mehr Valentinstag-Glow in deine Bestellung</h2>
+      <p class="muted" style="margin-bottom:0">Zeit, Stress, Schlafmangel: Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort — gerade jetzt lohnt sich der Vorrat.
+      <!-- FLAG:STUDIE — Zeit/Kollagen-Abbau: Studie beschaffen + Claim-konforme Formulierung freigeben (Kern-Hook, siehe Brief §6) --></p>
+      <div class="recos" id="recoGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKT-FUSSNOTE -->
+<section class="bg-cream2" style="padding-top:var(--sp-12); padding-bottom:var(--sp-12)">
+  <div class="market-note">
+    <div class="gwp-timebar gwp-gated"><span>🔒</span><span>Interne Notiz: Die Überraschungs-Schwellen-Tabelle ist zeitgesteuert — sie wird live erst im Finale (20.–15. Februar) gezeigt.</span></div>
+    <h3 class="gwp-gated">Gratis Valentins-Überraschung: Schwellen je Markt</h3>
+    <p class="fine gwp-gated" style="margin-bottom:0">Die Valentins-Überraschung (Wert · FLAG:ZAHL €) wird vom 20.–15. Februar automatisch in deinen Warenkorb gelegt, sobald dein Bestellwert <strong>nach Rabatt</strong> die Schwelle deines Shops erreicht:</p>
+    <table class="market-table gwp-gated">
+      <thead><tr><th>Markt</th><th>Schwelle (nach Rabatt)</th></tr></thead>
+      <tbody>
+        <tr><td>🇩🇪 Deutschland</td><td><b>69 €</b></td></tr>
+        <tr><td>🇫🇷 Frankreich</td><td><b>69 €</b></td></tr>
+        <tr><td>🇳🇱 Niederlande</td><td><b>64 €</b></td></tr>
+        <tr><td>🇮🇹 Italien</td><td><b>59 €</b></td></tr>
+      </tbody>
+    </table>
+    <p class="fine">LOVE25 gilt auf alles — <strong>ausgenommen Abos/Subscriptions</strong> (deine Abo-Preise sind dauerhaft vergünstigt), die <strong>3er/6er-Staffelpakete</strong> (dort bekommst du −30 % bzw. −35 % — mehr Rabatt, als der Code geben würde) und das <strong>Geschenk-Set „Für sie"</strong> (dort stecken die 25 % schon im Preis: 119,97 € → 89,98 €). Kein Code-Stacking: LOVE25 ist nicht mit anderen Codes kombinierbar. Mindestbestellwert 30 €.<span class="gwp-gated"> Valentins-Überraschung nur solange der Vorrat reicht.</span></p>
+  </div>
+</section>
+
+<!-- FOOTER (kanonisch — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<footer>
+  <div class="nl-block">
+    <h2>Werde Teil der Glow Community!</h2>
+    <p>Melde dich jetzt für unseren Newsletter an und wir schenken dir einen Rabatt auf deine erste Bestellung.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn" type="button">Anmelden</button>
+    </div>
+    <p class="nl-demo">Demo — die Newsletter-Anmeldung ist in dieser Vorschau ohne Funktion.</p>
+  </div>
+  <div class="wrap">
+    <!-- Abweichung vom Live-Shop: Spalten-Überschriften nur im Demo (Original ohne Überschriften) -->
+    <div class="foot-cols">
+      <div>
+        <b>Shop &amp; Marke</b>
+        <a href="plp.html">Unsere Produkte</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Original Stores</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Magazin</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Stiftung</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Karriere</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Mein Konto</a>
+      </div>
+      <div>
+        <b>Service</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Häufige Fragen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">60 Tage Garantie</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Versandarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Zahlungsarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Kontakt</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Für Geschäftskunden</a>
+        <a href="wissenschaft.html">Wissenschaft</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Händlersuche</a>
+        <a href="influencer-plp.html">Influencer &amp; Kooperationen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Presse</a>
+      </div>
+      <div>
+        <b>Rechtliches</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Datenschutz</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Widerrufsrecht</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">AGB</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Abo-AGBs</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Impressum</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag hier kündigen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag widerrufen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <span>© 2020 – 2026 www.glow25.de</span>
+        <span class="foot-sale">💝 Valentinstag Days: 25 % auf alles mit Code LOVE25 · 11.–15. Februar 2027 — Demo der Summer-Glow-Kampagne</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" title="Außerhalb des Demo-Scopes">Facebook</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Instagram</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- HUB-CHIP -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- 5. STICKY-CTA (mobil) -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Zur Kasse</a>
+</div>
+
+<!-- 6. SCRIPTS -->
+<script>
+/* ===== Countdown (FIXE Deadline: Kampagnenende 15.2.2026, 23:59:59 MESZ) ===== */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ===== Sticky-CTA (mobil, ab erstem Angebots-Kontakt) ===== */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+
+/* ===== Warenkorb-Logik (alle Beträge in Cent) ===== */
+(function(){
+  var MOV=3000;          /* Mindestbestellwert 30 € (Bestellwert vor Rabatt) */
+  var GWP_DE=6900;       /* Überraschungs-Schwelle DE: 69 € NACH Rabatt */
+  var GWP_VALUE=1499;    /* Wert Valentins-Überraschung */
+  /* Nicht-gated Geschenk-Staffel — Schwellen NACH Rabatt (gleicher Bezug wie GWP_DE),
+     gelten die GANZE Sale-Woche (keine gwp-gated-Klasse, kein Finale-Zwang). */
+  var GIFT_MAX=29900;    /* höchste Stufe (299 €) = Skalenende der Progress-Leiste */
+  var GIFTS=[
+    /* FLAG:ZAHL/ASSET — Wert (val) + SKU/Asset der 225-g-Strawberry bestätigen */
+    {thr:15000, val:3999, dot:'🍓', name:'225 g Kollagen Plus Typ Strawberry', img:'assets/kollagen-plus-strawberry.jpg', ms:'ms150', chip:'chipG150'},
+    /* FLAG:ASSET — Travelpack-SKU + Wert bestätigen (Platzhalter-Wert 29,99 €) */
+    {thr:19900, val:2999, dot:'✈️', name:'Kollagen Intensiv Travelpack', img:'assets/kollagen-intensiv-packshot.jpg', ms:'ms199', chip:'chipG199'},
+    /* FLAG:ASSET — Wert Kollagen Intensiv bestätigen (aus Katalog: 49,99 €) */
+    {thr:29900, val:4999, dot:'🎁', name:'Kollagen Intensiv', img:'assets/kollagen-intensiv-packshot.jpg', ms:'ms299', chip:'chipG299'}
+  ];
+  var GWP_DEMO=true;     /* MUSS dem GWP_DEMO im GWP-Zeitsteuerungs-Script unten entsprechen — live beide auf false setzen */
+  function gwpPhaseAktiv(){ /* GWP-Finale 20.–15.2. — im Demo-Modus immer Finale-Ansicht */
+    if(GWP_DEMO) return true;
+    var n=new Date();
+    return n>=new Date('2027-02-14T00:00:00+01:00') && n<=new Date('2027-02-15T23:59:59+01:00');
+  }
+
+  /* Katalog (Preise aus docs/site-map.md — Single Source of Truth für Valentinstags Glow Sale) */
+  var CATALOG={
+    /* Einzel-Produkte (Code −25 %) */
+    kint:       {name:'Kollagen Intensiv', sub:'Der Hero: hochkonzentriert, Vitamin C · Biotin · Hyaluron', price:4999, sale:3749, img:'assets/kollagen-intensiv-packshot.jpg', pdp:'pdp-intensiv.html', reco:true},
+    kplus:      {name:'Kollagen Plus', sub:'Mit Vitamin C, Zink & Biotin', price:3999, sale:2999, img:'assets/kollagen-plus-freigestellt.png', pdp:'pdp.html', reco:true},
+    original:   {name:'Kollagen Pulver — Das Original', sub:'Deutschlands Nr. 1 mit Vitamin C', price:2999, sale:2249, img:'assets/kollagen-original-freigestellt.png', pdp:'pdp-original.html', reco:true},
+    augenpads:  {name:'Collagen Booster Augenpads', sub:'Der Frischekick für müde Augen', price:3499, sale:2624, img:'assets/collagen-augenpads.jpg', pdp:'pdp-augenpads.html', reco:true},
+
+    /* Staffelpakete: FESTPREIS bereits eingepreist (3er −30 %, 6er −35 %) — vom Code ausgenommen,
+       zählen aber zu MOV und GWP-Schwelle; anchor = Normalpreis-Summe für Streichpreis & Ersparnis */
+    kint3:      {name:'Kollagen Intensiv — 3er', sub:'−30 % schon im Preis — vom Code ausgenommen', price:10498, sale:10498, anchor:14997, units:3, fixed:true, img:'assets/kollagen-intensiv-packshot.jpg', pdp:'pdp-intensiv.html', reco:false},
+    kint6:      {name:'Kollagen Intensiv — 6er', sub:'−35 % schon im Preis — vom Code ausgenommen', price:19496, sale:19496, anchor:29994, units:6, fixed:true, img:'assets/kollagen-intensiv-packshot.jpg', pdp:'pdp-intensiv.html', reco:false},
+    kplus3:     {name:'Kollagen Plus — 3er', sub:'−30 % schon im Preis — vom Code ausgenommen', price:8398, sale:8398, anchor:11997, units:3, fixed:true, img:'assets/kollagen-plus-freigestellt.png', pdp:'pdp.html', reco:false},
+    kplus6:     {name:'Kollagen Plus — 6er', sub:'−35 % schon im Preis — vom Code ausgenommen', price:15596, sale:15596, anchor:23994, units:6, fixed:true, img:'assets/kollagen-plus-freigestellt.png', pdp:'pdp.html', reco:false},
+    original3:  {name:'Das Original — 3er', sub:'−30 % schon im Preis — vom Code ausgenommen', price:6298, sale:6298, anchor:8997, units:3, fixed:true, img:'assets/kollagen-original-freigestellt.png', pdp:'pdp-original.html', reco:false},
+    original6:  {name:'Das Original — 6er', sub:'−35 % schon im Preis — vom Code ausgenommen', price:11696, sale:11696, anchor:17994, units:6, fixed:true, img:'assets/kollagen-original-freigestellt.png', pdp:'pdp-original.html', reco:false},
+    augenpads3: {name:'Augenpads — 3er', sub:'−30 % schon im Preis — vom Code ausgenommen', price:7348, sale:7348, anchor:10497, units:3, fixed:true, img:'assets/collagen-augenpads.jpg', pdp:'pdp-augenpads.html', reco:false},
+    augenpads6: {name:'Augenpads — 6er', sub:'−35 % schon im Preis — vom Code ausgenommen', price:13646, sale:13646, anchor:20994, units:6, fixed:true, img:'assets/collagen-augenpads.jpg', pdp:'pdp-augenpads.html', reco:false},
+
+    /* Bundles (Festpreis · 25 % schon fertig gerechnet · vom Code ausgenommen · zählen zu MOV & GWP) */
+    bundleSie:  {name:'Geschenk-Set „Für sie"',  sub:'Kollagen Plus + Augenpads · Hero-Bundle · schon fertig gerechnet', price:5624, sale:5624, anchor:7498, fixed:true, img:'assets/geschenk-set-fuer-sie.jpg', pdp:'bundles.html#fuer-sie', reco:false},
+    bundleDich: {name:'Geschenk-Set „Für dich"', sub:'Kollagen Original + Augenpads · schon fertig gerechnet',       price:4874, sale:4874, anchor:6498, fixed:true, img:'assets/geschenk-set-fuer-dich.jpg', pdp:'bundles.html#fuer-dich', reco:false}
+  };
+
+  /* State: vorbefüllt mit 1× Kollagen Plus — bzw. Übernahme aus love_cart (Add-to-Cart-Drawer der LP) */
+  var cart={kplus:1};
+  var order=['kplus'];
+  var syncSg=false;
+  try{
+    var sg=JSON.parse(localStorage.getItem('love_cart')||'null');
+    if(Array.isArray(sg)){
+      var sgCart={}, sgOrder=[];
+      sg.forEach(function(it){
+        if(!it || !CATALOG[it.id]) return;
+        var q=Math.min(99, parseInt(it.qty,10)||0);
+        if(q<1) return;
+        if(sgCart[it.id]){ sgCart[it.id]+=q; } else { sgCart[it.id]=q; sgOrder.push(it.id); }
+      });
+      cart=sgCart; order=sgOrder; syncSg=true;
+    }
+  }catch(e){ /* Fallback: Vorbefüllung */ }
+  var prevGwp=false;
+  var prevGiftCount=0;
+  var firstRender=true;
+
+  var $items=document.getElementById('cartItems');
+  var $recoGrid=document.getElementById('recoGrid');
+
+  function fmt(c){ return (c/100).toFixed(2).replace('.',',')+' €'; }
+
+  function totals(){
+    var reg=0, sale=0, fixedSave=0;
+    order.forEach(function(id){
+      var p=CATALOG[id];
+      reg+=p.price*cart[id]; sale+=p.sale*cart[id];
+      if(p.fixed && p.anchor){ fixedSave+=(p.anchor-p.price)*cart[id]; } /* eingepreiste Staffel-/Bundle-Ersparnis */
+    });
+    var active=reg>=MOV && reg>0;             /* Code ab MOV 30 € (vor Rabatt) */
+    var after=active? sale : reg;             /* Bestellwert nach Rabatt */
+    var gwpBase=active && after>=GWP_DE;      /* Schwelle erreicht (phasenunabhängig) */
+    var gwp=gwpBase && gwpPhaseAktiv();       /* Überraschungs-Disziplin: GWP-UI nur im Finale (20.–15.2.) */
+    /* Nicht-gated Geschenk-Staffel: jede erreichte Schwelle (nach Rabatt) schaltet ihr Geschenk frei */
+    var gifts=[], giftVal=0;
+    for(var gi=0; gi<GIFTS.length; gi++){ if(active && after>=GIFTS[gi].thr){ gifts.push(GIFTS[gi]); giftVal+=GIFTS[gi].val; } }
+    return {reg:reg, sale:sale, active:active, after:after, gwp:gwp, gwpBase:gwpBase, fixedSave:fixedSave,
+            gifts:gifts, giftVal:giftVal,
+            discount:active? (reg-sale):0, count:order.reduce(function(a,id){return a+cart[id];},0)};
+  }
+
+  /* ---- Items rendern ---- */
+  function itemRow(id,t){
+    var p=CATALOG[id], q=cart[id];
+    var priceHtml=p.fixed
+      ? '<span class="price-old">'+fmt(p.anchor)+'</span> <span class="citem-price">'+fmt(p.sale)+'</span>'
+      : (t.active
+        ? '<span class="price-old">'+fmt(p.price)+'</span> <span class="citem-price">'+fmt(p.sale)+'</span>'
+        : '<span class="citem-price is-regular">'+fmt(p.price)+'</span>');
+    var line=t.active? p.sale*q : p.price*q;
+    return '<div class="citem" data-id="'+id+'">'
+      +'<div class="citem-media"><img src="'+p.img+'" alt="'+p.name+'"></div>'
+      +'<div class="citem-info">'
+        +'<div class="citem-title">'+p.name+'</div>'
+        +'<div class="citem-sub">'+p.sub+'</div>'
+        +'<div class="citem-priceline">'+priceHtml+'</div>'
+      +'</div>'
+      +'<div class="citem-controls">'
+        +'<div class="qty" aria-label="Menge '+p.name+'">'
+          +'<button type="button" data-action="dec" data-id="'+id+'" aria-label="Menge verringern">−</button>'
+          +'<span class="q">'+q+'</span>'
+          +'<button type="button" data-action="inc" data-id="'+id+'" aria-label="Menge erhöhen">+</button>'
+        +'</div>'
+        +'<span class="citem-linetotal">'+fmt(line)+'</span>'
+        +'<button type="button" class="citem-remove" data-action="remove" data-id="'+id+'">Entfernen</button>'
+      +'</div>'
+    +'</div>';
+  }
+
+  function gwpRow(){
+    return '<div class="citem citem--gwp" id="gwpRow">'
+      +'<div class="citem-media"><img src="assets/valentins-ueberraschung.png" alt="Gratis Valentins-Überraschung"></div>'
+      +'<div class="citem-info">'
+        +'<span class="gift-badge">🎁 Geschenk</span>'
+        +'<div class="citem-title">Valentins-Überraschung</div>'
+        +'<div class="citem-sub">Wohin dich die Liebe auch bringt, dein Glow reist mit.</div>'
+        +'<div class="citem-priceline"><span class="price-old"><!-- FLAG:ZAHL Rafael --></span> <span class="citem-price">0,00 €</span></div>'
+      +'</div>'
+      +'<div class="citem-controls"><span class="citem-linetotal" style="color:var(--success)">GRATIS</span>'
+      +'<span style="font-size:.76rem;color:var(--muted)">automatisch dazugelegt</span></div>'
+    +'</div>';
+  }
+
+  /* Generische Geschenk-Zeile für die nicht-gated Staffel (150/199/299 €) */
+  function giftRow(g){
+    return '<div class="citem citem--gwp">'
+      +'<div class="citem-media"><img src="'+g.img+'" alt="'+g.name+'"></div>'
+      +'<div class="citem-info">'
+        +'<span class="gift-badge">🎁 Geschenk</span>'
+        +'<div class="citem-title">'+g.name+'</div>'
+        +'<div class="citem-sub">Ab '+fmt(g.thr)+' automatisch dazugelegt.</div>'
+        +'<div class="citem-priceline"><span class="price-old">'+fmt(g.val)+'</span> <span class="citem-price">0,00 €</span></div>'
+      +'</div>'
+      +'<div class="citem-controls"><span class="citem-linetotal" style="color:var(--success)">GRATIS</span>'
+      +'<span style="font-size:.76rem;color:var(--muted)">🎁 GRATIS (Wert '+fmt(g.val)+')</span></div>'
+    +'</div>';
+  }
+
+  function render(){
+    var t=totals();
+
+    /* Items */
+    if(order.length===0){
+      $items.innerHTML='<div class="cart-empty"><h3>Dein Warenkorb ist leer</h3>'
+        +'<p>Hol dir deinen Valentinstags Glow zurück — 25 % auf alles, nur bis 15. Februar.</p>'
+        +'<a class="btn" href="plp.html">Zur Summer-Glow-Collection</a></div>';
+    } else {
+      var html='';
+      order.forEach(function(id){ html+=itemRow(id,t); });
+      if(t.gwp) html+=gwpRow();
+      t.gifts.forEach(function(g){ html+=giftRow(g); });
+      $items.innerHTML=html;
+    }
+
+    /* Header-Count (inkl. freigeschalteter Geschenke) */
+    document.querySelector('.topnav .cart .cart-count').textContent=t.count+(t.gwp?1:0)+t.gifts.length;
+
+    /* Progress — Skala IMMER 0–299 € nach Rabatt (höchste Geschenk-Stufe). Positionen der
+       Meilensteine = Schwelle/299. Die Überraschungs-Stufe (69 €, .gwp-gated) ist live in Phase 1 aus
+       dem DOM entfernt → Null-Guards; ihre Lücke bleibt ohne Auswirkung auf die anderen. */
+    var phase=gwpPhaseAktiv();
+    var pct=Math.min(100, t.after/GIFT_MAX*100);
+    document.getElementById('gwpFill').style.width=pct+'%';
+    var $ms25=document.getElementById('ms25');
+    $ms25.classList.toggle('is-hit', t.active);
+    $ms25.querySelector('.dot').textContent=t.active?'✓':'%';
+    var $msGwp=document.getElementById('msGwp');
+    if($msGwp){ $msGwp.classList.toggle('is-hit', t.gwp); $msGwp.querySelector('.dot').textContent=t.gwp?'✓':'🎁'; }
+    setChip('chip25', t.active); setChip('chipGwp', t.gwp);
+    /* nicht-gated Geschenk-Stufen (150/199/299) */
+    GIFTS.forEach(function(g){
+      var hit=t.active && t.after>=g.thr;
+      var msEl=document.getElementById(g.ms);
+      if(msEl){ msEl.classList.toggle('is-hit',hit); msEl.querySelector('.dot').textContent=hit?'✓':g.dot; }
+      setChip(g.chip, hit);
+    });
+
+    var $msg=document.getElementById('gwpMsg');
+    if(order.length===0){
+      $msg.innerHTML='Leg los — ab 30 € gehören dir <strong>25 %</strong> mit Code LOVE25.';
+    } else if(!t.active){
+      $msg.innerHTML='Nur noch <span class="sum">'+fmt(MOV-t.reg)+'</span> bis <strong>25 % Rabatt</strong> mit Code LOVE25.';
+    } else {
+      /* Nächste erreichbare Stufe suchen. Überraschung (69 €) nur im Finale mitzählen (Überraschungs-Disziplin). */
+      var tiers=[];
+      if(phase) tiers.push({thr:GWP_DE, label:"deiner <strong>gratis Valentins-Überraschung</strong> 🎁 (Wert FLAG:ZAHL €)"});
+      GIFTS.forEach(function(g){ tiers.push({thr:g.thr, label:'deinem <strong>gratis '+g.name+'</strong> (Wert '+fmt(g.val)+')'}); });
+      tiers.sort(function(a,b){return a.thr-b.thr;});
+      var next=null;
+      for(var ti=0; ti<tiers.length; ti++){ if(t.after<tiers[ti].thr){ next=tiers[ti]; break; } }
+      if(next){
+        $msg.innerHTML='Nur noch <span class="sum">'+fmt(next.thr-t.after)+'</span> bis zu '+next.label+'.';
+      } else {
+        $msg.innerHTML='🎉 Maximaler Glow — <strong>alle Geschenke freigeschaltet!</strong> <em>Wohin dich die Liebe auch bringt, dein Glow reist mit.</em>';
+      }
+    }
+
+    /* Summary */
+    document.getElementById('sumSub').textContent=fmt(t.reg);
+    document.getElementById('sumDiscount').textContent='−'+fmt(t.discount);
+    var $rowGwp=document.getElementById('rowGwp');
+    if($rowGwp) $rowGwp.style.display=t.gwp?'flex':'none';
+    /* Gratis-Zeilen der freigeschalteten (nicht-gated) Geschenke in der Zusammenfassung */
+    var $rowGifts=document.getElementById('rowGifts');
+    if($rowGifts){
+      var gh='';
+      t.gifts.forEach(function(g){
+        gh+='<div class="sumrow"><span class="lab">'+g.name+' (Geschenk 🎁)</span><span class="val" style="color:var(--success)">GRATIS</span></div>';
+      });
+      $rowGifts.innerHTML=gh;
+    }
+    var total=t.after;
+    document.getElementById('sumTotal').textContent=fmt(total);
+    document.getElementById('sumShip').textContent= total>=2900 ? 'Gratis' : (order.length? 'wird im Checkout berechnet' : '—');
+    /* Code-Rabatt + eingepreiste Staffel-/Bundle-Ersparnis + Werte der freigeschalteten NICHT-gated Geschenke
+       + Überraschungs-Wert (nur im Finale, wie bisher) */
+    var saved=t.discount+t.fixedSave+t.giftVal+(t.gwp?GWP_VALUE:0);
+    document.getElementById('saveLine').textContent='Du sparst heute '+fmt(saved);
+
+    /* H1: Boni-Spiegel-Zeile — Eiskalt-Rezepte-PDF 9,90 € (alle Bestellungen)
+       + Summer-Glow-Guide 19,90 € (ab 3 Packungen) + zeitgesteuert das GWP (<!-- FLAG:ZAHL Rafael --> €, nur im Finale & ab Schwelle).
+       Fast-Action-Probierpaket bewusst NICHT eingerechnet (Kontingent „erste 1.000" nicht simulierbar). */
+    var packs=0;
+    order.forEach(function(id){ packs+=(CATALOG[id].units||1)*cart[id]; });
+    var boni=0;
+    if(order.length>0){ boni+=990; if(packs>=3) boni+=1990; if(t.gwp && gwpPhaseAktiv()) boni+=1499; boni+=t.giftVal; }
+    var $bl=document.getElementById('boniLine'), $bv=document.getElementById('boniVal');
+    if($bl&&$bv){ $bl.hidden=boni<=0; $bv.textContent=fmt(boni); }
+
+    /* Code-Hint */
+    var $hint=document.getElementById('codeHint');
+    if(order.length===0){ $hint.className='code-hint'; $hint.textContent='Code LOVE25 wartet auf deinen Warenkorb.'; }
+    else if(!t.active){ $hint.className='code-hint is-warn'; $hint.textContent='Mindestbestellwert 30 € — noch '+fmt(MOV-t.reg)+' bis der Code greift.'; }
+    else { $hint.className='code-hint is-ok'; $hint.textContent='Code LOVE25 ist aktiv — 25 % auf alles.'; }
+
+    /* Checkout-Button */
+    document.getElementById('checkoutBtn').disabled=order.length===0;
+    document.getElementById('checkoutBtn').style.opacity=order.length===0?'.5':'1';
+
+    /* Recos aktualisieren */
+    renderRecos();
+
+    /* love_cart zurückschreiben (Sync mit dem LP-Drawer) — nur wenn der Korb daraus übernommen wurde */
+    if(syncSg){
+      try{ localStorage.setItem('love_cart', JSON.stringify(order.map(function(id){ return {id:id, qty:cart[id]}; }))); }catch(e){}
+    }
+
+    /* Unlock-Feier — Überraschung ODER neu freigeschaltetes Geschenk */
+    if(((t.gwp && !prevGwp) || t.gifts.length>prevGiftCount) && !firstRender) celebrate();
+    prevGwp=t.gwp;
+    prevGiftCount=t.gifts.length;
+    firstRender=false;
+  }
+
+  function setChip(id,hit){
+    var el=document.getElementById(id);
+    if(!el) return; /* .gwp-gated Chips sind live in Phase 1 entfernt */
+    el.classList.toggle('is-hit',hit);
+    el.querySelector('.tick').textContent=hit?'✓':'○';
+  }
+
+  /* ---- Konfetti (dezent, ohne Alert) ---- */
+  function celebrate(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var layer=document.getElementById('confettiLayer');
+    var colors=['#b04658','#c9b389','#BE6330','#21a050','#ebd8b2'];
+    for(var i=0;i<26;i++){
+      var c=document.createElement('div');
+      c.className='confetti';
+      c.style.left=(Math.random()*100)+'%';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDelay=(Math.random()*0.35)+'s';
+      c.style.transform='rotate('+(Math.random()*360)+'deg)';
+      layer.appendChild(c);
+    }
+    setTimeout(function(){ layer.innerHTML=''; },2200);
+    var card=document.getElementById('gwpCard');
+    card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  /* ---- Empfehlungen ---- */
+  function renderRecos(){
+    var html='';
+    Object.keys(CATALOG).forEach(function(id){
+      var p=CATALOG[id];
+      if(!p.reco) return;
+      var inCart=!!cart[id];
+      html+='<div class="reco">'
+        +'<span class="sale-badge">−25 %</span>'
+        +'<div class="reco-media"><a href="'+p.pdp+'"><img src="'+p.img+'" alt="'+p.name+'"></a></div>'
+        +'<h3><a href="'+p.pdp+'">'+p.name+'</a></h3>'
+        +'<div class="reco-sub">'+p.sub+'</div>'
+        +'<div class="reco-prices"><span class="price-old">'+fmt(p.price)+'</span><span class="now">'+fmt(p.sale)+'</span></div>'
+        +'<button type="button" class="reco-add'+(inCart?' is-added':'')+'" data-action="add" data-id="'+id+'">'
+          +(inCart? '✓ Im Warenkorb — noch eins?' : '+ In den Warenkorb')
+        +'</button>'
+      +'</div>';
+    });
+    $recoGrid.innerHTML=html;
+  }
+
+  /* ---- Aktionen (Event-Delegation) ---- */
+  function addItem(id){
+    if(cart[id]){ cart[id]++; }
+    else { cart[id]=1; order.push(id); }
+    render();
+  }
+  function decItem(id){
+    if(!cart[id]) return;
+    cart[id]--;
+    if(cart[id]<=0) removeItem(id); else render();
+  }
+  function removeItem(id){
+    delete cart[id];
+    order=order.filter(function(x){return x!==id;});
+    render();
+  }
+
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-action]');
+    if(!btn) return;
+    var id=btn.getAttribute('data-id');
+    var act=btn.getAttribute('data-action');
+    if(act==='inc'||act==='add') addItem(id);
+    else if(act==='dec') decItem(id);
+    else if(act==='remove') removeItem(id);
+  });
+
+  /* ---- Code-Feld ---- */
+  document.getElementById('codeApply').addEventListener('click',function(){
+    var $in=document.getElementById('codeInput');
+    var $hint=document.getElementById('codeHint');
+    if($in.value.trim().toUpperCase()!=='LOVE25'){
+      $in.value='LOVE25';
+      $hint.className='code-hint is-warn';
+      $hint.textContent='Kein Code-Stacking — LOVE25 ist bereits dein bester Deal (25 % auf alles).';
+      setTimeout(render,2600);
+    } else { render(); }
+  });
+
+  /* ---- Checkout-Tooltip (kein window.alert!) ---- */
+  var tipTimer=null;
+  document.getElementById('checkoutBtn').addEventListener('click',function(){
+    var tip=document.getElementById('demoTip');
+    tip.classList.add('is-show');
+    clearTimeout(tipTimer);
+    tipTimer=setTimeout(function(){ tip.classList.remove('is-show'); },2600);
+  });
+
+  render();
+})();
+
+/* GWP-Zeitsteuerung — Überraschungs-Inhalte (.gwp-gated) erscheinen live erst im Finale (20.–15.2.).
+   GWP_DEMO=true: Demo-Modus — alles sichtbar. Live auf false setzen. (Muster aus pdp.html) */
+(function(){
+  var GWP_DEMO = true;
+  var gated = document.querySelectorAll('.gwp-gated');
+  function imFinale(){
+    var n = new Date();
+    return n >= new Date('2027-02-14T00:00:00+01:00') && n <= new Date('2027-02-15T23:59:59+01:00');
+  }
+  if (!GWP_DEMO) {
+    document.querySelectorAll('.gwp-timebar').forEach(function(el){ el.remove(); }); /* interne Balken nie live zeigen */
+    if (!imFinale()) {
+      gated.forEach(function(el){ el.remove(); });
+    }
+    return;
+  }
+})();
+</script>
+
+</body>
+</html>

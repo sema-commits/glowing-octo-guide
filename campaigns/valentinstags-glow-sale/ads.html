@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paid Branded Ads — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Header ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{font-size:.95rem; font-weight:600; color:var(--brand); text-decoration:none; letter-spacing:.02em}
+.nav a:hover{color:var(--orange-dark)}
+.nav .nav-sale{color:var(--sale); font-weight:700}
+.topbar-right{display:flex; align-items:center; gap:18px}
+.cart-link{position:relative; display:inline-flex; align-items:center; color:var(--brand); text-decoration:none; font-size:1.35rem; line-height:1}
+.cart-link .cart-count{position:absolute; top:-7px; right:-11px; background:var(--sale); color:#fff;
+  font-size:.62rem; font-weight:700; min-width:17px; height:17px; border-radius:100px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px}
+@media(max-width:860px){.nav .nav-sec{display:none}}
+@media(max-width:540px){.nav{gap:14px} .nav a:not(.nav-sale){display:none}}
+
+/* ===== Summer-Verläufe ===== */
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Liebesbriefe & Stempel ===== */
+.postcard{background:#fff; padding:12px 12px 44px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(75,51,52,.18), 0 2px 6px rgba(75,51,52,.1); display:inline-block}
+.postcard img{display:block; width:100%; border-radius:2px}
+.postcard .pc-cap{font-family:var(--font-body); font-style:italic; font-size:.9rem;
+  color:var(--coffee-400); text-align:center; margin-top:12px}
+.postcard.pc-l{transform:rotate(-2deg)}
+.postcard.pc-r{transform:rotate(2deg)}
+.postcard:hover{transform:rotate(0) scale(1.02); transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.postcard:hover{transform:none}}
+
+.badge-25{width:96px; height:96px; border-radius:50%; background:var(--sale); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  font-family:var(--font-head); transform:rotate(-8deg);
+  box-shadow:0 8px 22px rgba(176,70,88,.3); border:2px dashed rgba(255,255,255,.55); outline:5px solid var(--sale); outline-offset:-1px}
+.badge-25 b{font-weight:700; font-size:1.7rem}
+.badge-25 span{font-size:.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-top:3px}
+.badge-25--sm{width:64px; height:64px} .badge-25--sm b{font-size:1.15rem} .badge-25--sm span{font-size:.5rem}
+
+/* ===== Sale-Badge ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+
+/* ===================================================================
+   ASSET-SPEZIFISCH: Ad-Bibliothek-Layout
+   =================================================================== */
+
+/* Hero */
+.ads-hero{display:grid; grid-template-columns:1.15fr .85fr; gap:var(--sp-12); align-items:center}
+.ads-hero-visual{position:relative; display:flex; justify-content:center; align-items:center; min-height:320px}
+.ads-hero-visual .postcard{max-width:300px}
+.ads-hero-visual .badge-25{position:absolute; top:-6px; right:6%; z-index:2}
+@media(max-width:900px){.ads-hero{grid-template-columns:1fr} .ads-hero-visual{min-height:0; margin-top:var(--sp-6)}}
+
+/* Sprungnavigation */
+.jumpnav{display:flex; flex-wrap:wrap; gap:10px; margin-top:var(--sp-6)}
+.jumpnav a{display:inline-flex; align-items:center; gap:7px; background:var(--paper); border:1px solid var(--cream-4);
+  color:var(--brand); text-decoration:none; font-weight:600; font-size:.88rem; padding:8px 16px; border-radius:100px}
+.jumpnav a:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+
+/* Angle-Karte (Meta) */
+.angle{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; overflow:hidden; margin-bottom:var(--sp-8)}
+.angle-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:22px 28px;
+  background:var(--cream-2); border-bottom:1px solid var(--cream-4)}
+.angle-num{width:44px; height:44px; flex:none; border-radius:50%; background:var(--brand); color:var(--cream);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:700; font-size:1.15rem}
+.angle-head h3{margin-bottom:0}
+.angle-head .meta-line{width:100%; font-size:.85rem; color:var(--muted); font-weight:500}
+.angle-body{display:grid; grid-template-columns:1.25fr .75fr; gap:var(--sp-8); padding:var(--sp-8) 28px}
+.angle-body.img-left{grid-template-columns:.75fr 1.25fr}
+.angle-body.img-left .angle-copy{order:2}
+.angle-body.img-left .angle-visual{order:1}
+@media(max-width:900px){.angle-body,.angle-body.img-left{grid-template-columns:1fr}
+  .angle-body.img-left .angle-copy{order:1} .angle-body.img-left .angle-visual{order:2}}
+
+/* Copy-Blöcke innerhalb der Angles */
+.copyblock{background:var(--cream-2); border:1px solid var(--cream-4); border-radius:var(--r-form);
+  padding:18px 20px; margin-bottom:var(--sp-4); position:relative}
+.copyblock .cb-label{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:10px}
+.copyblock p:last-child{margin-bottom:0}
+.copyblock .copybtn{background:var(--paper); border:1px solid var(--cream-4); border-radius:100px;
+  font-family:var(--font-body); font-size:.72rem; font-weight:700; letter-spacing:.04em; color:var(--coffee-400);
+  padding:3px 12px; cursor:pointer}
+.copyblock .copybtn:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+.copyblock ul{list-style:none}
+.copyblock li{padding:6px 0; border-bottom:1px dashed var(--cream-4); display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.copyblock li:last-child{border-bottom:none}
+.copyblock li .cnt{flex:none; font-size:.72rem; font-weight:700; color:var(--success); font-variant-numeric:tabular-nums}
+.copyblock li .cnt.over{color:var(--sale)}
+.cta-pill{display:inline-flex; align-items:center; gap:8px; background:var(--brand); color:var(--cream);
+  font-weight:700; font-size:.85rem; letter-spacing:.04em; padding:7px 18px; border-radius:100px}
+
+/* Ad-Mockup (Meta-Preview) */
+.admock{background:#fff; border:1px solid var(--cream-4); border-radius:12px; overflow:hidden;
+  box-shadow:0 14px 36px rgba(75,51,52,.12); max-width:360px; margin:0 auto}
+.admock-top{display:flex; align-items:center; gap:10px; padding:12px 14px}
+.admock-avatar{width:36px; height:36px; border-radius:50%; background:var(--brand); color:var(--gold-light);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:700; font-size:1rem; flex:none}
+.admock-top b{font-size:.9rem; display:block; line-height:1.2}
+.admock-top span{font-size:.72rem; color:var(--muted)}
+.admock-text{padding:0 14px 12px; font-size:.88rem; line-height:1.45}
+.admock-media{position:relative; aspect-ratio:1/1; overflow:hidden}
+.admock-media .mock-bg{position:absolute; inset:0}
+.admock-media img.mock-product{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:36px}
+.admock-media .badge-25{position:absolute; top:14px; right:14px}
+.admock-media .mock-cap{position:absolute; left:14px; bottom:14px; background:#fff; border-radius:4px;
+  padding:6px 12px; font-style:italic; font-size:.8rem; color:var(--coffee-400);
+  box-shadow:0 4px 12px rgba(75,51,52,.18); transform:rotate(-2deg)}
+.admock-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:var(--cream-2)}
+.admock-bar .d{min-width:0}
+.admock-bar .d b{display:block; font-size:.85rem; line-height:1.25}
+.admock-bar .d span{font-size:.72rem; color:var(--muted)}
+.admock-bar .btn{height:36px; padding:0 16px; font-size:.72rem; box-shadow:none; flex:none}
+.mock-note{font-size:.78rem; color:var(--muted); text-align:center; margin-top:12px}
+
+/* Visual-Direction-Box */
+.visbox{background:var(--orange-tint); border:1px dashed var(--orange-light); border-radius:var(--r-form);
+  padding:16px 20px; font-size:.9rem; color:var(--coffee-400); margin-top:var(--sp-4)}
+.visbox b{color:var(--orange-dark); text-transform:uppercase; font-size:.74rem; letter-spacing:.08em; display:block; margin-bottom:6px}
+
+/* Tabellen (UTM, Testing, RSA-Hinweise) */
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--cream-4); border-radius:var(--r-form); background:var(--paper)}
+table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:640px}
+th{background:var(--cream-3); text-align:left; font-weight:700; padding:12px 16px; border-bottom:2px solid var(--cream-4); white-space:nowrap}
+td{padding:12px 16px; border-bottom:1px solid var(--cream-4); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code, .utm-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; background:var(--cream-2);
+  border:1px solid var(--cream-4); border-radius:4px; padding:2px 6px; word-break:break-all}
+.tag-cold{display:inline-block; background:var(--blue); color:#fff; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 10px; border-radius:100px}
+.tag-warm{display:inline-block; background:var(--orange-dark); color:#fff; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 10px; border-radius:100px}
+.tag-crm{display:inline-block; background:var(--success); color:#fff; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 10px; border-radius:100px}
+.tag-inf{display:inline-block; background:var(--sale); color:#fff; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 10px; border-radius:100px}
+
+/* RSA-Grid */
+.rsa-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6); align-items:start}
+@media(max-width:900px){.rsa-grid{grid-template-columns:1fr}}
+
+/* Hinweis-/Regel-Karten */
+.rulecards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.rulecard{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r-form); padding:22px 24px}
+.rulecard h3{font-size:1.05rem; margin-bottom:8px}
+.rulecard p{font-size:.9rem; color:var(--coffee-400); margin-bottom:0}
+.rulecard .ic{font-size:1.4rem; display:block; margin-bottom:10px}
+@media(max-width:900px){.rulecards{grid-template-columns:1fr}}
+
+/* Footer (Asset-Seite: schlank) */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+footer .wrap{display:flex; flex-direction:column; gap:var(--sp-4); align-items:center; text-align:center}
+footer .logo{color:var(--cream)}
+footer p{font-size:.85rem; color:var(--gold-light); opacity:.85; margin:0}
+footer nav{display:flex; gap:18px; flex-wrap:wrap; justify-content:center}
+footer nav a{color:var(--cream); font-size:.88rem; text-decoration:none; font-weight:500}
+footer nav a:hover{color:var(--gold-light)}
+
+/* Hub-Chip (fix unten links) */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* Sticky-Mobile-CTA */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+  .angle-body,.angle-body.img-left{padding:var(--sp-6) 20px}
+  .angle-head{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten, Deadline fix: 22.07.2026, 23:59 MESZ) -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="plp.html">Unsere Produkte</a>
+      <a href="plp.html" class="nav-sale">Valentinstags Glow −25%</a>
+      <a href="#" class="nav-sec">Spar-Abo</a>
+      <a href="#" class="nav-sec">Wissenschaft</a>
+      <a href="#" class="nav-sec">Über uns</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="cart-link" href="cart.html" aria-label="Warenkorb">🛒<span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. HERO: Asset-Übersicht -->
+<section class="bg-love-hero">
+  <div class="wrap ads-hero">
+    <div>
+      <span class="kicker">Kampagnen-Asset · Paid Branded Ads · 11.–15. Februar 2027</span>
+      <h1>Paid Ads: Valentinstags Glow</h1>
+      <p class="lead">Das komplette Paid-Set für die Valentinstag Days: <strong>3 Meta-Angles</strong> (Offer, Zeit-Hook, GWP-Finale), das <strong>Google-RSA-Set</strong> mit Brand-Kampagnen-Hinweisen, die <strong>Channel-Mechanik</strong> (UTM + Auto-Codes + Zielseiten) und die <strong>Testing-Matrix</strong> gegen die MER-Targets.</p>
+      <p class="muted" style="font-size:.92rem">Warmer/Brand-Traffic: Offer-first, Vertrauen ist da. Struktur jeder Ad: Hook → Offer (25 % sitewide, Code auto-applied via UTM) → CTA zur Zielseite. Q4-Learning: <strong>der begründete Klick schlägt den direkten Produkt-Push</strong> — auch bei warmem Traffic.</p>
+      <nav class="jumpnav" aria-label="Sektionen">
+        <a href="#meta">📱 Meta-Angles</a>
+        <a href="#google">🔍 Google RSA</a>
+        <a href="#mechanik">🔗 Channel-Mechanik</a>
+        <a href="#testing">🧪 Testing-Matrix</a>
+      </nav>
+    </div>
+    <div class="ads-hero-visual">
+      <div class="badge-25"><b>−25%</b><span>auf alles</span></div>
+      <div class="postcard pc-r">
+        <img src="assets/geschenk-set-fuer-sie.jpg" alt="Kollagen Plus Geschenk-Set „Für sie" — Kampagnenmotiv" style="object-fit:contain;background:var(--cream-2)">
+        <div class="pc-cap">Liebe Grüße aus deinem Feed 💝</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. META ADS: 3 KAMPAGNEN-ANGLES -->
+<section class="bg-cream" id="meta">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-8)">
+      <span class="kicker">Meta · Facebook &amp; Instagram · Statics + Carousel</span>
+      <h2>Drei Angles, drei Jobs</h2>
+      <p class="lead col" style="padding:0">Angle A verkauft das Offer, Angle B begründet den Kauf, Angle C macht das Finale zum Event. Alle Links laufen mit auto-applied Code — <strong>die Kundin muss nie einen Code eintippen.</strong></p>
+    </div>
+
+    <!-- ============ ANGLE A — OFFER-LED ============ -->
+    <article class="angle" id="angebot">
+      <div class="angle-head">
+        <span class="angle-num">A</span>
+        <h3>Offer-led: „25 % auf ALLES — zum ersten Mal"</h3>
+        <span class="sale-badge">Kernangle · 16.–15.2.</span>
+        <span class="meta-line">Audience: warm (Engager, Website-Besucher 180 T, Käufer-Lookalikes) · Zielseite: <strong>plp.html</strong> (warm) / <strong>lp2.html</strong> (kalt) · Placements: Feed, Stories, Reels-Overlay</span>
+      </div>
+      <div class="angle-body">
+        <div class="angle-copy">
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — lang</span><button class="copybtn" type="button">Kopieren</button></div>
+            <!-- FLAG:ZAHL PRÜFEN — „zum ersten Mal": gegen Promo-Historie prüfen, ob es wirklich der erste Sitewide-Sale ist (Deck: Sitewide-Mechanik wird erstmals validiert) -->
+            <p>Zum ersten Mal: <strong>25 % auf ALLES bei Glow25.</strong> 💝</p>
+            <p>Nicht auf ein Produkt. Nicht auf ein vorgegebenes Bundle. Auf alles, was du liebst — das Original, Kollagen Plus, deine Flavours, Kollagen Intensiv für unterwegs.</p>
+            <p>Mix &amp; Match heißt: <strong>Du wählst deine Lieblinge, wir legen den Alltagpreis drauf.</strong> Dein Code LOVE25 ist über diesen Link bereits aktiv — einfach einkaufen, der Rabatt zieht sich automatisch ab.</p>
+            <p>Und wer täglich nimmt, weiß: Bei 25 % lohnt sich der Vorrat. Größter Vorrat, niedrigster Preis pro Paket.</p>
+            <p>Nur 7 Tage: 11.–15. Februar. Danach ist der Alltagdeal vorbei. Mit 60 Tagen Geld-zurück-Garantie — ohne Wenn und Aber.</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — kurz</span><button class="copybtn" type="button">Kopieren</button></div>
+            <p>Zum ersten Mal: <strong>25 % auf ALLES.</strong> 💝 Du wählst deine Lieblinge — Code LOVE25 ist in deinem Link schon aktiv. Nur bis 15. Februar.</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>3 Headlines</span></div>
+            <ul>
+              <li>25 % auf alles — zum ersten Mal</li>
+              <li>Valentinstag Days: Deine Lieblinge, dein Preis</li>
+              <li>Nur 7 Tage: der Deal</li>
+            </ul>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Description + CTA</span></div>
+            <p style="margin-bottom:12px">Code LOVE25 wird automatisch angewendet. 11.–15. Februar, solange der Alltag strahlt.</p>
+            <span class="cta-pill">CTA: Jetzt einkaufen →</span>
+          </div>
+          <div class="visbox"><b>Visual-Direction · Liebesbriefe-Stil</b>
+            Produkt-Collage als Liebesbriefe-Stapel auf Creme (<em>„Liebe Grüße aus deinem Valentinstag"</em>-Handschrift-Caption), leichte ±2°-Rotation, Wachssiegel-Kante am 25 %-Preis-Element. Rotes 25 %-Stempel-Signet (−8°, Sale-Rot, nie Orange) oben rechts als kontrastharter Anker. Carousel-Variante: 1 Karte = 1 Produkt vor Soft-Hintergrund in Produktfarbe (Lemon-Gelb, Berry-Rosé, Kollagen-Warm), Karte 1 = Collage mit „Wähl deine Lieblinge". Produkt immer freistehend &amp; lesbar, object-fit contain.
+          </div>
+        </div>
+        <div class="angle-visual">
+          <div class="admock" aria-label="Meta-Ad-Vorschau Angle A">
+            <div class="admock-top">
+              <span class="admock-avatar">g</span>
+              <div><b>Glow25</b><span>Gesponsert · 💝</span></div>
+            </div>
+            <div class="admock-text">Zum ersten Mal: <strong>25 % auf ALLES.</strong> 💝 Du wählst deine Lieblinge — Code LOVE25 ist in deinem Link schon aktiv. Nur bis 15. Februar.</div>
+            <div class="admock-media">
+              <div class="mock-bg bg-love-hero"></div>
+              <img class="mock-product" src="assets/kollagen-pulver-original.jpg" alt="Kollagen Pulver Original mit Vitamin C">
+              <div class="badge-25 badge-25--sm"><b>−25%</b><span>auf alles</span></div>
+              <div class="mock-cap">Liebe Grüße aus deinem Valentinstag 💝</div>
+            </div>
+            <div class="admock-bar">
+              <div class="d"><b>25 % auf alles — zum ersten Mal</b><span>glow25.de · Code auto-applied</span></div>
+              <a class="btn" href="plp.html">Shop now</a>
+            </div>
+          </div>
+          <p class="mock-note">Static-Preview (1:1). Finales Motiv: Packshot-Collage im Liebesbriefe-Look, GPT Image 2.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ ANGLE B — Zeit-HOOK ============ -->
+    <article class="angle">
+      <div class="angle-head">
+        <span class="angle-num">B</span>
+        <h3>Zeit-Hook: „Die Zeit, die du liebst, frisst dein Kollagen"</h3>
+        <span class="sale-badge sale-badge--soft">Problem-Angle · 16.–15.2.</span>
+        <span class="meta-line">Audience: warm + kalt-Lookalikes (der begründete Klick trägt auch Prospecting) · Zielseite: <strong>lp2.html</strong> (kalt) / <strong>plp.html</strong> (warm) · Test-Ableger: Listicle-Presale</span>
+      </div>
+      <div class="angle-body img-left">
+        <div class="angle-copy">
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — lang</span><button class="copybtn" type="button">Kopieren</button></div>
+            <!-- FLAG:STUDIE — „Zeit ist der stille Feind deines Kollagens — Selbstliebe ist die Antwort" / „frisst dein Kollagen": Kern-Hook der Kampagne, Studie beschaffen + Claim-konforme Formulierung freigeben (NEM-Compliance, kein zugelassener Health-Claim) -->
+            <p><strong>Die Zeit, die du liebst, frisst dein Kollagen.</strong> Ausgerechnet.</p>
+            <p>Stress im Pool. Schlafmangel im Meer. Zeit den ganzen Tag — der größte Feind deines Kollagens. Der Alltag schenkt dir den schönsten Glow des Jahres und verlangt deiner Haut gleichzeitig am meisten ab.</p>
+            <p>Du kennst es: das Haar nach dem dritten Poolbad. Die Haut nach zwei Wochen Strand.</p>
+            <p>Genau deshalb ist jetzt der Moment, deinem Kollagen etwas zurückzugeben — nicht im Herbst, wenn der Alltag schon gewonnen hat.</p>
+            <p>Und genau deshalb machen wir dir den Einstieg (und den Vorrat) so leicht wie nie: <strong>7 Tage Valentinstag Days, 25 % auf alles.</strong> Dein Code LOVE25 ist im Link schon aktiv.</p>
+            <p>Die Zeit wartet nicht — dein Kollagen auch nicht. Warum solltest du?</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — kurz</span><button class="copybtn" type="button">Kopieren</button></div>
+            <!-- FLAG:STUDIE — Zeit/Kollagen-Claim auch in der Kurzversion: Beleg nötig -->
+            <p>Zeit. Stress. Alltag. <strong>Dein Valentinstag liebt dich — deine Haut zahlt den Preis.</strong> Gib deinem Kollagen etwas zurück: 25 % auf alles, nur bis 15. Februar. Code LOVE25 ist schon aktiv.</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>3 Headlines</span></div>
+            <ul>
+              <!-- FLAG:STUDIE — Headline-Claim „größter Feind deines Kollagens" belegen -->
+              <li>Zeit: der größte Feind deines Kollagens</li>
+              <li>Dein Glow bleibt. Mit 25 %.</li>
+              <li>Gerade im Alltag: Kollagen</li>
+            </ul>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Description + CTA</span></div>
+            <p style="margin-bottom:12px">Valentinstag Days: 25 % auf alles mit LOVE25 — automatisch angewendet, nur bis 15. Februar.</p>
+            <span class="cta-pill">CTA: Mehr dazu →</span>
+          </div>
+          <div class="visbox"><b>Visual-Direction · Liebesbriefe-Stil</b>
+            Nostalgisches Strand-/Pool-Motiv als Urlaubs-Postkarte (Alltag, warme Gold-Töne), Produkt als Briefmarke in der Ecke „aufgeklebt" (Zackenrand). Handschrift-Caption: <em>„P.S.: Die Zeit nimmt sich dein Kollagen."</em> Split-Variante fürs Testing: oben Zeit/Wasser-Nostalgie, unten Produkt vor Kollagen-warmem Soft-Hintergrund, dazwischen der Hook als Typo-Zeile. 25 %-Badge klein, der Hook trägt. Kein Vorher/Nachher, keine Haut-Nahaufnahmen mit Ergebnis-Versprechen.
+          </div>
+        </div>
+        <div class="angle-visual">
+          <div class="admock" aria-label="Meta-Ad-Vorschau Angle B">
+            <div class="admock-top">
+              <span class="admock-avatar">g</span>
+              <div><b>Glow25</b><span>Gesponsert · 💝</span></div>
+            </div>
+            <div class="admock-text">Zeit. Stress. Alltag. <strong>Dein Valentinstag liebt dich — deine Haut zahlt den Preis.</strong> 25 % auf alles, nur bis 15. Februar.</div>
+            <div class="admock-media">
+              <div class="mock-bg bg-love-sunset"></div>
+              <img class="mock-product" src="assets/kollagen-plus.jpg" alt="Glow25 Kollagen Plus">
+              <div class="badge-25 badge-25--sm"><b>−25%</b><span>auf alles</span></div>
+              <div class="mock-cap">P.S.: Die Zeit nimmt sich dein Kollagen.</div>
+            </div>
+            <div class="admock-bar">
+              <div class="d"><b>Zeit: der größte Feind deines Kollagens</b><span>glow25.de · Valentinstag Days</span></div>
+              <a class="btn" href="plp.html">Mehr dazu</a>
+            </div>
+          </div>
+          <p class="mock-note">Static-Preview (1:1). Finales Motiv: Urlaubs-Postkarte + Produkt-Briefmarke, GPT Image 2.</p>
+          <div class="visbox" style="margin-top:var(--sp-4)"><b>Test-Ableger: Listicle-Presale</b>
+            „5 Gründe, warum dein Kollagen im Alltag am härtesten arbeitet — und warum sich diese Woche lohnt." Klick auf Listicle/LP2 statt direkt in den Shop. Q4-Learning: begründeter Klick schlägt Produkt-Push. <!-- FLAG:STUDIE — Listicle-Gründe (Zeit, Stress, Schlafmangel, Trockenheit) vor Produktion belegen -->
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ ANGLE C — GWP-FINALE ============ -->
+    <article class="angle">
+      <div class="angle-head">
+        <span class="angle-num">C</span>
+        <h3>GWP-Finale: „Nur noch 3 Tage: Valentins-Überraschung geschenkt"</h3>
+        <span class="sale-badge">Finale · NUR 20.–15.2.</span>
+        <span class="meta-line">Audience: alle warmen Zielgruppen + Retargeting der Kampagnen-Klicker (auch Käufer 16.–13.2. — zweiter Kaufgrund!) · Zielseite: <strong>plp.html</strong> · Countdown-Sticker in Stories</span>
+      </div>
+      <div class="angle-body">
+        <div class="angle-copy">
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — lang</span><button class="copybtn" type="button">Kopieren</button></div>
+            <p><strong>Nur noch 3 Tage — und wir legen dir ein Geschenk ins Paket.</strong> 🎁</p>
+            <p>Zum Finale der Valentinstag Days bekommst du ab 69 € Bestellwert unsere <strong>Valentins-Überraschung im Wert von <!-- FLAG:ZAHL Rafael --> € gratis dazu</strong> — automatisch, sie liegt einfach in deinem Warenkorb. Wohin dich die Liebe auch bringt: dein Glow reist mit. 🧳</p>
+            <p>Dazu weiterhin <strong>25 % auf alles</strong> mit LOVE25 (im Link schon aktiv). Zwei Gründe, jetzt zu bestellen: deine Lieblinge zum Valentinstagpreis + ein Geschenk, das mit in den Urlaub fährt.</p>
+            <p>Ehrlich gesagt: Die Überraschungs sind real limitiert — wenn sie weg sind, sind sie weg. Und am Montag, 23:59 Uhr, endet der ganze Deal.</p>
+            <p>Option 1: Du wartest. Option 2: Du sicherst dir deinen Glow — mit 25 % und Valentins-Überraschung.</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Primary Text — kurz</span><button class="copybtn" type="button">Kopieren</button></div>
+            <p>🎁 Finale: Ab 69 € legen wir dir die <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €) gratis</strong> in den Warenkorb — plus 25 % auf alles. Nur bis Montag, solange der Vorrat reicht.</p>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>3 Headlines</span></div>
+            <ul>
+              <li>Gratis Valentins-Überraschung (Wert · FLAG:ZAHL €)</li>
+              <li>Nur noch 3 Tage: −25 % + Geschenk</li>
+              <li>Take your glow with you 🧳</li>
+            </ul>
+          </div>
+          <div class="copyblock">
+            <div class="cb-label"><span>Description + CTA</span></div>
+            <p style="margin-bottom:12px">Ab 69 € automatisch im Warenkorb — solange der Vorrat reicht. Sale endet Mi, 23:59 Uhr.</p>
+            <span class="cta-pill">CTA: Jetzt einkaufen →</span>
+          </div>
+          <div class="visbox"><b>Visual-Direction · Liebesbriefe-Stil</b>
+            Valentins-Überraschung-Packshot als Held im Rosenblätter-/Packing-Setting (Nostalgie: gepackter Rosenblätter, Liebesbriefe, Rosenwasser-Kerzenlicht), Überraschung mit Geschenk-Anhänger <em>„Für dich — Wert · FLAG:ZAHL €"</em>. Wachssiegel-Stempel „GRATIS AB 69 €" in Sale-Rot. Story-Variante mit echtem Countdown-Sticker aufs Sale-Ende (15.2., 23:59 — kein Fake-Timer). Unboxing-/UGC-Anschnitt als zweite Variante fürs Finale.
+          </div>
+        </div>
+        <div class="angle-visual">
+          <div class="admock" aria-label="Meta-Ad-Vorschau Angle C">
+            <div class="admock-top">
+              <span class="admock-avatar">g</span>
+              <div><b>Glow25</b><span>Gesponsert · 🎁</span></div>
+            </div>
+            <div class="admock-text">🎁 Finale: Ab 69 € legen wir dir die <strong>Valentins-Überraschung (Wert · FLAG:ZAHL €) gratis</strong> in den Warenkorb — plus 25 % auf alles. Nur bis Montag.</div>
+            <div class="admock-media">
+              <div class="mock-bg bg-love-sale"></div>
+              <img class="mock-product" src="assets/valentins-ueberraschung.png" alt="Glow25 Valentins-Überraschung — Gratis-Geschenk im Finale">
+              <div class="badge-25 badge-25--sm"><b>−25%</b><span>auf alles</span></div>
+              <div class="mock-cap">Wert · FLAG:ZAHL € — für dich gratis 🎁</div>
+            </div>
+            <div class="admock-bar">
+              <div class="d"><b>Gratis Valentins-Überraschung (Wert · FLAG:ZAHL €)</b><span>glow25.de · nur bis Montag</span></div>
+              <a class="btn" href="plp.html">Shop now</a>
+            </div>
+          </div>
+          <p class="mock-note">Static-Preview (1:1). Finales Motiv: Überraschung im Rosenblätter-Setting, GPT Image 2. <!-- FLAG:ECHTER SHOOT EMPFOHLEN — Valentins-Überraschung-Produktshots real fotografieren, GWP ist der shareable Moment der Kampagne --></p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 5. GOOGLE: RSA-SET + BRAND-HINWEISE -->
+<section class="bg-cream2" id="google">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-8)">
+      <span class="kicker">Google Ads · Responsive Search Ads · Brand + Generic</span>
+      <h2>Google RSA-Set</h2>
+      <p class="lead col" style="padding:0">15 Headlines (≤ 30 Zeichen) und 4 Descriptions (≤ 90 Zeichen) — die Zeichen-Zähler prüfen live. <strong>Grün = im Limit.</strong></p>
+    </div>
+
+    <div class="rsa-grid">
+      <div>
+        <div class="copyblock">
+          <div class="cb-label"><span>15 Headlines (max. 30 Zeichen)</span><button class="copybtn" type="button">Kopieren</button></div>
+          <ul class="rsa-lines" data-max="30">
+            <li><span class="txt">25% auf alles bei Glow25</span><span class="cnt"></span></li>
+            <li><span class="txt">Code LOVE25 – nur 7 Tage</span><span class="cnt"></span></li>
+            <li><span class="txt">Valentinstag Days: 11.–15. Februar</span><span class="cnt"></span></li>
+            <li><span class="txt">Deine Haut. Dein Glow.</span><span class="cnt"></span></li>
+            <li><span class="txt">Kollagen zum Valentinstagpreis</span><span class="cnt"></span></li>
+            <li><span class="txt">Mix &amp; Match: Du wählst</span><span class="cnt"></span></li>
+            <li><span class="txt">Kollagen Pulver ab 22,49 €</span><span class="cnt"></span></li>
+            <!-- FLAG:ZAHL PRÜFEN — „Deutschlands Nr. 1": Vergleichssieger-Claim gegen aktuelle Quelle absichern (läuft so im Live-Shop) -->
+            <li><span class="txt">Deutschlands Nr.-1-Kollagen</span><span class="cnt"></span></li>
+            <!-- FLAG:ZAHL PRÜFEN — Kundenzahl „2,5 Mio." bestätigen -->
+            <li><span class="txt">Über 2,5 Mio. Kundinnen</span><span class="cnt"></span></li>
+            <li><span class="txt">60 Tage Geld-zurück-Garantie</span><span class="cnt"></span></li>
+            <li><span class="txt">Gratis Valentins-Überraschung ab 69 €</span><span class="cnt"></span></li>
+            <li><span class="txt">Vorrat mit 25% sichern</span><span class="cnt"></span></li>
+            <li><span class="txt">Bestseller zum Valentinstagpreis</span><span class="cnt"></span></li>
+            <li><span class="txt">Nur bis 15. Februar sparen</span><span class="cnt"></span></li>
+            <li><span class="txt">Jetzt Lieblinge wählen −25%</span><span class="cnt"></span></li>
+          </ul>
+        </div>
+        <div class="copyblock">
+          <div class="cb-label"><span>4 Descriptions (max. 90 Zeichen)</span><button class="copybtn" type="button">Kopieren</button></div>
+          <ul class="rsa-lines" data-max="90">
+            <li><span class="txt">25% auf alles mit Code LOVE25 – wird automatisch angewendet. Nur bis 15. Februar.</span><span class="cnt"></span></li>
+            <li><span class="txt">Deutschlands Nr.-1-Kollagen zum Valentinstagpreis. Mix &amp; Match: Wähl deine Lieblinge.</span><span class="cnt"></span></li>
+            <li><span class="txt">Ab 14.2.: Gratis Valentins-Überraschung (Wert · FLAG:ZAHL €) ab 69 € Bestellwert – solange Vorrat reicht.</span><span class="cnt"></span></li>
+            <li><span class="txt">60 Tage Geld-zurück-Garantie. Gratis Versand ab 29 €. Über 2,5 Mio. Kundinnen.</span><span class="cnt"></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="copyblock">
+          <div class="cb-label"><span>Brand-Kampagnen-Hinweise (Setup)</span></div>
+          <ul>
+            <li><strong>Pinning:</strong> H-Pos. 1 = „25% auf alles bei Glow25" pinnen, H-Pos. 2 = „Code LOVE25 – nur 7 Tage" — das Offer muss auf Brand-Suchen immer sichtbar sein.</li>
+            <li><strong>Promotion-Asset:</strong> „Valentinstags Glow: 25 % Rabatt" mit Code LOVE25, Laufzeit 16.–15.2. — erscheint als eigene Zeile unter der Anzeige.</li>
+            <li><strong>Countdown-Customizer:</strong> ab 14.2. <code>{=COUNTDOWN("2027-02-15 23:59:59")}</code> in Description testen („Endet in …") — echtes Ende, kein Evergreen.</li>
+            <li><strong>Sitelinks:</strong> Summer-Glow-Shop (plp) · Geschenk-Set „Für sie" 89,98 € · Bestseller Kollagen Original · 60 Tage Garantie.</li>
+            <li><strong>Preis-Assets:</strong> Sale-Preise ausweisen: Original 22,49 € · Plus 29,99 € · Intensiv 37,49 €.</li>
+            <li><strong>Brand-Budget offen halten:</strong> Sale-Zeiträume ziehen Wettbewerber auf Brand-Keywords — Impression Share (Top) täglich prüfen, kein Budget-Deckel auf Brand exact.</li>
+            <li><strong>Generic/Non-Brand:</strong> Offer-Headlines mit Kategorie-Keywords kombinieren („Kollagen Pulver kaufen") → Zielseite lp2.html, nicht Homepage.</li>
+            <li><strong>Abo-Suchanfragen:</strong> „glow25 abo/spar-abo" als Ausschluss-Keyword in den Sale-Anzeigengruppen — Abos sind vom Code ausgenommen, falsche Erwartung vermeiden.</li>
+          </ul>
+        </div>
+        <div class="visbox"><b>RSA-Logik</b>
+          Google kombiniert frei — deshalb muss <strong>jede Headline allein funktionieren</strong> (kein Zweizeilen-Witz), Offer-, Trust- und Urgency-Headlines mischen sich dann von selbst. GWP-Headline + GWP-Description erst ab 14.2. aktivieren (vorher pausiert), sonst kommuniziert Google das Geschenk zu früh.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CHANNEL-MECHANIK: UTM + AUTO-CODES + ZIELSEITEN -->
+<section class="bg-cream" id="mechanik">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-8)">
+      <span class="kicker">Channel-Mechanik · Deck-Vorgabe: Code auto-applied via UTM</span>
+      <h2>UTM, Auto-Codes &amp; Zielseiten</h2>
+      <p class="lead col" style="padding:0">Laut Deck wird der Rabattcode <strong>pro Channel via UTM-Parameter automatisch angewendet</strong> (CRM, Paid, Direct/Organic, Social). Niemand tippt Codes. Die Kampagne heißt überall gleich: <code class="utm-code">sg26</code>.</p>
+    </div>
+
+    <div class="tblwrap" style="margin-bottom:var(--sp-8)">
+      <table>
+        <thead>
+          <tr><th>Channel</th><th>UTM-Pattern + Auto-Code</th><th>Zielseite</th><th>Hinweis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-cold">Paid · kalt</span><br>Meta Prospecting</td>
+            <td><code class="utm-code">?utm_source=meta&amp;utm_medium=paid_social&amp;utm_campaign=sg26_prospecting&amp;utm_content=angle_b_uv&amp;discount=LOVE25</code></td>
+            <td><a href="lp2.html">lp2.html</a> (Short Copy, Neukunden)</td>
+            <td>Vertrauens-Transfer zuerst: LP2 überzeugt in 60 Sekunden, dann Shop. Angle B/Listicle als Träger.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-warm">Paid · warm/RT</span><br>Meta Retargeting</td>
+            <td><code class="utm-code">?utm_source=meta&amp;utm_medium=paid_social&amp;utm_campaign=sg26_retargeting&amp;utm_content=angle_a_offer&amp;discount=LOVE25</code></td>
+            <td><a href="plp.html">plp.html</a> (Summer-Glow-PLP)</td>
+            <td>Warm kennt die Marke → direkt in Mix &amp; Match. Ab 14.2. <code>angle_c_gwp</code> priorisieren.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-warm">Paid · Brand</span><br>Google Brand</td>
+            <td><code class="utm-code">?utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=sg26_brand&amp;discount=LOVE25</code></td>
+            <td><a href="plp.html">plp.html</a></td>
+            <td>Brand-Sucher haben Kaufabsicht — kein LP-Umweg.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-cold">Paid · Generic</span><br>Google Non-Brand</td>
+            <td><code class="utm-code">?utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=sg26_generic&amp;discount=LOVE25</code></td>
+            <td><a href="lp2.html">lp2.html</a></td>
+            <td>Kalte Kategorie-Sucher brauchen den Trust-Block der LP2.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-crm">CRM</span><br>E-Mail-Sequenz</td>
+            <td><code class="utm-code">?utm_source=crm&amp;utm_medium=email&amp;utm_campaign=sg26_crm&amp;utm_content=mail_2_launch&amp;discount=LOVE25</code></td>
+            <td><a href="lp1.html">lp1.html</a> (Long Copy, Bestandskunden)</td>
+            <td>„Dein Code ist im Link schon aktiv" — zentrale Mail-Zeile. utm_content pro Mail (1–5) durchnummerieren.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-crm">Organic Social</span></td>
+            <td><code class="utm-code">?utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=sg26_organic&amp;discount=LOVE25</code></td>
+            <td><a href="plp.html">plp.html</a></td>
+            <td>Link-in-Bio + Story-Link. Valentins-Überraschung-Posts ab 14.2. zusätzlich mit <code>utm_content=gwp</code>.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-inf">Influencer · 30%</span></td>
+            <td><code class="utm-code">?utm_source=influencer&amp;utm_medium=creator&amp;utm_campaign=sg26_inf&amp;utm_content=[name]&amp;discount=[PERSÖNLICHER-CODE]</code></td>
+            <td><a href="influencer-plp.html">influencer-plp.html</a></td>
+            <td>Persönlicher 30 %-Code auto-applied, Code im Hero-Banner. NIE mit LOVE25 mischen.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rulecards">
+      <div class="rulecard">
+        <span class="ic">🚫</span>
+        <h3>Ausschlüsse: Audiences</h3>
+        <p><strong>Käuferinnen 16.–13.2.</strong> aus Angle A/B ausschließen — ab 14.2. gezielt mit Angle C zurückholen (die Valentins-Überraschung ist der ehrliche zweite Kaufgrund). <strong>Influencer-Audiences</strong> (Engager der Creator-Posts, Käufer mit Creator-Code) von den 25 %-Ads ausschließen — wer 30 % kennt, klickt keine 25 %. Prospecting und Retargeting sauber gegeneinander ausschließen (kein Auction-Overlap).</p>
+      </div>
+      <div class="rulecard">
+        <span class="ic">📋</span>
+        <h3>Ausschlüsse: Offer-Regeln in der Ad</h3>
+        <p>In jeder Ad mit Preisnennung gilt der Fußnoten-Standard: <strong>„25 % auf alles*"</strong> → *ausgenommen Spar-Abos &amp; das bereits reduzierte Geschenk-Set „Für sie", MOV 30 €, kein Code-Stacking. Aktive <strong>Abo-Kundinnen</strong> nicht mit „25 % auf alles" targeten (Frust-Risiko, Abo ist ausgenommen) — für sie greift die CRM-Strecke mit Vorrats-Logik neben dem Abo.</p>
+      </div>
+      <div class="rulecard">
+        <span class="ic">⏱️</span>
+        <h3>Timing &amp; Budget-Shift</h3>
+        <p>16.–13.2.: Angle A/B tragen, Budget-Split nach erstem MER-Signal. <strong>14.2., 00:01 Uhr: Angle C live</strong>, GWP-RSA-Assets aktivieren, Countdown-Customizer an. 15.2., 23:59 Uhr: alles endet hart — keine Nachlauf-Ads, der Countdown war ehrlich. Ads mit GWP-Messaging dürfen vor dem 14.2. NIE ausgespielt werden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TESTING-MATRIX -->
+<section class="bg-love-sunset" id="testing">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:var(--sp-8)">
+      <span class="kicker">Testing · KPI-Anker: MER-Targets aus dem Brief</span>
+      <h2>Testing-Matrix</h2>
+      <p class="lead col" style="padding:0">Targets: <strong>MER DACH 3,35 · NL 1,6 · FR 1,4</strong> (IT TBC) · AOV DACH 80 € · Neukunden-Anteil DACH 30 %, NL 53 %, FR 58 %. Jeder Test hat EINE Frage.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>Test</th><th>Match-up</th><th>Zeitraum / Audience</th><th>KPI &amp; Erwartung</th><th>Entscheidung</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>T1 · Kern-Duell</strong></td>
+            <td>Angle A (Offer) vs. Angle B (Zeit-Hook)</td>
+            <td>16.–12.2. · Meta warm (DACH)</td>
+            <td>MER ≥ <strong>3,35</strong> als Floor; Hook-Rate &amp; CTR als Frühsignal. Hypothese: A gewinnt auf MER (Offer-first bei warm), B gewinnt auf CTR.</td>
+            <td>Ab 13.2. ≥ 70 % Budget auf den MER-Sieger; Verlierer als Creative-Refresh behalten.</td>
+          </tr>
+          <tr>
+            <td><strong>T2 · Begründeter Klick</strong></td>
+            <td>Angle B direkt → PLP vs. B-Listicle → LP2</td>
+            <td>16.–13.2. · Meta kalt/Lookalikes (DACH + NL/FR)</td>
+            <td>CVR nach Klick + Neukunden-MER (NL ≥ <strong>1,6</strong>, FR ≥ <strong>1,4</strong>). Q4-Hypothese: Listicle/LP2 schlägt Direkt-Push bei kalt.</td>
+            <td>Gewinner wird Standard-Route für kalten Traffic — auch für BFCM-Planung dokumentieren.</td>
+          </tr>
+          <tr>
+            <td><strong>T3 · Finale</strong></td>
+            <td>Angle C (GWP) vs. T1-Sieger</td>
+            <td>20.–15.2. · alle warmen Audiences + Käufer 16.–13.2.</td>
+            <td>AOV ≥ <strong>80 €</strong> (GWP-Schwelle 79 € zieht Warenkörbe hoch) bei MER-Floor 3,35. Hypothese: C gewinnt AOV deutlich.</td>
+            <td>Kein Mid-Flight-Stopp — 3 Tage durchlaufen lassen, Learnings ins Post-mortem (Mitte August).</td>
+          </tr>
+          <tr>
+            <td><strong>T4 · INT-Lemon</strong></td>
+            <td>Angle A Standard vs. A mit Kollagen Plus Lemon-Launch-Visual („Neu + direkt 25 %")</td>
+            <td>16.–15.2. · NL/FR/IT warm</td>
+            <td>MER NL ≥ 1,6 / FR ≥ 1,4; Lemon-Anteil am Warenkorb als Zweitmetrik.</td>
+            <td>Validiert, ob Launch-News das Sale-Offer verstärkt oder verwässert.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="cta-sub center" style="margin-top:var(--sp-6)">Signifikanz vor Bauchgefühl: Budget-Shifts erst ab ~50 Conversions pro Zelle · MER täglich 9:00 Uhr im Kampagnen-Dashboard reporten.</p>
+    <div class="center" style="margin-top:var(--sp-4)">
+      <a class="btn btn-lg" href="plp.html">Zur Zielseite: Summer-Glow-PLP →</a>
+      <p class="cta-sub">Alle Ad-Links laufen mit <strong>discount=LOVE25</strong> — Code auto-applied, MOV 30 €, nur bis 15. Februar</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WAS DU NOCH BRAUCHST (gesammelte Flags dieses Assets) -->
+<section class="bg-cream3">
+  <div class="col">
+    <span class="kicker">Vor Livegang klären</span>
+    <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">Was du noch brauchst</h2>
+    <ul style="list-style:none">
+      <li style="padding:8px 0; border-bottom:1px dashed var(--cream-4)">🔬 <strong>[BELEG NÖTIG]</strong> Zeit/Kollagen-Claims (Angle B, Listicle, RSA): Studie beschaffen + Claim-konforme Freigabe — Kern-Hook der Kampagne.</li>
+      <li style="padding:8px 0; border-bottom:1px dashed var(--cream-4)">🔢 <strong>[ZAHL PRÜFEN]</strong> „Zum ersten Mal 25 % auf alles" (Angle A) gegen die Promo-Historie prüfen.</li>
+      <li style="padding:8px 0; border-bottom:1px dashed var(--cream-4)">🔢 <strong>[ZAHL PRÜFEN]</strong> „2,5 Mio. Kundinnen" &amp; „Deutschlands Nr.-1-Kollagen" — aktuellen Stand bestätigen.</li>
+      <li style="padding:8px 0; border-bottom:1px dashed var(--cream-4)">📸 <strong>[ECHTER SHOOT EMPFOHLEN]</strong> Valentins-Überraschung- &amp; Liebesbriefe-Motive real shooten; bis dahin GPT-Image-2-Renders (Produkt unbeschriftet/abgewandt prompten).</li>
+      <li style="padding:8px 0">⚙️ <strong>[TECH]</strong> <code class="utm-code">discount=LOVE25</code>-Auto-Apply auf allen Zielseiten testen (Shopify-Discount-Link-Verhalten), bevor Paid live geht.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9. FOOTER -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <nav aria-label="Footer">
+      <a href="homepage.html">Homepage</a>
+      <a href="plp.html">Summer-Glow-PLP</a>
+      <a href="pdp.html">PDP</a>
+      <a href="cart.html">Warenkorb</a>
+      <a href="influencer-plp.html">Influencer-PLP</a>
+    </nav>
+    <p>Internes Kampagnen-Asset · Valentinstags Glow 2026 · © 2020 – 2026 www.glow25.de · Demo</p>
+  </div>
+</footer>
+
+<!-- HUB-CHIP (fix unten links) -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- STICKY-CTA (mobil) -->
+<div class="sticky-cta">
+  <div class="p"><b>−25% auf alles</b><span>Code LOVE25 · nur bis 15. Februar</span></div>
+  <a href="#angebot" class="btn">Zu den Angles</a>
+</div>
+
+<script>
+/* Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 MESZ (kein Evergreen-Fake) */
+(function(){
+  var el=document.getElementById('cdClock');
+  if(!el)return;
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<=0){ el.textContent='00:00:00'; return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    el.textContent=(d>0? d+'T ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Sticky-Mobile-CTA — erscheint, sobald der erste Angle im Viewport war */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+
+/* RSA-Zeichen-Zähler — prüft Headlines (≤30) & Descriptions (≤90) live */
+(function(){
+  document.querySelectorAll('.rsa-lines').forEach(function(list){
+    var max=parseInt(list.getAttribute('data-max'),10)||30;
+    list.querySelectorAll('li').forEach(function(li){
+      var txt=li.querySelector('.txt'), cnt=li.querySelector('.cnt');
+      if(!txt||!cnt)return;
+      var len=txt.textContent.trim().length;
+      cnt.textContent=len+'/'+max;
+      if(len>max)cnt.classList.add('over');
+    });
+  });
+})();
+
+/* Kopieren-Buttons — kopieren den Text des jeweiligen Copy-Blocks */
+(function(){
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var block=btn.closest('.copyblock');
+      if(!block)return;
+      var parts=[];
+      block.querySelectorAll('p, li .txt, li').forEach(function(n){
+        if(n.closest('.cb-label'))return;
+        if(n.matches('li')&&n.querySelector('.txt'))return; /* Doppelung vermeiden */
+        var t=n.textContent.replace(/\s+\d+\/\d+\s*$/,'').trim();
+        if(t)parts.push(t);
+      });
+      var out=parts.join('\n');
+      function done(){ var o=btn.textContent; btn.textContent='Kopiert ✓'; setTimeout(function(){btn.textContent=o;},1400); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(out).then(done,done); }
+      else{ done(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

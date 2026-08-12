@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danke für deine Bestellung — Valentinstags Glow · glow25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Marke & Text */
+  --brand:#4b3334; --brand-hover:#180001; --muted:#817071; --coffee-400:#726766;
+  --gold:#c9b389; --gold-light:#ebd8b2; --star:#c9b389;
+
+  /* Flächen */
+  --cream:#fdfbf7; --cream-2:#faf7f0; --cream-3:#f9f3e9; --cream-4:#e9e0d1; --paper:#fffefd;
+
+  /* Akzente */
+  --orange:#BE6330; --orange-dark:#AB5426; --orange-darker:#8f4520;
+  --orange-light:#C0774A; --orange-tint:#f8efe6;
+  --blue:#2C4B8E;
+
+  /* Status */
+  --success:#21a050; --success-tint:#e7f5ec; --success-border:#b8e2c6;
+
+  /* SALE (Badges, Streichpreise, Countdown-Akzente) */
+  --sale:#b04658; --sale-tint:#fbebed;
+
+  /* Fonts — PFLICHT-Setup (Kein-Serif-Headlines-Regel) */
+  --font-head:'Jost',system-ui,sans-serif;        /* Headlines: SANS! */
+  --font-body:'Jost',system-ui,sans-serif;        /* Fließtext */
+  --font-serif:'Playfair Display',Georgia,serif;  /* NUR fürs Logo-Wortmark */
+
+  /* Geometrie */
+  --r:6px; --r-form:10px;
+  --maxw:680px; --wide:1140px; --btn-h:52px;
+
+  /* Abstands-Skala — alle Abstände NUR hierüber */
+  --sp-2:8px; --sp-4:16px; --sp-6:24px; --sp-8:32px;
+  --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+
+/* ===== Basis-Reset & Typo ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  font-family:var(--font-body); color:var(--brand); background:var(--cream);
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word; hyphens:auto;
+}
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.18; color:var(--brand); hyphens:none; -webkit-hyphens:none}
+h1{font-size:clamp(2.5rem,4.8vw,4rem); line-height:1.1; letter-spacing:-.012em}
+h2{font-size:clamp(1.9rem,3.2vw,2.9rem); margin-bottom:20px}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem); margin-bottom:11px}
+p{margin:0 0 1.15rem}
+strong{font-weight:700; color:var(--brand)}
+em{font-style:italic}
+a{color:var(--orange-dark)}
+img{max-width:100%}
+
+/* ===== Layout-Container & Sektions-Rhythmus ===== */
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 28px}
+.col{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+section{padding:var(--sp-24) 0}
+
+/* ===== Hintergrund-Utilities ===== */
+.bg-cream{background:var(--cream)}
+.bg-cream2{background:var(--cream-2)}
+.bg-cream3{background:var(--cream-3)}
+.bg-tint{background:var(--orange-tint)}
+.bg-dark{background:linear-gradient(160deg,#5e3720,#371f0f); color:var(--cream)}
+.bg-dark h2,.bg-dark h3{color:var(--paper)}
+.bg-dark strong{color:var(--gold-light)}
+
+/* ===== Text-Utilities ===== */
+.center{text-align:center}
+.muted{color:var(--muted)}
+.lead{font-size:1.24rem; line-height:1.55; color:var(--coffee-400)}
+
+/* ===== Kicker ===== */
+.kicker{display:inline-block; background:var(--orange-tint); border:1px solid var(--orange-light);
+  color:var(--orange-dark); font-family:var(--font-body); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; font-size:.8rem; padding:8px 20px; border-radius:100px; margin-bottom:18px}
+.bg-dark .kicker{background:rgba(255,255,255,.07); border-color:rgba(235,216,178,.45); color:var(--gold-light)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  background:var(--orange-dark); color:#fff; font-family:var(--font-body); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em; font-size:.95rem; text-decoration:none;
+  height:var(--btn-h); padding:0 38px; border-radius:var(--r); border:none; cursor:pointer;
+  transition:background .15s ease, transform .15s ease; box-shadow:0 6px 18px rgba(171,84,38,.32)}
+.btn:hover{background:var(--orange-darker); transform:translateY(-1px)}
+.btn-lg{height:60px; font-size:1.05rem; padding:0 46px}
+.btn-block{display:flex; width:100%}
+.cta-sub{font-size:.86rem; color:var(--muted); margin-top:12px; letter-spacing:.02em}
+
+/* ===== Header (schlanke Topbar — Post-Purchase: bewusst ohne Shop-Navigation) ===== */
+.topbar{position:sticky; top:44px; z-index:50; background:rgba(253,251,247,.94);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--cream-4)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+.logo{font-family:var(--font-serif); font-weight:700; font-size:1.45rem; color:var(--brand); letter-spacing:-.01em; text-decoration:none}
+.logo sup{font-size:.42em; font-weight:600}
+.order-chip{display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:700; color:var(--success);
+  background:var(--success-tint); border:1px solid var(--success-border); border-radius:100px; padding:5px 14px; white-space:nowrap}
+
+/* ===== Announcement-Bar ===== */
+.countdown-bar{position:sticky; top:0; z-index:60; background:var(--sale); color:#fff; font-family:var(--font-body)}
+.cd-inner{max-width:var(--wide); margin:0 auto; padding:10px 22px; display:flex; align-items:center;
+  justify-content:center; gap:13px; flex-wrap:wrap; font-size:.92rem; font-weight:700; letter-spacing:.02em}
+.cd-text{font-weight:500; color:#fff; opacity:.92}
+.cd-code{background:#fff; color:var(--sale); font-weight:700; border-radius:6px; padding:2px 10px; letter-spacing:.06em}
+.cd-clock{font-family:var(--font-body); font-weight:700; font-size:1.05rem; color:#fff;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px;
+  padding:2px 11px; font-variant-numeric:tabular-nums; letter-spacing:.06em; min-width:108px; text-align:center}
+@media(max-width:540px){.cd-text{display:none} .cd-inner{gap:10px; padding:8px 16px}}
+
+/* ===== Sticky-Mobile-CTA ===== */
+.sticky-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--paper);
+  border-top:1px solid var(--cream-4); padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:none; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 -4px 18px rgba(0,0,0,.07)}
+.sticky-cta .p b{font-family:var(--font-head); font-weight:700; font-size:1.2rem; color:var(--brand)}
+.sticky-cta .p span{font-size:.78rem; color:var(--muted); display:block}
+.sticky-cta .btn{height:46px; padding:0 22px; font-size:.85rem; box-shadow:none}
+@media(max-width:640px){.sticky-cta.is-visible{display:flex}}
+
+/* ===== Hub-Chip (fix unten links) ===== */
+.hub-chip{position:fixed; left:16px; bottom:16px; z-index:70; display:inline-flex; align-items:center; gap:8px;
+  background:var(--paper); border:1px solid var(--cream-4); border-radius:100px; padding:9px 18px;
+  font-family:var(--font-body); font-weight:700; font-size:.86rem; color:var(--brand); text-decoration:none;
+  box-shadow:0 6px 18px rgba(75,51,52,.16)}
+.hub-chip:hover{border-color:var(--orange-light); color:var(--orange-dark)}
+@media(max-width:640px){.hub-chip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ===== Valentinstag-Verläufe ===== */
+.bg-love-hero{background:radial-gradient(125% 85% at 50% -10%, var(--gold-light), var(--cream) 62%)}
+.bg-love-sunset{background:linear-gradient(180deg, var(--orange-tint), var(--cream-3))}
+.bg-love-sale{background:linear-gradient(180deg, var(--sale-tint), var(--cream) 70%)}
+
+/* ===== Produktfarben-Soft-Hintergründe ===== */
+.product-soft{background:var(--phue, var(--cream-2)); border-radius:14px; padding:24px}
+.product-soft img{object-fit:contain; width:100%; height:100%}
+.ph-collagen{--phue:var(--orange-tint)}
+
+/* ===== Sale-Badge & Streichpreise ===== */
+.sale-badge{display:inline-flex; align-items:center; gap:6px; background:var(--sale); color:#fff;
+  font-family:var(--font-body); font-weight:700; font-size:.85rem; letter-spacing:.06em;
+  text-transform:uppercase; padding:6px 14px; border-radius:100px; white-space:nowrap}
+.sale-badge--soft{background:var(--sale-tint); color:var(--sale)}
+.sale-badge--corner{position:absolute; top:14px; right:14px; z-index:2}
+.price-row{display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap}
+.price-row--left{justify-content:flex-start}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1.05rem; font-weight:500}
+.price-sale{font-family:var(--font-head); font-weight:700; font-size:2.2rem; color:var(--sale); line-height:1}
+.price-save{font-size:.85rem; font-weight:700; background:var(--sale-tint); color:var(--sale); padding:4px 12px; border-radius:100px}
+
+/* ===== Bestell-Bestätigungs-Karte ===== */
+.order-card{max-width:520px; margin:var(--sp-8) auto 0; background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:var(--r-form); padding:var(--sp-6); text-align:left; box-shadow:0 10px 30px rgba(75,51,52,.08)}
+.order-card .oc-head{display:flex; align-items:center; gap:10px; font-family:var(--font-head); font-weight:700; font-size:1.05rem; margin-bottom:var(--sp-2)}
+.order-card .oc-check{flex:none; width:28px; height:28px; border-radius:50%; background:var(--success); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:.9rem; font-weight:700}
+.order-card ul{list-style:none; margin:0}
+.order-card li{padding:6px 0 6px 26px; position:relative; font-size:.95rem; color:var(--coffee-400)}
+.order-card li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700}
+.order-card .oc-demo{font-size:.76rem; color:var(--muted); margin:var(--sp-2) 0 0; border-top:1px dashed var(--cream-4); padding-top:var(--sp-2)}
+
+/* ===== Future-Pacing: Wochen-Schritte ===== */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:var(--sp-8) 0}
+.step{background:var(--paper); border:1px solid var(--cream-4); border-radius:14px; padding:26px; text-align:center}
+.step .ico{font-size:2rem; line-height:1; margin-bottom:14px}
+.step h3{font-size:1.12rem; margin-bottom:8px}
+.step p{font-size:.95rem; color:var(--coffee-400); margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* ===== Stock-up-Angebot (Post-Purchase-Upsell) ===== */
+.upsell-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--sp-12); align-items:center}
+.upsell-grid .up-media{position:relative}
+.upsell-grid .product-soft{aspect-ratio:1/1; display:flex; align-items:center; justify-content:center}
+.upsell-grid .product-soft img{max-height:100%}
+@media(max-width:820px){.upsell-grid{grid-template-columns:1fr; gap:var(--sp-6)} .upsell-grid .up-media{max-width:380px; margin:0 auto}}
+.upsell-ok{background:var(--success-tint); border:1px solid var(--success-border); border-radius:var(--r-form);
+  padding:18px 22px; font-size:1rem; outline:none}
+.only-here{display:inline-flex; align-items:center; gap:8px; background:var(--sale); color:#fff; font-weight:700;
+  font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; padding:6px 14px; border-radius:100px; margin-bottom:14px}
+
+/* ===== Savings-Tabelle (Muster lp1) ===== */
+.savings{width:100%; border-collapse:collapse; background:var(--paper); border:1px solid var(--cream-4);
+  border-radius:var(--r); overflow:hidden; font-size:.98rem}
+.savings th,.savings td{padding:14px 16px; text-align:left; border-bottom:1px solid var(--cream-4)}
+.savings th{background:var(--cream-3); font-family:var(--font-head); font-weight:700; font-size:.85rem;
+  text-transform:uppercase; letter-spacing:.06em; color:var(--coffee-400)}
+.savings tr:last-child td{border-bottom:none}
+.savings .row-hero td{background:var(--sale-tint)}
+.savings .old{color:var(--muted); text-decoration:line-through; white-space:nowrap}
+.savings .now{color:var(--sale); font-weight:700; white-space:nowrap}
+.savings .sv{color:var(--success); font-weight:700; white-space:nowrap}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+@media(max-width:640px){.savings th,.savings td{padding:11px 10px; font-size:.86rem}}
+
+/* ===== Großer Countdown ===== */
+.cd-big{display:flex; justify-content:center; gap:14px; margin:var(--sp-8) 0}
+.cd-big .unit{background:var(--paper); border:1px solid var(--cream-4); border-radius:var(--r);
+  min-width:86px; padding:14px 10px; text-align:center; box-shadow:0 6px 18px rgba(75,51,52,.08)}
+.cd-big .unit b{display:block; font-family:var(--font-head); font-weight:700; font-size:2.2rem; line-height:1;
+  color:var(--sale); font-variant-numeric:tabular-nums}
+.cd-big .unit span{font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+@media(max-width:540px){.cd-big{gap:8px} .cd-big .unit{min-width:64px; padding:10px 6px} .cd-big .unit b{font-size:1.6rem}}
+
+/* ===== Sternchen-Fußnote: zugelassene Health Claims ===== */
+.claims-footnote{font-size:.8rem; color:var(--muted); border-top:1px dashed var(--cream-4); padding-top:var(--sp-6); line-height:1.6}
+.claims-footnote ul{list-style:none; margin:10px 0}
+.claims-footnote li{padding:3px 0}
+.claims-footnote strong{color:var(--coffee-400); font-weight:700}
+
+/* ===== GWP-Zeitsteuerung (Muster lp1) ===== */
+.demo-note{background:repeating-linear-gradient(-45deg,var(--cream-3),var(--cream-3) 12px,var(--cream-2) 12px,var(--cream-2) 24px);border:1.5px dashed var(--gold);border-radius:var(--r-form);padding:14px 18px;margin:0 auto;max-width:var(--maxw);font-size:14.5px;line-height:1.55;color:var(--brand)}
+.demo-note button{display:inline-block;margin-top:10px;border:1.5px solid var(--brand);background:var(--paper);color:var(--brand);border-radius:999px;padding:7px 16px;font:600 13px var(--font-body);cursor:pointer;transition:all .15s}
+.demo-note button:hover{background:var(--brand);color:var(--cream)}
+.gwp-phase1-hidden{display:none!important}
+/* Phase-1-Alternativtexte: sichtbar NUR wenn die Überraschungs-Inhalte ausgeblendet sind */
+.gwp-alt{display:none}
+.gwp-alt-show{display:inline}
+p.gwp-alt.gwp-alt-show,div.gwp-alt.gwp-alt-show{display:block}
+
+/* Interner Zeitsteuerungs-Balken (Muster .gwp-timebar aus pdp.html/lp1.html) */
+.gwp-timebar{display:flex;align-items:center;gap:10px;background:repeating-linear-gradient(-45deg,var(--cream-3),var(--cream-3) 12px,var(--cream-2) 12px,var(--cream-2) 24px);border:1.5px dashed var(--gold);border-radius:var(--r);padding:9px 14px;margin:var(--sp-4) 0 0;font-size:.8rem;font-weight:600;color:var(--brand);text-align:left;line-height:1.45}
+.gwp-timebar span:first-child{flex:none}
+
+/* ===== Responsive-Basis ===== */
+@media(max-width:640px){
+  body{font-size:17px; padding-bottom:84px}
+  section{padding:var(--sp-16) 0}
+  .wrap,.col{padding:0 20px}
+}
+/* ============================================================
+   KANON: Footer — Valentinstags Glow Sale
+   Quelle: docs/nav-footer-kanon.md — UNVERÄNDERT übernehmen!
+   (Topbar dieser Seite bewusst schlank: Post-Purchase ohne Shop-Nav)
+   ============================================================ */
+footer{background:var(--brand); color:var(--cream); padding:var(--sp-16) 0 var(--sp-8)}
+.nl-block{max-width:var(--maxw); margin:0 auto var(--sp-12); text-align:center; padding:var(--sp-6) 28px 0}
+.nl-block h2{color:var(--paper); margin-bottom:var(--sp-4)}
+.nl-block p{color:var(--gold-light); margin-bottom:var(--sp-6)}
+.nl-form{display:flex; gap:var(--sp-2); max-width:460px; margin:0 auto}
+.nl-form input{flex:1; height:var(--btn-h); border-radius:var(--r-form); border:1px solid var(--gold);
+  background:var(--paper); color:var(--brand); font-family:var(--font-body); font-size:.95rem; padding:0 18px}
+.nl-form .btn{box-shadow:none}
+.nl-demo{margin-top:var(--sp-4); margin-bottom:0; font-size:.82rem; opacity:.8}
+.nl-demo{font-size:.8rem; color:var(--gold-light); opacity:.75; margin:var(--sp-4) 0 0}
+@media(max-width:540px){.nl-form{flex-direction:column}}
+.foot-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-8); margin-bottom:var(--sp-12)}
+.foot-cols b{font-family:var(--font-head); font-weight:700; display:block; margin-bottom:var(--sp-4); color:var(--paper)}
+.foot-cols a{display:block; color:var(--gold-light); text-decoration:none; font-size:.9rem; padding:4px 0; opacity:.9}
+.foot-cols a:hover{opacity:1; text-decoration:underline}
+@media(max-width:700px){.foot-cols{grid-template-columns:1fr}}
+.foot-bottom{border-top:1px solid rgba(235,216,178,.25); padding-top:var(--sp-6); display:flex;
+  align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; font-size:.85rem; color:var(--gold-light)}
+.foot-legal span{display:block}
+.foot-sale{font-size:.8rem; opacity:.85; margin-top:4px}
+.foot-social{display:flex; gap:var(--sp-4)}
+.foot-social a{color:var(--gold-light); text-decoration:none; font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. ANNOUNCEMENT-BAR (identisch auf allen Seiten) ============ -->
+<div class="countdown-bar">
+  <div class="cd-inner">
+    <span>💝</span>
+    <span class="cd-text">Valentinstags Glow: 25% auf ALLES mit Code</span>
+    <span class="cd-code">LOVE25</span>
+    <span class="cd-text">— endet in</span>
+    <span class="cd-clock" id="cdClock" aria-live="polite">–:–:–</span>
+  </div>
+</div>
+
+<!-- 2. HEADER — schlanke Topbar (Post-Purchase: bewusst OHNE Shop-Navigation, damit nichts vom Ein-Klick-Angebot ablenkt; Footer bleibt kanonisch) -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="homepage.html">glow<sup>25</sup></a>
+    <span class="order-chip">✓ Bestellung eingegangen</span>
+  </div>
+</header>
+
+<!-- ============ 3. SCHRITT 1 — REAFFIRM + BESTÄTIGUNGS-GEFÜHL ============ -->
+<section class="bg-love-hero">
+  <div class="col center">
+    <span class="kicker">✓ Bestellung bestätigt · Valentinstag Days 2026</span>
+    <!-- CRM-Personalisierung: ?vn=<Vorname> → „Großartige Entscheidung, Rafael." (JS unten, XSS-sicher via textContent) -->
+    <h1>Großartige Entscheidung<span id="vnName"></span>.</h1>
+    <p class="lead" style="margin-top:20px">Deine Bestellung ist eingegangen — dein Kollagen macht sich auf den Weg zu dir. Während andere noch überlegen, hast du dir gerade <strong>den besten Preis des Jahres</strong> gesichert.<!-- FLAG:ZAHL — „bester Preis des Jahres" gegen BFCM-Planung abgleichen --></p>
+
+    <div class="order-card">
+      <div class="oc-head"><span class="oc-check">✓</span> Bestellung #SG-2026-84217</div>
+      <ul>
+        <li>Bestellbestätigung ist per E-Mail unterwegs</li>
+        <li>Versand innerhalb von 1–2 Werktagen</li>
+        <li>Code LOVE25 wurde angewendet — <strong>25&nbsp;% gespart</strong></li>
+      </ul>
+      <p class="oc-demo">Demo — dies ist eine Vorschau der Danke-Seite; es wurde keine echte Bestellung ausgelöst.</p>
+    </div>
+
+    <p style="margin-top:var(--sp-8); max-width:520px; margin-left:auto; margin-right:auto"><strong>Bevor du diese Seite schließt:</strong> eine Sache noch. Sie dauert 60 Sekunden — und sie entscheidet, ob deine Routine im August läuft oder reißt.</p>
+  </div>
+</section>
+
+<!-- ============ 4. SCHRITT 2 — FUTURE PACING (erste Woche, Morgenroutine) ============ -->
+<section class="bg-cream2">
+  <div class="col center">
+    <span class="kicker">So geht es jetzt weiter</span>
+    <h2>Stell dir deine erste Woche vor.</h2>
+    <p class="lead">Das Paket liegt auf dem Küchentisch. Du öffnest es, stellst es neben die Kaffeemaschine — und ab morgen gehört es zu deinem Morgen.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="ico">📦</div>
+        <h3>In 1–2 Tagen</h3>
+        <p>Dein Paket kommt an. Bester Platz: <strong>direkt neben der Kaffeemaschine</strong> — was du siehst, vergisst du nicht.</p>
+      </div>
+      <div class="step">
+        <div class="ico">☕</div>
+        <h3>Morgen 1–7</h3>
+        <p>Ein Löffel, einrühren, fertig — in den Kaffee, ins Wasser, in den Smoothie. <strong>Keine 30 Sekunden</strong>, und der Haken hinter den Tag ist gesetzt.</p>
+      </div>
+      <div class="step">
+        <div class="ico">✨</div>
+        <h3>Woche für Woche</h3>
+        <p>Die Routine trägt sich von selbst — und dein Körper bekommt jeden Tag, was er braucht: <strong>Vitamin C trägt zu einer normalen Kollagenbildung bei*</strong>, Zink &amp; Biotin unterstützen Haut und Haare*.</p>
+      </div>
+    </div>
+    <p style="max-width:560px; margin:0 auto">Nach einer Woche denkst du nicht mehr darüber nach. Es läuft einfach — <strong>wie Zähneputzen</strong>. Und genau das ist der Punkt, an dem Kollagen funktioniert: nicht als Schalter, sondern als tägliche Pflege.</p>
+  </div>
+</section>
+
+<!-- ============ 5. SCHRITT 3 — KONSISTENZ-RISIKO (dunkel) ============ -->
+<section class="bg-dark">
+  <div class="col center">
+    <span class="kicker">Der eine Fehler</span>
+    <h2>Es gibt nur eine Sache, die das alles stoppen kann: ein leeres Paket.</h2>
+    <p class="lead" style="color:var(--gold-light)">Eine Packung trägt dich etwa einen Monat. Und dann passiert bei den meisten Folgendes:</p>
+    <p>Das Paket wird leer — mitten im Alltag, vielleicht mitten im Urlaub. Nachbestellen? „Mach ich am Wochenende." Aus dem Wochenende wird eine Woche, aus der Woche werden drei. <strong>Wenn dir das Kollagen ausgeht, reißt die Routine — und du startest von vorn.</strong> Die Tage, die du schon investiert hast, zahlen nicht mehr ein.<!-- FLAG:STUDIE — „startest von vorn"-Framing (Kontinuitäts-Logik): stark formuliert; physiologische Aussage bei Bedarf belegen bzw. claim-konform halten --></p>
+    <p>Dazu kommt: Nach dem 15. Februar bestellst du <strong>zum Normalpreis</strong> nach. Die Lücke kostet dich also zweimal — beim Glow und beim Geld.</p>
+    <p style="margin-bottom:0"><strong>Die Lösung ist so simpel, dass sie fast langweilig ist: eine zweite Packung im Schrank.</strong></p>
+  </div>
+</section>
+
+<!-- ============ 6. SCHRITT 4 — STOCK-UP-ANGEBOT (nur auf dieser Seite) ============ -->
+<!-- FLAG:TECH — Live-Umsetzung als Shopify-Post-Purchase-Upsell (Checkout Extensibility / post_purchase):
+     1-Klick-Add zur soeben abgeschlossenen Bestellung, KEINE erneute Zahlungseingabe, kein neuer Checkout.
+     Der Button unten ist ein reiner Demo-Button ohne Warenkorb-Anbindung. -->
+<section class="bg-love-sale" id="angebot">
+  <div class="wrap">
+    <div class="upsell-grid">
+      <div class="up-media">
+        <div class="product-soft ph-collagen">
+          <span class="sale-badge sale-badge--corner">−25%</span>
+          <img src="assets/kollagen-plus-freigestellt.png" alt="Kollagen Plus — 1 weitere Packung zum Sale-Preis">
+        </div>
+      </div>
+      <div>
+        <span class="only-here">⚡ Nur auf dieser Seite · nur jetzt</span>
+        <h2>Leg dir 1 weitere Packung Kollagen Plus dazu — zum Sale-Preis.</h2>
+        <p>Ein Klick, und sie reist im selben Paket mit: <strong>1 weitere Packung Kollagen Plus für 29,99&nbsp;€ statt 39,99&nbsp;€.</strong> Kein neuer Checkout, keine erneute Zahlungseingabe, keine zusätzlichen Versandkosten — sie wird einfach deiner Bestellung hinzugefügt.</p>
+        <p>Verlässt du diese Seite, ist dieses Ein-Klick-Angebot weg. Dann gilt wieder der normale Weg — und ab dem 23. Februar der normale Preis.</p>
+        <div class="price-row price-row--left">
+          <span class="price-old">39,99&nbsp;€</span>
+          <span class="price-sale">29,99&nbsp;€</span>
+          <span class="price-save">Du sparst 25%</span>
+        </div>
+        <div style="margin-top:var(--sp-6)">
+          <button class="btn btn-lg" type="button" id="upsellBtn">Ja, leg mir 1 Packung dazu — 29,99&nbsp;€</button>
+          <div class="upsell-ok" id="upsellOk" hidden tabindex="-1">🎉 <strong>Erledigt!</strong> 1 weitere Packung Kollagen Plus (29,99&nbsp;€ statt 39,99&nbsp;€) wurde deiner Bestellung hinzugefügt. <span class="muted">(Demo — keine echte Buchung)</span></div>
+          <p class="cta-sub">Ein Klick genügt — wird deiner Bestellung #SG-2026-84217 hinzugefügt · Demo-Vorschau</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. SCHRITT 5 — SAVINGS-MATH (schwarz auf weiß) ============ -->
+<section class="bg-cream">
+  <div class="col">
+    <div class="center">
+      <span class="kicker">Einmal ehrlich gerechnet</span>
+      <h2>Die Rechnung, schwarz auf weiß.</h2>
+      <p class="lead">Du wirst diese zweite Packung so oder so kaufen — die einzige Frage ist, zu welchem Preis.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="savings">
+        <thead>
+          <tr><th>Deine 2. Packung Kollagen Plus</th><th>Preis</th><th>Ersparnis</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-hero">
+            <td><strong>Jetzt, mit einem Klick auf dieser Seite</strong></td>
+            <td><span class="old">39,99&nbsp;€</span> <span class="now">29,99&nbsp;€</span></td>
+            <td><span class="sv">10,00&nbsp;€ gespart</span></td>
+          </tr>
+          <tr>
+            <td>In 3–4 Wochen im Shop nachbestellt (nach Sale-Ende)</td>
+            <td><span class="now" style="color:var(--brand)">39,99&nbsp;€</span></td>
+            <td>0,00&nbsp;€ — plus Wartezeit ohne Kollagen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="center" style="margin-top:var(--sp-6); max-width:560px; margin-left:auto; margin-right:auto">Und ganz ehrlich: Es geht nicht nur um die <strong>10,00&nbsp;€</strong>. Es geht darum, dass deine Routine <strong>nicht reißt</strong> — kein leeres Paket, keine Lücke, kein Von-vorn-Anfangen.</p>
+  </div>
+</section>
+
+<!-- ============ 8. SCHRITT 6 — CLOSE MIT COUNTDOWN ============ -->
+<section class="bg-love-sunset" id="deadline">
+  <div class="col center">
+    <span class="kicker">Ehrliche Deadline</span>
+    <h2>Dieses Angebot verschwindet mit dieser Seite.</h2>
+    <p>Das Ein-Klick-Angebot gilt <strong>nur hier, direkt nach deiner Bestellung</strong> — und der Sale selbst endet am <strong>15. Februar um 23:59 Uhr</strong>. Ohne Verlängerung.</p>
+    <div class="cd-big" aria-live="polite">
+      <div class="unit"><b id="cdD">–</b><span>Tage</span></div>
+      <div class="unit"><b id="cdH">–</b><span>Std</span></div>
+      <div class="unit"><b id="cdM">–</b><span>Min</span></div>
+      <div class="unit"><b id="cdS">–</b><span>Sek</span></div>
+    </div>
+    <a class="btn btn-lg" href="#angebot">Ja, ich sichere mir die zweite Packung 💝</a>
+    <p class="cta-sub">29,99&nbsp;€ statt 39,99&nbsp;€ · wird deiner Bestellung hinzugefügt · Demo-Vorschau</p>
+
+    <!-- Finale-Inhalt (Valentins-Überraschung): erscheint live erst 20.–15.2. — davor zeigt .gwp-alt den neutralen Teaser -->
+    <p class="gwp-alt" style="margin-top:var(--sp-8); max-width:560px; margin-left:auto; margin-right:auto"><strong>P.S.</strong> Am 14. Februar startet unser großes Finale — mit einer <strong>Überraschung</strong>, die wir noch nicht verraten. Es lohnt sich, noch einmal vorbeizuschauen.</p>
+    <div class="gwp-gated" style="margin-top:var(--sp-8); max-width:560px; margin-left:auto; margin-right:auto">
+      <p style="margin-bottom:0"><strong>P.S.</strong> Noch bis Montag, 15. Februar: Ab <strong>79&nbsp;€</strong> Bestellwert nach Rabatt legen wir dir die <strong>gratis Valentins-Überraschung (Wert · FLAG:ZAHL €)</strong> automatisch in den Warenkorb — solange der Vorrat reicht. Falls du also ohnehin noch etwas brauchst: <a href="plp.html">jetzt ist der Moment</a>.</p>
+      <div class="gwp-timebar"><span>🔒</span><span>Interne Notiz: Dieser Valentins-Überraschung-Hinweis ist zeitgesteuert — live erst 20.–15. Februar sichtbar, davor erscheint der neutrale Finale-Teaser.</span></div>
+    </div>
+
+    <!-- Interne Demo-Notiz + Phase-1-Vorschau (Muster lp1) -->
+    <div style="margin-top:var(--sp-8)">
+      <div class="demo-note" id="gwpDemoNote">🔒 <strong>Interne Demo-Notiz:</strong> Die Überraschungs-Inhalte auf dieser Seite sind zeitgesteuert (live erst 20.–15. Februar, <code>GWP_DEMO</code> im Script auf <code>false</code> setzen). In dieser Demo ist alles sichtbar.<br>
+        <button type="button" id="gwpPreviewBtn">Vorschau: So sieht die Seite vor dem 14.2. aus</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sternchen-Fußnote: zugelassene Health Claims (Auflösung des * aus dem Future-Pacing) -->
+<section class="bg-cream" style="padding:var(--sp-8) 0">
+  <div class="col">
+    <div class="claims-footnote">
+      <p><strong>* Zugelassene Health Claims</strong> gemäß EU-Verordnung (EG) Nr. 1924/2006:</p>
+      <ul>
+        <li><strong>Haut:</strong> Vitamin C trägt zu einer normalen Kollagenbildung für eine normale Funktion der Haut bei · Zink und Biotin tragen zur Erhaltung normaler Haut bei.</li>
+        <li><strong>Haare:</strong> Zink und Biotin tragen zur Erhaltung normaler Haare bei.</li>
+        <li><strong>Nägel:</strong> Zink trägt zur Erhaltung normaler Nägel bei.</li>
+      </ul>
+      <p>Vitamin C, Zink &amp; Biotin sind in Kollagen Plus enthalten.<!-- FLAG:FAKTEN — Nährstoff-Produkt-Zuordnung final gegen das Etikett prüfen --></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (kanonisch — Quelle: docs/nav-footer-kanon.md, UNVERÄNDERT übernehmen) -->
+<footer>
+  <div class="nl-block">
+    <h2>Werde Teil der Glow Community!</h2>
+    <p>Melde dich jetzt für unseren Newsletter an und wir schenken dir einen Rabatt auf deine erste Bestellung.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn" type="button">Anmelden</button>
+    </div>
+    <p class="nl-demo">Demo — die Newsletter-Anmeldung ist in dieser Vorschau ohne Funktion.</p>
+  </div>
+  <div class="wrap">
+    <!-- Abweichung vom Live-Shop: Spalten-Überschriften nur im Demo (Original ohne Überschriften) -->
+    <div class="foot-cols">
+      <div>
+        <b>Shop &amp; Marke</b>
+        <a href="plp.html">Unsere Produkte</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Original Stores</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Magazin</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Glow25 Stiftung</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Karriere</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Mein Konto</a>
+      </div>
+      <div>
+        <b>Service</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Häufige Fragen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">60 Tage Garantie</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Versandarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Zahlungsarten</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Kontakt</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Für Geschäftskunden</a>
+        <a href="wissenschaft.html">Wissenschaft</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Händlersuche</a>
+        <a href="influencer-plp.html">Influencer &amp; Kooperationen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Presse</a>
+      </div>
+      <div>
+        <b>Rechtliches</b>
+        <a href="#" title="Außerhalb des Demo-Scopes">Datenschutz</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Widerrufsrecht</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">AGB</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Abo-AGBs</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Impressum</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag hier kündigen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Vertrag widerrufen</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <span>© 2020 – 2026 www.glow25.de</span>
+        <span class="foot-sale">💝 Valentinstag Days: 25 % auf alles mit Code LOVE25 · 11.–15. Februar 2027 — Demo der Summer-Glow-Kampagne</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" title="Außerhalb des Demo-Scopes">Facebook</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">Instagram</a>
+        <a href="#" title="Außerhalb des Demo-Scopes">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Hub-Chip (fix unten links, Pflicht auf jeder Seite außer valentinstags-glow-sale.html) -->
+<a class="hub-chip" href="valentinstags-glow-sale.html">💝 Valentinstags Glow Hub</a>
+
+<!-- Sticky-Mobile-CTA -->
+<div class="sticky-cta">
+  <div class="p"><b>+1 Packung Kollagen Plus</b><span>29,99 € statt 39,99 € · nur auf dieser Seite</span></div>
+  <a href="#angebot" class="btn">Dazulegen</a>
+</div>
+
+<script>
+/* ===== Countdown — FIXE Deadline: Kampagnenende 22.07.2026, 23:59:59 (MESZ) ===== */
+(function(){
+  var DEADLINE=new Date('2027-02-15T23:59:59+01:00').getTime();
+  var elBar=document.getElementById('cdClock');
+  var elD=document.getElementById('cdD'), elH=document.getElementById('cdH'),
+      elM=document.getElementById('cdM'), elS=document.getElementById('cdS');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=DEADLINE-Date.now();
+    if(diff<0)diff=0;
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    if(elBar){ elBar.textContent = d>0 ? d+'T '+pad(h)+':'+pad(m)+':'+pad(s) : pad(h)+':'+pad(m)+':'+pad(s); }
+    if(elD){elD.textContent=pad(d); elH.textContent=pad(h); elM.textContent=pad(m); elS.textContent=pad(s);}
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ===== CRM-Personalisierung: ?vn=<Vorname> — XSS-sicher (Regex-Whitelist, max. 20 Zeichen, NUR textContent) ===== */
+(function(){
+  try{
+    var raw=new URLSearchParams(window.location.search).get('vn');
+    if(!raw) return;
+    raw=raw.trim();
+    if(!/^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]{1,19}$/.test(raw)) return; /* muss mit Buchstabe beginnen — sonst Fallback ohne Namen */
+    var name=raw.charAt(0).toUpperCase()+raw.slice(1);
+    var el=document.getElementById('vnName');
+    if(el) el.textContent=', '+name;
+  }catch(e){ /* Fallback: Version ohne Namen */ }
+})();
+
+/* ===== Stock-up-Demo-Button (FLAG:TECH — live: Shopify Post-Purchase-Upsell, 1-Klick ohne erneute Zahlung) ===== */
+(function(){
+  var btn=document.getElementById('upsellBtn'), ok=document.getElementById('upsellOk');
+  if(!btn||!ok) return;
+  btn.addEventListener('click', function(){
+    btn.hidden=true;
+    ok.hidden=false;
+    try{ ok.focus({preventScroll:true}); }catch(e){}
+  });
+})();
+
+/* ===== Sticky-Mobile-CTA: erscheint, sobald das Angebot einmal sichtbar war ===== */
+(function(){
+  var bar=document.querySelector('.sticky-cta');
+  var firstOffer=document.getElementById('angebot');
+  if(!bar||!firstOffer)return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bar.classList.add('is-visible'); io.disconnect(); } });
+    },{threshold:0, rootMargin:'0px 0px -8% 0px'});
+    io.observe(firstOffer);
+  } else { bar.classList.add('is-visible'); }
+})();
+</script>
+
+<!-- ============================================================
+  WAS DU NOCH BRAUCHST (gesammelte Flags dieser Seite):
+  1. FLAG:TECH — Stock-up-Angebot live als Shopify-Post-Purchase-Upsell umsetzen (1-Klick-Add zur Bestellung, keine erneute Zahlungseingabe); Demo-Button ersetzen
+  2. FLAG:ZAHL — „bester Preis des Jahres" (Reaffirm) gegen BFCM-Planung abgleichen
+  3. FLAG:STUDIE — Konsistenz-Sektion „reißt die Routine — und du startest von vorn": Kontinuitäts-Framing bei Bedarf belegen bzw. claim-konform halten
+  4. FLAG:FAKTEN — Nährstoff-Zuordnung Kollagen Plus (Vitamin C, Zink, Biotin) final gegen das Etikett prüfen
+  5. DEMO — Bestellnummer #SG-2026-84217, Bestätigungs-Karte und Upsell-Button sind Demo-Platzhalter (live aus Shopify-Order-Daten befüllen)
+  6. GWP — Valentins-Überraschung-P.S. ist zeitgesteuert (.gwp-gated, live erst 20.–15.2.); davor neutraler Finale-Teaser (.gwp-alt); GWP_DEMO live auf false
+============================================================ -->
+
+<script>
+/* GWP-Zeitsteuerung — Überraschungs-Inhalte (.gwp-gated) erscheinen live erst im Finale (20.–15.2.).
+   Phase-1-Alternativtexte (.gwp-alt) werden gezeigt, wenn die Überraschungs-Inhalte weg sind.
+   GWP_DEMO=true: Demo-Modus — alles sichtbar + interne Notiz mit Vorher-Vorschau. Live auf false setzen. */
+(function(){
+  var GWP_DEMO = true;
+  var gated = document.querySelectorAll('.gwp-gated');
+  var alts = document.querySelectorAll('.gwp-alt');
+  var note = document.getElementById('gwpDemoNote');
+  var btn = document.getElementById('gwpPreviewBtn');
+  function imFinale(){
+    var n = new Date();
+    return n >= new Date('2027-02-14T00:00:00+01:00') && n <= new Date('2027-02-15T23:59:59+01:00');
+  }
+  if (!GWP_DEMO) {
+    if (note && note.parentElement) note.parentElement.remove();
+    document.querySelectorAll('.gwp-timebar').forEach(function(el){ el.remove(); }); /* interne Balken nie live zeigen */
+    if (!imFinale()) {
+      gated.forEach(function(el){ el.remove(); });
+      alts.forEach(function(el){ el.classList.add('gwp-alt-show'); });
+    }
+    return;
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var hide = !document.body.classList.contains('gwp-preview-phase1');
+    document.body.classList.toggle('gwp-preview-phase1', hide);
+    gated.forEach(function(el){ el.classList.toggle('gwp-phase1-hidden', hide); });
+    alts.forEach(function(el){ el.classList.toggle('gwp-alt-show', hide); });
+    btn.textContent = hide
+      ? 'Finale-Ansicht wiederherstellen (mit Valentins-Überraschung)'
+      : 'Vorschau: So sieht die Seite vor dem 14.2. aus';
+  });
+})();
+</script>
+</body>
+</html>
